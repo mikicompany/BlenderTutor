@@ -4,7 +4,7 @@ export const posts = [
     title: "Everything Good in Blender 5.3",
     description: "Blender 5.3 landed in November 2026 with native Gaussian splats, a DLSS viewport denoiser, Vulkan by default, EEVEE toon shading and a stack of editor upgrades. A tour of what's actually worth your time — with videos.",
     date: "2026-11-28",
-    thumbnail: "/blog-images/blender-53.svg",
+    thumbnail: "/blog-images/blender-53.jpg",
     content: `
 Blender's big yearly release dropped on **November 10, 2026**, and 5.3 is a meaty one — it closes out the year with headline features (real Gaussian splats, DLSS in the viewport) and a pile of quieter upgrades that'll quietly make your week better. Here's a guided tour of what actually matters, roughly in order of "ooh," plus a couple of video showcases at the end.
 
