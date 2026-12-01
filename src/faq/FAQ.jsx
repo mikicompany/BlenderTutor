@@ -111,7 +111,7 @@ const FAQ = () => {
             href={BOOKING_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-orange-500 hover:bg-orange-400 text-black font-bold px-7 py-3 text-sm transition-colors"
+            className="cta-sheen inline-flex items-center justify-center rounded-full bg-orange-500 hover:bg-orange-400 text-black font-bold px-7 py-3 text-sm transition-colors"
           >
             {BOOKING_LABEL}
           </a>

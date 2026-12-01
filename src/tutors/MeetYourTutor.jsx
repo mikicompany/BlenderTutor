@@ -149,7 +149,7 @@ const MeetYourTutor = () => {
             href={BOOKING_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-black font-bold rounded-lg px-8 py-3 text-sm transition-opacity hover:opacity-90"
+            className="cta-sheen inline-flex items-center gap-2 text-black font-bold rounded-lg px-8 py-3 text-sm transition-opacity hover:opacity-90"
             style={{ backgroundColor: "#F37D16" }}
           >
             {BOOKING_LABEL} <ArrowRight size={16} />

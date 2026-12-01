@@ -157,7 +157,7 @@ const StartHere = () => {
           href={BOOKING_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 text-[15px] font-bold text-black rounded-xl bg-orange-500 hover:shadow-[0_0_20px_rgba(255,165,0,0.4)] transition-all mb-14"
+          className="cta-sheen inline-flex items-center gap-2 px-6 py-3 text-[15px] font-bold text-black rounded-xl bg-orange-500 hover:shadow-[0_0_20px_rgba(255,165,0,0.4)] transition-all mb-14"
         >
           {BOOKING_LABEL} <ArrowRight size={18} />
         </a>
@@ -200,7 +200,7 @@ const StartHere = () => {
             href={BOOKING_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-bold text-black rounded-xl bg-orange-500 hover:shadow-[0_0_20px_rgba(255,165,0,0.5)] transition-all"
+            className="cta-sheen inline-flex items-center gap-2 px-7 py-3.5 text-[15px] font-bold text-black rounded-xl bg-orange-500 hover:shadow-[0_0_20px_rgba(255,165,0,0.5)] transition-all"
           >
             {BOOKING_LABEL} <ArrowRight size={18} />
           </a>

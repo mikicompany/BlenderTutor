@@ -210,7 +210,7 @@ const Home = () => {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[15px] font-bold text-black rounded-xl transition-all hover:shadow-[0_0_20px_rgba(255,165,0,0.5)]"
+                className="cta-sheen w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[15px] font-bold text-black rounded-xl transition-all hover:shadow-[0_0_20px_rgba(255,165,0,0.5)]"
                 style={{ backgroundColor: "#F37D16" }}
               >
                 {BOOKING_LABEL} <ArrowRight size={18} />

@@ -73,3 +73,22 @@
   outline-offset: 2px;
   border-radius: 3px;
 }
+/* Animated sheen on the "Book a free call" buttons — a light streak sweeps
+   across on a gentle loop. Applied via the .cta-sheen class on each booking
+   button. Honours prefers-reduced-motion. Tunable via the admin panel. */
+@keyframes cta-sheen-sweep {
+  0% { transform: translateX(-170%) skewX(-18deg); }
+  55%, 100% { transform: translateX(280%) skewX(-18deg); }
+}
+.cta-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.cta-sheen::after {
+  content: "";
+  position: absolute; top: -20%; height: 140%; width: 50%; left: 0;
+  pointer-events: none; z-index: 2;
+  background: linear-gradient(100deg, transparent 25%, rgba(255,255,255,0.45) 50%, transparent 75%);
+  transform: translateX(-170%) skewX(-18deg);
+  animation: cta-sheen-sweep 4.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-sheen::after { animation: none; }
+}

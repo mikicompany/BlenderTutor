@@ -41,7 +41,7 @@ const Footer = () => {
 
       <motion.button
         whileHover={{ opacity: 0.9 }}
-        className="text-black font-bold rounded-lg inline-flex items-center gap-2"
+        className="cta-sheen text-black font-bold rounded-lg inline-flex items-center gap-2"
         style={{ backgroundColor: "#F37D16", padding: "8px 32px" }}
       >
         <a

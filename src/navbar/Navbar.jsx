@@ -116,7 +116,7 @@ const Navbar = () => {
           </ul>
           {!hideBookingCta && (
             <button
-              className="px-5 py-2 rounded-full text-sm font-bold cursor-pointer hover:bg-orange-600 text-black transition-all"
+              className="cta-sheen px-5 py-2 rounded-full text-sm font-bold cursor-pointer hover:bg-orange-600 text-black transition-all"
               style={{ backgroundColor: "#F37D16" }}
             >
               <a href={BOOKING_URL} className="flex items-center" target="_blank" rel="noreferrer">
@@ -133,7 +133,7 @@ const Navbar = () => {
               href={BOOKING_URL}
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer text-black md:flex hidden items-center"
+              className="cta-sheen px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer text-black md:flex hidden items-center"
               style={{ backgroundColor: "#F37D16" }}
             >
               Free call
@@ -183,7 +183,7 @@ const Navbar = () => {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="px-6 py-2 rounded-full text-md font-bold bg-orange-500 text-black inline-block"
+                className="cta-sheen px-6 py-2 rounded-full text-md font-bold bg-orange-500 text-black inline-block"
               >
                 {BOOKING_LABEL}
               </a>
