@@ -5,8 +5,15 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Multi-User in Blender: Real-Time Collaboration, Explained</title>
+      <link>https://www.blendertutoring.com/blog/blender-multiuser-collaboration</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-multiuser-collaboration</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The free Multi-User add-on lets several artists edit the same Blender scene live over the network — like multiplayer for Blender. What it is, how the client/server setup works, what actually syncs, and the networking gotchas to expect.</description>
+    </item>
     <item>
       <title>Everything Good in Blender 5.3</title>
       <link>https://www.blendertutoring.com/blog/whats-new-blender-5-3</link>

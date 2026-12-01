@@ -1,5 +1,112 @@
 export const posts = [
   {
+    slug: "blender-multiuser-collaboration",
+    title: "Multi-User in Blender: Real-Time Collaboration, Explained",
+    description: "The free Multi-User add-on lets several artists edit the same Blender scene live over the network — like multiplayer for Blender. What it is, how the client/server setup works, what actually syncs, and the networking gotchas to expect.",
+    date: "2026-12-01",
+    thumbnail: "/blog-images/blender-multiuser-collab.jpg",
+    content: `
+Blender has always been a single-player app: one artist, one file. The free **Multi-User** add-on changes that — it lets several people open and edit **the same scene at the same time**, live over the network, each other's changes appearing as they happen. One reviewer put it best: *"It is like multiplayer for Blender."* Here's what it actually is, how to set it up, and the honest gotchas before you invite someone into your scene.
+
+![A shared Blender scene with three coloured user pointers around it — how Multi-User shows each connected collaborator](/blog-images/blender-multiuser-collab.jpg)
+
+> **Quick answer:** **Multi-User** is a free, open-source Blender add-on by Swann Martinez that enables a **real-time collaborative workflow** — multiple users editing one scene over the network. It uses a **client/server** model: one person hosts a session, others connect to it, and a replication engine syncs Blender's data-blocks (objects, meshes, materials…) across the wire. Install it from [Blender Extensions](https://extensions.blender.org/add-ons/multi-user/); the hard part is never the add-on, it's the networking.
+
+---
+
+## 🧠 What Multi-User Actually Is
+
+Multi-User is the spiritual successor to Ubisoft's **Mixer** (which was discontinued) — the main live-collaboration tool the Blender community still actively uses. The official description is exact about how it works: *"allow multiple users to work on the same scene over the network. Based on a Clients / Server architecture, the data-oriented replication schema replicate blender data-blocks across the wire."*
+
+In plain terms: one machine runs a **server** (the shared source of truth), everyone else is a **client**. When you move an object, tweak a material or edit a mesh, that change is replicated to the server and pushed out to everyone connected. Each collaborator shows up in the viewport as a **coloured pointer / camera gizmo**, so you can see where the other person is looking and working — exactly like the coloured cursors in a shared document.
+
+It is **not** cloud-hosted for you, and it's **not** magic file-merging. It's a live session: when it's running, you're all in the same scene; when it ends, whoever has the file saves it.
+
+---
+
+## 🎨 Why It's a Big Deal (Especially for Learning)
+
+The single most useful thing about Multi-User, if you're learning, is this: a tutor can join **your actual file** and fix the exact thing you're stuck on — not describe it over a screen-share, but reach in and do it while you watch. A few things it unlocks:
+
+- **Live teaching.** Someone demonstrates retopology or a shader on the real scene while you follow in the same viewport.
+- **Pair modeling.** Two artists split a scene — one blocks out, one details — without emailing .blend files back and forth.
+- **Reviews in context.** An art lead drops in, nudges a camera, flags a problem, leaves.
+
+It turns "here's a video, good luck" into "watch, then you try, right here." That's also exactly how a [good 1-on-1 session](https://www.blendertutoring.com/#packages) works — more on that below.
+
+---
+
+## 🛠️ How To Set It Up
+
+**1. Install the add-on.** In Blender, go to **Edit ▸ Preferences ▸ Get Extensions**, search **Multi-User**, and install. (It's on the official [Blender Extensions platform](https://extensions.blender.org/add-ons/multi-user/), so it's a two-click install on Blender 4.2+.) Everyone joining should be on a **matching Blender version** — mismatches are a common cause of grief.
+
+**2. Open the Multi-User panel.** It lives in the 3D Viewport sidebar — press **N** and look for the **Multiuser** tab.
+
+**3. One person hosts.** The host starts a **server** and shares their **IP address and port**. On a home/office **LAN**, this is easy: everyone's on the same network, so the host's local IP just works.
+
+**4. Everyone else joins.** Clients enter the host's **IP : port**, pick a **username and colour**, and connect. The scene replicates, and you'll see each other's coloured pointers appear.
+
+Over the **internet** it's more involved — you need the host's port to be reachable, which means one of: **port-forwarding** on the router, a **VPN / overlay network** (Hamachi, ZeroTier, Tailscale), or hosting the server on a small **cloud VPS**. The add-on even multiplexes everything onto a single port to make this easier.
+
+---
+
+## ⚖️ What Syncs — and What Doesn't
+
+The replication engine covers the core of a scene, but it isn't 100% of Blender. Rough split:
+
+| Replicates well | Finicky / partial |
+| --- | --- |
+| Objects, transforms, parenting | Sculpt-mode strokes mid-session |
+| Mesh edits, modifiers (most) | Heavy simulations / physics |
+| Materials, nodes, textures | Some baking / caching workflows |
+| Collections, scene structure | Anything very version-specific |
+
+So treat it as **collaborative modeling, layout and look-dev** — which is most of the work — and don't expect a full physics sim to replicate frame-perfectly. When in doubt, the [official docs](https://slumber.gitlab.io/multi-user/) list current support, and the add-on is actively developed.
+
+> **Want to try collaborating in your own scene without wrestling a router?** On a [free intro call](https://www.blendertutoring.com/#packages) we can screen-share or jump into a Multi-User session together — I'll show you the exact setup and we'll fix something real in your file, live.
+
+---
+
+## ⚠️ Common Gotchas
+
+- **"Server not found" / can't connect.** This is almost always networking, not the add-on: wrong IP, a closed port, or a **firewall** blocking it. On the internet you *must* do port-forwarding or use a VPN like ZeroTier/Tailscale. (Several reviewers lost an hour here — don't be them. The project's [Discord](https://extensions.blender.org/add-ons/multi-user/) is genuinely helpful.)
+- **Version mismatches.** Put everyone on the **same Blender version**. Different versions store data differently and will desync or refuse to connect.
+- **The host holds the file.** The server is the source of truth — agree up front **who saves** at the end, or you'll lose work.
+- **Bandwidth matters.** Big scenes mean big replication traffic. A heavy scene over a weak connection will feel laggy.
+
+---
+
+## ❓ FAQ
+
+**Is Multi-User free?**
+Yes — it's free and open source (GPL), installed from the official Blender Extensions platform.
+
+**Does it work over the internet, or only on a local network?**
+Both. A local network is plug-and-play; over the internet you need port-forwarding, a VPN/overlay network, or a cloud-hosted server.
+
+**Which Blender versions does it support?**
+Recent ones (it installs cleanly on 4.2+ via Extensions, and people run it on 4.5 and 5.x). The key rule: **everyone must be on the same version.**
+
+**Is this the same as Blender's old "Mixer" add-on?**
+No — Ubisoft's Mixer is discontinued. Multi-User is the actively maintained community tool that fills the same role.
+
+**Can my tutor edit my scene with me?**
+Yes — that's one of the best uses. They host or join, and they can work in your actual file while you watch. (If the networking stumps you, that's exactly the kind of thing we sort out on a call.)
+
+---
+
+## 🎯 The Takeaway
+
+Multi-User turns Blender from a single-player tool into a shared workshop. The add-on itself is a two-click install and the collaboration *just works* once you're connected — the only real hurdle is the networking to get connected in the first place. For teams, for pair-modeling, and above all for **learning in your own scene instead of watching someone else's**, it's one of the most quietly powerful things you can add to Blender. Install it, get two people on the same version and the same network, and try it.
+
+---
+
+**Read next:** [Everything Good in Blender 5.3](/blog/whats-new-blender-5-3) — the release that made the viewport faster and prettier, which makes live collaboration feel even better.
+
+*Stuck getting Multi-User to connect, or want someone to walk your scene with you in real time? [Book a free intro call →](https://www.blendertutoring.com/#packages) — we'll get you set up and fix something real together, live in your file.*
+`,
+  },
+  {
     slug: "whats-new-blender-5-3",
     title: "Everything Good in Blender 5.3",
     description: "Blender 5.3 landed in November 2026 with native Gaussian splats, a DLSS viewport denoiser, Vulkan by default, EEVEE toon shading and a stack of editor upgrades. A tour of what's actually worth your time — with videos.",
