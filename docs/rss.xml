@@ -5,8 +5,29 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Geometry Nodes for Beginners: Your First Procedural Setup</title>
+      <link>https://www.blendertutoring.com/blog/geometry-nodes-for-beginners</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-for-beginners</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Geometry Nodes looks intimidating, but your first useful setup is four nodes. A gentle, click-by-click start — what it is, where it lives, and how to scatter an object across a surface with real randomness.</description>
+    </item>
+    <item>
+      <title>Geometry Nodes, Intermediate: Attributes, Fields &amp; Real Control</title>
+      <link>https://www.blendertutoring.com/blog/geometry-nodes-intermediate</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-intermediate</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>You can scatter — now control it. Drive density with a texture, vary every instance with fields, pick randomly from a collection, align to the surface, and wrap it all into a reusable node group.</description>
+    </item>
+    <item>
+      <title>Geometry Nodes, Advanced: Repeat Zones, Simulation &amp; Reusable Tools</title>
+      <link>https://www.blendertutoring.com/blog/geometry-nodes-advanced</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-advanced</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The deep end — iterate with Repeat Zones, make things grow with Simulation Zones, pass attributes to your shaders, keep it fast, and package node groups into drag-and-drop tools for your whole pipeline.</description>
+    </item>
     <item>
       <title>Multi-User in Blender: Real-Time Collaboration, Explained</title>
       <link>https://www.blendertutoring.com/blog/blender-multiuser-collaboration</link>

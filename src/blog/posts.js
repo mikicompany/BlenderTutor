@@ -1,5 +1,310 @@
 export const posts = [
   {
+    slug: "geometry-nodes-for-beginners",
+    title: "Geometry Nodes for Beginners: Your First Procedural Setup",
+    description: "Geometry Nodes looks intimidating, but your first useful setup is four nodes. A gentle, click-by-click start — what it is, where it lives, and how to scatter an object across a surface with real randomness.",
+    date: "2026-12-02",
+    thumbnail: "/blog-images/geonodes-scatter.jpg",
+    content: `
+Geometry Nodes is the part of Blender people bounce off hardest — a wall of nodes and wires that looks like it needs a maths degree. It doesn't. Your first genuinely useful setup is **four nodes**, and once you've built it the whole thing stops being scary. This is that first setup, click by click. (Part 1 of a three-part series — [intermediate](/blog/geometry-nodes-intermediate) and [advanced](/blog/geometry-nodes-advanced) build on it.)
+
+![A clean Blender render of one object scattered evenly across a surface — the first thing you build with Geometry Nodes](/blog-images/geonodes-scatter.jpg)
+
+> **Quick answer:** Geometry Nodes is Blender's **rule-based, non-destructive** way to build geometry — instead of placing 500 rocks by hand, you tell Blender *"scatter this across that"* and it does it, updating live when you change the rule. Add a **Geometry Nodes modifier**, click **New**, and your first scatter is: **Distribute Points on Faces → Instance on Points**, fed by an **Object Info** node. That's it.
+
+---
+
+## 🧩 What Geometry Nodes Actually Is
+
+It's a **modifier** that builds geometry from instructions. Two things make it powerful:
+
+- **Non-destructive** — your original mesh is never touched. Change your mind, change a number.
+- **Procedural** — you describe *rules* ("put a tree every so often, randomly rotated"), not individual objects. Change the rule once and all of it updates.
+
+If you've ever placed dozens of objects by hand and then needed to move them all, this is the cure.
+
+---
+
+## 🧭 Where To Find It
+
+1. Select an object (a plane works great as a test surface).
+2. Switch to the **Geometry Nodes** workspace (the tab across the top), or add a **Geometry Nodes** modifier in the modifier properties.
+3. Click **New**. You get two nodes — **Group Input** and **Group Output** — joined by a green **Geometry** wire. Everything you build goes *between* them, left to right.
+
+That green wire is your geometry flowing through. Keep that picture in your head.
+
+---
+
+## 🛠️ Your First Setup: Scatter An Object (4 nodes)
+
+Make a **plane** (your surface) and a small separate object to scatter — a cone, a rock, anything. Select the **plane**, open Geometry Nodes, hit **New**, then:
+
+1. **Add ▸ Point ▸ Distribute Points on Faces.** Drop it on the wire. Dots appear across the plane. Raise **Density** until you like the amount.
+2. **Add ▸ Instances ▸ Instance on Points.** Wire the points into it. Nothing shows yet — it needs something to place.
+3. **Add ▸ Input ▸ Scene ▸ Object Info.** Pick your scatter object in its dropdown and set it to **Relative**. Wire its **Geometry** output into Instance on Points' **Instance** input.
+4. Wire **Instance on Points → Group Output.**
+
+Done — your object is now scattered across the plane. Drag the **Density** slider and watch hundreds of copies appear and vanish in real time. That feeling is the whole reason people fall in love with this.
+
+---
+
+## 🎲 Add Randomness (so it doesn't look stamped)
+
+A perfect grid of identical copies screams "fake." One node fixes it:
+
+- **Add ▸ Utilities ▸ Random Value.** Set it to a small range (say rotation 0–360°, or scale 0.8–1.2).
+- Feed it into Instance on Points' **Rotation** or **Scale** input.
+
+Now every instance is a little different. This single step is the line between "procedural" and "obviously copy-pasted."
+
+---
+
+## 🧠 The One Idea To Hold Onto
+
+Data flows **left → right** along the wire, and many inputs accept *either* a single value *or* a per-point value (those grey **diamond** sockets — Blender calls them **fields**). You don't need to fully understand fields today. Just know that's why some sockets look different: a field is a value that can be *different for every point*. When you're ready for the real mental model, it's here: **[the three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained)**.
+
+---
+
+## ⚠️ Beginner Gotchas
+
+- **Nothing appears?** Check Object Info is actually set to an object and wired into the **Instance** input, and that Density is above 0.
+- **Instances are huge or microscopic?** The scatter object's own scale carries through — select it and **Apply Scale** (Ctrl+A ▸ Scale).
+- **Need real, editable mesh out the end?** Add **Realize Instances** before the output — but it's much heavier, so keep things as instances whenever you can.
+
+---
+
+## ❓ FAQ
+
+**Do I need to know maths or coding?**
+No. Scattering, instancing and randomness need zero maths. The maths-y stuff is optional and comes much later.
+
+**Is Geometry Nodes only for scattering?**
+No — that's just the friendliest first project. It can build, deform, and generate almost anything; scattering is where it *clicks*.
+
+**Which Blender version is this for?**
+Blender 4.x and 5.x — the nodes and menus here are stable across them.
+
+**Will it slow Blender down?**
+Instances are cheap, even thousands of them. It only gets heavy when you *realize* millions of instances into real mesh.
+
+---
+
+## 🎯 The Takeaway
+
+Four nodes, and you've made something you could never place by hand — that updates the instant you change the rule. That's the entire promise of Geometry Nodes, and you just used it. Next, you'll control *where* and *how* things scatter: **[Geometry Nodes, intermediate →](/blog/geometry-nodes-intermediate)**.
+
+---
+
+**Read next:** [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [How long does it take to learn Blender?](/blog/how-long-to-learn-blender)
+
+*Staring at a node tree that won't do what you want? [Book a free intro call →](https://www.blendertutoring.com/#packages) — we'll build a setup together in your own file, live, and the mental model will finally stick.*
+`,
+  },
+  {
+    slug: "geometry-nodes-intermediate",
+    title: "Geometry Nodes, Intermediate: Attributes, Fields & Real Control",
+    description: "You can scatter — now control it. Drive density with a texture, vary every instance with fields, pick randomly from a collection, align to the surface, and wrap it all into a reusable node group.",
+    date: "2026-12-02",
+    thumbnail: "/blog-images/geonodes-instances.jpg",
+    content: `
+If you've done the [beginner scatter](/blog/geometry-nodes-for-beginners), you can cover a surface in copies of a thing. This part is about **control** — deciding *where* they go, *how much* they vary, and *which* object lands where — and then packaging it so you can reuse it. This is where Geometry Nodes goes from "neat trick" to "how I actually work." (Part 2 of 3.)
+
+![A controlled scatter with density falloff and varied instances — Geometry Nodes with real control](/blog-images/geonodes-instances.jpg)
+
+> **Quick answer:** Control comes from **fields** — values that differ per element. Feed a **Noise Texture** into the scatter's **Density** to control *where*; feed **Random Value** into **Scale/Rotation** to control *variation*; use **Collection Info + Pick Instance** to scatter *several* objects; use **Align Euler to Vector** with the surface **Normal** so instances sit flat on slopes. Then select it all and **Ctrl+G** into a reusable node group with your own sliders.
+
+---
+
+## 🌊 Control WHERE: density from a texture
+
+In the beginner setup, points spread evenly. Real scenes aren't even — a path has no grass, a cliff has more rocks low down.
+
+- **Distribute Points on Faces** has a **Density Factor** input (a field). Feed a mask into it and the scatter follows the mask.
+- Add a **Noise Texture** (or a **Color Ramp** after it to sharpen the edge) and wire it into Density Factor. Now your scatter clumps and thins organically.
+- The same input accepts a **vertex group / weight** you painted by hand, via a **Named Attribute** node — paint where you want grass, done.
+
+This is the single biggest "it looks real now" upgrade.
+
+---
+
+## 🎚️ Control HOW MUCH: variation with fields
+
+Everything plugged into Instance on Points can be a field, so it can differ per instance:
+
+- **Random Value** → **Scale** (e.g. 0.6–1.4) and → **Rotation** (random Z spin). Covered in part 1, but now combine them.
+- Drive scale by the *same* noise you used for density, so sparse areas also get smaller instances — subtle, and very natural.
+
+---
+
+## 🧭 Make instances sit on the surface
+
+Scatter on a slope and your instances lean through the ground. Fix:
+
+- Add **Align Euler to Vector**, set its axis to **Z**, and feed the surface **Normal** (Distribute Points outputs a Normal) into its **Vector**.
+- Wire the result into Instance on Points' **Rotation**. Now everything stands up perpendicular to the surface. Combine with a random Z rotation *after* for variety.
+
+---
+
+## 🎲 Scatter SEVERAL objects (not just one)
+
+One object gets repetitive. Use a **collection**:
+
+1. Put your variants in a collection (rock A, rock B, rock C).
+2. Replace **Object Info** with **Collection Info** (set to **Separate Children**, Relative).
+3. On **Instance on Points**, enable **Pick Instance**, and feed a **Random Value (Integer)** into its **Instance Index**.
+
+Now each point randomly grabs one of the collection's objects. Three rocks read as a whole field of unique ones.
+
+---
+
+## 🧱 Two nodes worth knowing now
+
+- **Set Position** — nudges geometry (push points along their normal, add noise to a surface). The workhorse for *deforming* rather than scattering.
+- **Capture Attribute** — "freeze" a value at a point (say, a random number or the noise value) so you can reuse the *same* value later in the tree. The moment you need consistency between two places, this is the answer.
+
+---
+
+## 📦 Wrap it in a reusable node group
+
+Here's the payoff. Select your whole scatter, **Ctrl+G** to make a **node group**, then drag the inputs you care about (density, scale range, which collection) onto the **Group Input**. You now have a **"Scatter" tool** with clean sliders you can drop onto any object. (Marking it as an **Asset** so it's drag-and-drop across files is a part-3 topic.)
+
+---
+
+## ❓ FAQ
+
+**What exactly is a "field"?**
+A value that can be different for every point/face/instance — position, normal, index, a random number. It's the core idea; the full version is in [the three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained).
+
+**Density Factor vs a separate mask — which?**
+Same thing — Density Factor just *is* the mask input. A noise texture, a painted weight, or a math expression all plug in there.
+
+**My instances still clip through the ground.**
+You've skipped the normal alignment, or you're rotating *before* aligning. Align to the normal first, random-spin after.
+
+**When should I Realize Instances?**
+Only when something downstream needs real geometry (booleans, export, per-face edits). It's expensive — keep instances as instances otherwise.
+
+---
+
+## 🎯 The Takeaway
+
+Scattering is the "hello world." *Control* — density masks, per-instance fields, collection variation, surface alignment — is the actual skill, and it's mostly a handful of nodes you'll reuse forever. Package it into a group and you've built your first tool. Next, the deep end: iteration, growth over time, and shipping tools: **[Geometry Nodes, advanced →](/blog/geometry-nodes-advanced)**.
+
+---
+
+**Read next:** [Geometry Nodes for beginners](/blog/geometry-nodes-for-beginners) · [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained)
+
+*Want someone to look at your node tree and show you the two nodes you're missing? [Book a free intro call →](https://www.blendertutoring.com/#packages) — we'll untangle it live in your own scene.*
+`,
+  },
+  {
+    slug: "geometry-nodes-advanced",
+    title: "Geometry Nodes, Advanced: Repeat Zones, Simulation & Reusable Tools",
+    description: "The deep end — iterate with Repeat Zones, make things grow with Simulation Zones, pass attributes to your shaders, keep it fast, and package node groups into drag-and-drop tools for your whole pipeline.",
+    date: "2026-12-02",
+    thumbnail: "/blog-images/geonodes-procedural.jpg",
+    content: `
+At this point scattering and attributes are second nature (if not, start with [intermediate](/blog/geometry-nodes-intermediate)). Advanced Geometry Nodes is about three leaps: **looping** (build complexity by repetition), **state over time** (things that grow and react), and **packaging** (turning a node tree into a tool other people — or other files — just use). This is where it stops being a modifier and starts being a tiny procedural engine. (Part 3 of 3.)
+
+![A fully procedural generated structure built with Geometry Nodes — a radial field of pillars](/blog-images/geonodes-procedural.jpg)
+
+> **Quick answer:** **Repeat Zones** iterate a chunk of the tree N times (fractals, stacking, growth-by-step). **Simulation Zones** carry state frame-to-frame (growth, accumulation, pseudo-physics). **Store Named Attribute** hands values to your *shader* (colour by height/age). And marking a node group as an **Asset** turns it into a drag-and-drop generator for your whole pipeline. Mind performance: instances are cheap, *realized* geometry and unbounded repeats are not.
+
+---
+
+## 🔁 Repeat Zones — build complexity by iterating
+
+A **Repeat Zone** (Add ▸ Utilities ▸ Repeat Zone) runs the nodes inside it a set number of times, feeding each pass's output into the next. That's how you get structure that would be insane to build by hand:
+
+- Stack a module N times to build stairs, a tower, a fence that follows a curve.
+- Branch and shrink each iteration for tree/coral/fractal growth.
+- Anything that's "do this, then do it again to the result."
+
+Watch the **iteration count** — it multiplies your geometry fast. Keep it exposed as a slider so you can dial complexity against performance.
+
+---
+
+## 🌱 Simulation Zones — state over time
+
+A **Simulation Zone** (Blender 3.6+) remembers its output from the *previous frame*, so the current frame can build on it. That unlocks anything time-based without a single keyframe:
+
+- Growth that accumulates frame by frame.
+- Trails, pile-ups, spreading effects.
+- Simple pseudo-physics (points that drift, settle, avoid).
+
+It **caches** like a simulation (scrub from frame 1 to "bake" it), so plan your timeline. Powerful, but the heaviest thing here — use it deliberately.
+
+---
+
+## 🎨 Hand attributes to your shader
+
+Geometry Nodes and materials talk through **named attributes**:
+
+1. In the node tree, **Store Named Attribute** (say, store "height" or a random "variation" per instance).
+2. In the material, add an **Attribute** node with the same name and plug it into colour/roughness.
+
+Now your shader reacts to the geometry — colour pillars by height, tint instances by age, vary roughness per rock. This bridge is what makes procedural setups look *designed* rather than uniform.
+
+---
+
+## 🧮 Referencing other elements
+
+Advanced trees often need one element to know about another:
+
+- **Accumulate Field** — running totals along a geometry (great for gradients, indices, "distance so far").
+- **Sample Nearest / Sample Index / Field at Index** — read a value from a *different* point than the one you're on.
+
+These are how you build relationships (connect nearest neighbours, blend toward a target) instead of treating every point in isolation.
+
+---
+
+## ⚡ Performance — the part that bites
+
+Procedural is fast to *author* and easy to make *slow*:
+
+- **Instances stay cheap; realized geometry doesn't.** Only **Realize Instances** when you truly must (booleans, export) — and realize as late as possible.
+- **Bound your Repeat/Simulation counts.** An exposed slider beats a hard-coded 500.
+- **Viewport vs render.** Use a **Switch** (or the *Is Viewport* input) to show fewer instances while working and the full count at render — a simple LOD.
+- **Apply scale** on source objects, and avoid re-evaluating heavy textures per-point when a captured attribute will do.
+
+---
+
+## 🧰 Turn it into a tool (the real superpower)
+
+A node group with a clean **Group Input** — named sockets, sensible min/max, maybe tooltips — is basically a mini add-on. Mark it as an **Asset** in the Asset Browser and it becomes **drag-and-drop** onto any object, in any file. That's how studios ship procedural fences, scatter systems and building generators across a team without anyone touching the internals.
+
+For **game art** specifically, this is gold: generate the content procedurally, then **realize and export** the final mesh (procedural trees → one baked asset for your engine — see [exporting to Unity](/blog/blender-to-unity-export)). Procedural generation plus clean exports is exactly the kind of range that [studios look for in a portfolio](/blog/game-art-portfolio-what-studios-want).
+
+---
+
+## ❓ FAQ
+
+**Repeat Zone vs Simulation Zone — what's the difference?**
+Repeat iterates *within a single frame* (N passes, now). Simulation carries state *across frames* (this frame builds on last frame). Growth-in-one-shot → Repeat; growth-over-time → Simulation.
+
+**My simulation won't update / looks wrong.**
+It's cached — scrub from frame 1, and clear the cache after big changes. Jumping to frame 200 cold won't have the state.
+
+**Is procedural geometry render-only?**
+No, but to use it in a game engine you **Realize Instances** and export the baked result — engines want real mesh, not Blender's instancing.
+
+**How do I share a node group with my team?**
+Mark it as an Asset; others link or append it from the Asset Browser. Keep the exposed interface clean and the internals tidy.
+
+---
+
+## 🎯 The Takeaway
+
+Loop it (Repeat), let it evolve (Simulation), let your shader read it (named attributes), keep it fast (instances over realized geometry), and package it (Assets). That's advanced Geometry Nodes — less a feature than a small procedural engine living inside Blender. Build one real tool end-to-end and it changes how you make everything.
+
+---
+
+**Read next:** [Geometry Nodes, intermediate](/blog/geometry-nodes-intermediate) · [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [What a game-art portfolio actually needs](/blog/game-art-portfolio-what-studios-want)
+
+*Trying to build a procedural tool and hitting a wall? [Book a free intro call →](https://www.blendertutoring.com/#packages) — bring your node tree and we'll get it working, and fast, together.*
+`,
+  },
+  {
     slug: "blender-multiuser-collaboration",
     title: "Multi-User in Blender: Real-Time Collaboration, Explained",
     description: "The free Multi-User add-on lets several artists edit the same Blender scene live over the network — like multiplayer for Blender. What it is, how the client/server setup works, what actually syncs, and the networking gotchas to expect.",
