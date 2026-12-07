@@ -97,6 +97,38 @@ const Home = () => {
     },
   };
 
+  // Deep links to a section — someone shares https://www.blendertutoring.com/#packages
+  // — must land there on a cold load, not just when the link is clicked from
+  // inside the site. The home sections mount after this component does, so a
+  // hash present at load has no target yet; poll briefly for it, then smooth-
+  // scroll with the same 70px navbar offset the in-page nav uses. Also handle
+  // later hash changes (e.g. back/forward to a #section).
+  useEffect(() => {
+    const jumpToHash = () => {
+      const hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      let tries = 0;
+      const tryScroll = () => {
+        let el = null;
+        try {
+          el = document.querySelector(hash);
+        } catch {
+          return; // malformed hash, nothing to do
+        }
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({ top, behavior: "smooth" });
+        } else if (tries++ < 25) {
+          setTimeout(tryScroll, 100);
+        }
+      };
+      setTimeout(tryScroll, 120);
+    };
+    jumpToHash();
+    window.addEventListener("hashchange", jumpToHash);
+    return () => window.removeEventListener("hashchange", jumpToHash);
+  }, []);
+
   return (
     <div className="relative w-full">
       {/* Every route sets its own head tags through Helmet, so index.html can

@@ -1459,7 +1459,7 @@ Blender's Video Sequence Editor won't replace a dedicated pro NLE for a feature 
     title: "DLSS in Blender: What It Is & How to Enable It",
     description: "As of Blender 5.3, Cycles can use NVIDIA DLSS Ray Reconstruction to turn a grainy preview into a clean viewport in real time. What it is, why it matters, and how to switch it on.",
     date: "2026-11-12",
-    thumbnail: "/blog-images/blender-dlss-denoise.jpg",
+    thumbnail: "/blog-images/dlss-lookdev-character.jpg",
     content: `
 DLSS — the NVIDIA tech that quietly doubled frame rates in half the games you've played — has arrived in Blender, and it changes the one place you spend most of your time: the viewport. As of **Blender 5.3**, Cycles can use **NVIDIA DLSS Ray Reconstruction** to turn a grainy, barely-sampled preview into a clean, near-final image almost instantly as you work. Here's what it actually is, why it's a big deal for look-dev, and exactly how to switch it on.
 
@@ -1498,6 +1498,18 @@ DLSS Ray Reconstruction gives you a **clean, responsive, near-final preview in r
 It's the same job as the [fixes for a noisy render](/blog/blender-render-noisy-fix), but applied continuously and interactively instead of after the fact.
 
 > **Setting up Cycles, your GPU, or a denoiser and it won't behave?** That's the kind of thing a quick 1-on-1 untangles in minutes instead of an afternoon of forum threads — bring your scene and we'll sort it live. [Book a free call →](https://www.blendertutoring.com/#packages)
+
+---
+
+## 🔬 Look-Dev Is Where It Pays Off
+
+Denoising a *final* frame is old news — Blender has done that for years. What DLSS really changes is the part in between: the hours of **look-dev**, where you turn a flat sculpt into a lit, shaded, camera-ready shot and make a hundred tiny judgment calls along the way.
+
+![A stylised character being lit and shaded in Blender — the kind of look-dev pass where a clean, real-time viewport makes every call easier](/blog-images/dlss-lookdev-character.jpg)
+
+*Rim light a touch too hot? Skin reading waxy instead of soft? An edge highlight that looks like plastic? Those are all look-dev decisions you make by eye — and a clean, real-time preview is the difference between* seeing *them and* guessing *through grain. That interactive loop — tweak, look, tweak again — is exactly the slice of the pipeline DLSS Ray Reconstruction speeds up, and it's where a shot actually goes from "fine" to "finished."*
+
+The practical habit: keep a viewport in **Rendered** shading with DLSS on while you light and shade, judge the look there in real time, then switch the final render to OptiX or OpenImageDenoise when you hit F12. Best of both — a live preview that's clean enough to trust, and a denoiser built for final frames doing the export.
 
 ---
 
@@ -1601,6 +1613,28 @@ Real glass does two things to light: most of it passes *through* and bends (refr
 - **Base Color.** White for clear glass; a colour for tinted. Keep tints pale — real coloured glass is subtle, not neon.
 
 That's the entire material. If it looks wrong, it's almost never these four values — it's the scene.
+
+---
+
+## 🔢 Common IOR Values (a cheat sheet)
+
+IOR — Index of Refraction — is the one number people guess at, and the wrong value is what makes "glass" read as slightly-off water or cheap plastic. It's a measured physical constant for every real material, so you don't have to guess: match the Principled **IOR** to whatever you're pretending to be.
+
+| Material | IOR | Notes |
+| --- | --- | --- |
+| Air / vacuum | 1.00 | the baseline — light doesn't bend |
+| Ice | 1.31 | a hair less than water |
+| Water | 1.33 | the number for any water surface |
+| Acrylic / plexiglass | 1.49 | "glass" that's actually plastic |
+| Fused silica | 1.46 | pure optical glass |
+| Window / soda-lime glass | 1.52 | everyday sheet and bottle glass |
+| Quartz | 1.54 | natural crystal |
+| Lead crystal | 1.55–1.62 | more bend and sparkle — cut crystal, "crystal glass" |
+| Amber / emerald | 1.55–1.57 | warm gemstones |
+| Sapphire / ruby | 1.77 | hard gemstones, strong refraction |
+| Diamond | 2.42 | the extreme — huge bending is where the fire comes from |
+
+For most "glass" you'll set **1.45–1.52** and be done. Reach for the higher numbers only for gems and crystal, where the stronger bend is the whole point. (Values are standard measured constants — [physicallybased.info](https://physicallybased.info/) keeps a fuller, reference-grade list if you want to match a specific real-world material.)
 
 ---
 
@@ -3706,6 +3740,10 @@ Then you try to change something — scatter on a different surface, vary the si
 That is not a you problem. Geometry nodes has three ideas underneath it, and almost every tutorial teaches a recipe instead of teaching those. Learn the three and the node editor stops being a magic spell you copy and starts being something you can reason about.
 
 ![Fields versus values, socket shapes, domains, and the spreadsheet as debugger](/blog-images/geometry-nodes-fields-domains.svg)
+
+![A dense field of instanced cubes, each one sized and coloured differently by a field — the payoff of understanding geometry nodes instead of copying a recipe](/blog-images/geometry-nodes-cubes.jpg)
+
+*Every cube here is the* same *instance, scattered and then varied — size, rotation and colour driven per-point by a **field**. Copy a tutorial and you can make this exact image once; understand the three ideas below and you can make it do anything.*
 
 ---
 
