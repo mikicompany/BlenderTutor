@@ -1,44 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
+import { carouselPieces, PORTFOLIO_URL } from "../content/siteContent";
 
-// Miki's own Starship Troopers: Extermination environment art, taken from the
-// public work gallery on mikibutler.ca — the same ArtStation URLs that site
-// serves, on his own ArtStation account.
-//
-// These are hotlinked rather than copied into public/. That is a third-party
-// dependency, which is normally worth avoiding, but these are his own uploads
-// on his own account and mikibutler.ca already depends on exactly these URLs,
-// so the two sites fail or survive together rather than drifting apart.
-const pieces = [
-  {
-    // The shot he features in his own site's carousel.
-    img: "https://cdnb.artstation.com/p/assets/images/images/063/045/963/4k/miki-butler-starshiptroopers-extermination-lookout-miki-butler-02.jpg?1684570986",
-    title: "Lookout",
-    meta: "Starship Troopers: Extermination · Environment Art",
-    alt: "Lookout environment from Starship Troopers: Extermination",
-  },
-  {
-    img: "https://cdna.artstation.com/p/assets/images/images/063/425/778/4k/miki-butler-ste-showcase-mikibutler-caverox-08.jpg?1685504021",
-    title: "Cave Road",
-    meta: "Starship Troopers: Extermination · Environment Art",
-    alt: "Cave road environment from Starship Troopers: Extermination",
-  },
-  {
-    img: "https://cdna.artstation.com/p/assets/images/images/063/045/640/4k/miki-butler-starshiptroopers-extermination-garrison-gate-miki-butler-02.jpg?1684570080",
-    title: "Garrison Gate",
-    meta: "Starship Troopers: Extermination · Environment Art",
-    alt: "Garrison gate structure from Starship Troopers: Extermination",
-  },
-  {
-    img: "https://cdna.artstation.com/p/assets/images/images/063/045/584/4k/miki-butler-starshiptroopers-extermination-ucf-statue-miki-butler-01.jpg?1684569850",
-    title: "UCF Statue",
-    meta: "Starship Troopers: Extermination · Prop Art",
-    alt: "UCF statue prop from Starship Troopers: Extermination",
-  },
-];
-
-const PORTFOLIO_URL = "https://mikibutler.ca/work.html";
+// The gallery pieces — images, captions and an optional per-image link — live
+// in src/content/siteContent.js so they can be managed from the admin panel and
+// synced here. They are Miki's own ArtStation uploads, hotlinked exactly as
+// mikibutler.ca serves them, so the two sites stay in step rather than drifting.
 
 // Covers the track's own horizontal padding: the cards bleed to the screen
 // edge via -mx-6 px-6, so the resting scrollLeft is 24 rather than 0, and a
@@ -137,33 +105,62 @@ const WorkCarousel = () => {
           className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6 [&::-webkit-scrollbar]:hidden"
           style={{ scrollbarWidth: "none" }}
         >
-          {pieces.map((piece) => (
-            <figure
-              key={piece.img}
-              className="snap-start shrink-0 w-[280px] sm:w-[340px] group m-0"
-            >
-              {/* A fixed frame, because these come in mixed shapes and an
-                  unset height would make the row jump as each one loads. The
-                  dark panel also means a failed fetch reads as an empty card
-                  rather than a broken-image icon. */}
-              <div className="rounded-xl overflow-hidden border border-white/10 bg-white/[0.04] aspect-[16/9] transition-colors group-hover:border-orange-500/40">
-                <img
-                  src={piece.img}
-                  alt={piece.alt}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover block"
-                />
-              </div>
-              <figcaption className="mt-3">
-                <h4 className="text-[13px] font-semibold leading-snug">
-                  {piece.title}
-                </h4>
-                <p className="text-[11px] text-gray-500 mt-0.5">{piece.meta}</p>
-              </figcaption>
-            </figure>
-          ))}
+          {carouselPieces.map((piece) => {
+            // A fixed frame, because these come in mixed shapes and an unset
+            // height would make the row jump as each one loads. The dark panel
+            // also means a failed fetch reads as an empty card rather than a
+            // broken-image icon. When the piece has a link, the frame becomes a
+            // clickable anchor (new tab); otherwise it stays a plain div.
+            const frameClass =
+              "block rounded-xl overflow-hidden border border-white/10 bg-white/[0.04] aspect-[16/9] transition-colors group-hover:border-orange-500/40";
+            const media = (
+              <img
+                src={piece.img}
+                alt={piece.alt}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            );
+            return (
+              <figure
+                key={piece.img}
+                className="snap-start shrink-0 w-[280px] sm:w-[340px] group m-0"
+              >
+                {piece.link ? (
+                  <a
+                    href={piece.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={piece.title}
+                    className={frameClass}
+                  >
+                    {media}
+                  </a>
+                ) : (
+                  <div className={frameClass}>{media}</div>
+                )}
+                <figcaption className="mt-3">
+                  <h4 className="text-[13px] font-semibold leading-snug">
+                    {piece.link ? (
+                      <a
+                        href={piece.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-orange-400 transition-colors"
+                      >
+                        {piece.title}
+                      </a>
+                    ) : (
+                      piece.title
+                    )}
+                  </h4>
+                  <p className="text-[11px] text-gray-500 mt-0.5">{piece.meta}</p>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
 
         <div className="mt-6">

@@ -1,85 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { siteCards } from "../content/siteContent";
+import { CardIcon } from "../content/cardIcons";
 
-// Custom, Blender-flavoured discipline icons — drawn for this craft rather than
-// pulled from a generic UI set. Shared line style keeps them a cohesive family:
-// thin stroke, round joins, currentColor so they inherit the card's orange.
-const iconProps = {
-  width: 20,
-  height: 20,
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.7,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  "aria-hidden": "true",
-};
-
-// Game assets — a gamepad with grips: the clearest mark for "made for games".
-const AssetsIcon = () => (
-  <svg {...iconProps}>
-    <path d="M8 9h8a5 5 0 0 1 4.95 4.2l.65 4a2.3 2.3 0 0 1-4.2 1.55l-1.1-1.75a2 2 0 0 0-1.7-.95H9.4a2 2 0 0 0-1.7.95l-1.1 1.75A2.3 2.3 0 0 1 2.4 17.2l.65-4A5 5 0 0 1 8 9Z" />
-    <path d="M7.5 12.5v2.4 M6.3 13.7h2.4" />
-    <circle cx="15.6" cy="12.9" r=".95" fill="currentColor" stroke="none" />
-    <circle cx="17.3" cy="14.4" r=".95" fill="currentColor" stroke="none" />
-  </svg>
-);
-
-// 3D modeling — an isometric mesh cube with a highlighted vertex handle.
-const ModelingIcon = () => (
-  <svg {...iconProps}>
-    <path d="M12 2.5 20.5 7.25V16.75L12 21.5 3.5 16.75V7.25Z" />
-    <path d="M12 12V2.5 M12 12 20.5 7.25 M12 12 3.5 7.25" />
-    <circle cx="20.5" cy="7.25" r="1.35" fill="currentColor" stroke="none" />
-  </svg>
-);
-
-// Animation — an armature: joints linked by bones, with a second limb.
-const RigIcon = () => (
-  <svg {...iconProps}>
-    <path d="M6.5 18 12 12 17.5 6" />
-    <path d="M12 12 17 15.5" />
-    <circle cx="6.5" cy="18" r="1.7" />
-    <circle cx="12" cy="12" r="1.7" />
-    <circle cx="17.5" cy="6" r="1.7" />
-    <circle cx="17" cy="15.5" r="1.25" />
-  </svg>
-);
-
-// Real-time — a bolt for fast viewport / EEVEE / optimization.
-const RealtimeIcon = () => (
-  <svg {...iconProps}>
-    <path d="M13 2.5 5.5 13.5H11l-1 8L18.5 9.5H12.5Z" />
-  </svg>
-);
+// The specialties cards and their icons are data-driven now: titles, blurbs and
+// icon keys live in src/content/siteContent.js, and the glyphs in
+// src/content/cardIcons.jsx. Both are what the admin panel's "Site content"
+// editor writes to, so editing a card is a one-line config change here.
 
 const About = () => {
-  // Icons name the craft, not the console: a prop crate, a mesh cube, an
-  // armature, a performance bolt — each one is the thing the lesson is about.
-  const specializations = [
-    {
-      title: "Game Assets",
-      desc: "Characters, props & environment art",
-      icon: <AssetsIcon />,
-    },
-    {
-      title: "3D Modeling",
-      desc: "Low-poly to high-poly workflows",
-      icon: <ModelingIcon />,
-    },
-    {
-      title: "Animation",
-      desc: "Game-ready rigging & motion",
-      icon: <RigIcon />,
-    },
-    {
-      title: "Real-Time",
-      desc: "EEVEE, baking & optimization",
-      icon: <RealtimeIcon />,
-    },
-  ];
-
   const software = [
     {
       name: "Blender",
@@ -159,7 +88,7 @@ const About = () => {
         {/* Two up at every width — stacked single-column, four cards ate four
             phone screens for one line of text each. */}
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          {specializations.map((item, i) => (
+          {siteCards.map((item, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
@@ -170,7 +99,7 @@ const About = () => {
               className="group relative p-4 sm:p-5 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-300 hover:border-orange-500/50 hover:shadow-[0_0_20px_rgba(249,115,22,0.1)]"
             >
               <div className="w-9 h-9 mb-3 rounded-lg grid place-items-center text-orange-500 bg-orange-500/10 border border-orange-500/20 group-hover:scale-110 group-hover:bg-orange-500/15 transition-all duration-300">
-                {item.icon}
+                <CardIcon name={item.icon} />
               </div>
               <h4 className="text-[15px] sm:text-base font-bold leading-snug mb-1">
                 {item.title}
