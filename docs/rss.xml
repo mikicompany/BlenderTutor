@@ -8,6 +8,13 @@
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The BlenderTutoring Video Tutorial Selection</title>
+      <link>https://www.blendertutoring.com/blog/blendertutoring-video-tutorial-selection</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blendertutoring-video-tutorial-selection</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A hand-picked selection of free BlenderTutoring video tutorials to watch — then work through the full playlist, and bring your questions to a 1-on-1.</description>
+    </item>
+    <item>
       <title>Blender Python Scripting for Beginners</title>
       <link>https://www.blendertutoring.com/blog/blender-python-scripting-beginners</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-python-scripting-beginners</guid>

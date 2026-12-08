@@ -265,6 +265,42 @@ function titleFor(post) {
   return withBrand.length <= MAX_TITLE ? withBrand : post.title
 }
 
+// Optional per-post videos: a `videos` array of YouTube IDs (or {id, title})
+// renders as responsive, privacy-friendly (nocookie) embeds above the body.
+const VideoEmbeds = ({ videos, fallbackTitle }) => {
+  if (!videos || !videos.length) return null
+  return (
+    <div className="mb-10 space-y-8">
+      {videos.map((v, i) => {
+        const id = typeof v === "string" ? v : v && v.id
+        const title = v && typeof v === "object" ? v.title : null
+        if (!id) return null
+        return (
+          <div key={id + "-" + i}>
+            {title && (
+              <h2 className="text-xl font-bold text-white mb-3">{title}</h2>
+            )}
+            <div
+              className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-black"
+              style={{ paddingBottom: "56.25%" }}
+            >
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src={`https://www.youtube-nocookie.com/embed/${id}`}
+                title={title || fallbackTitle || "Video tutorial"}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                style={{ border: 0 }}
+              />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 const BlogPost = () => {
   const { slug } = useParams()
   const post = posts.find((p) => p.slug === slug)
@@ -324,6 +360,7 @@ const BlogPost = () => {
         </Link>
         <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
         <p className="text-gray-400 text-sm mb-10">{post.date}</p>
+        <VideoEmbeds videos={post.videos} fallbackTitle={post.title} />
         <div className="prose prose-invert prose-orange max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:text-orange-400 prose-blockquote:border-orange-400 prose-blockquote:bg-orange-400/5 prose-blockquote:rounded-r-lg prose-blockquote:py-1 prose-table:text-sm prose-td:border-white/10 prose-th:border-white/10 prose-hr:border-white/10">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{post.content}</ReactMarkdown>
         </div>

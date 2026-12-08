@@ -1,5 +1,37 @@
 export const posts = [
   {
+    slug: "blendertutoring-video-tutorial-selection",
+    title: "The BlenderTutoring Video Tutorial Selection",
+    description: "A hand-picked selection of free BlenderTutoring video tutorials to watch — then work through the full playlist, and bring your questions to a 1-on-1.",
+    date: "2026-12-08",
+    thumbnail: "/blog-images/video-tutorial-selection.jpg",
+    videos: [
+      "Oz2alwiACy0",
+      "TumrA0XsX0A",
+      "s1RTpyIuuHk",
+      "1a9rwE39GUs",
+    ],
+    content: `
+Free Blender video tutorials are everywhere — the hard part is knowing which ones are actually worth your time. So here's a short, hand-picked selection from the **BlenderTutoring** channel: the videos we point students to most. Watch the ones above, then keep going with the full playlist below.
+
+## ▶️ The full playlist
+
+There's plenty more where these came from. The complete BlenderTutoring tutorial playlist lives here, and it grows as new videos go up:
+
+**[▶ Watch the full playlist on YouTube](https://www.youtube.com/playlist?list=PLaWdy9gz1ACs1AtqpeL6hd_1qFqzGJ2eu)**
+
+## 🧭 Watching is step one
+
+Video is the fastest way to *see* a workflow — but the jump from watching to finishing your own project is exactly where most people stall. That's [tutorial hell](/blog/life-beyond-the-donut), and no amount of extra videos gets you out of it. What does: working on *your* file, with someone who can see where you're stuck and show you the next move.
+
+If you're not sure where to start, the [order to learn Blender in](/blog/blender-for-beginners) pairs well with these.
+
+---
+
+*Want feedback on what you're building, or a clear path past tutorial hell? [Book a free intro call →](https://www.blendertutoring.com/#packages) — bring your project and we'll work on it together, live. One focused session beats a dozen more tutorials.*
+`,
+  },
+  {
     slug: "blender-python-scripting-beginners",
     title: "Blender Python Scripting for Beginners",
     description: "Every click in Blender runs a Python command — so you can automate the boring parts. Where the console lives, your first script, the bpy.ops vs bpy.data trap, a real batch example, and turning it into an add-on.",
@@ -591,6 +623,7 @@ Multi-User turns Blender from a single-player tool into a shared workshop. The a
     description: "Blender 5.3 landed in November 2026 with native Gaussian splats, a DLSS viewport denoiser, Vulkan by default, EEVEE toon shading and a stack of editor upgrades. A tour of what's actually worth your time — with videos.",
     date: "2026-11-28",
     thumbnail: "/blog-images/blender-53.jpg",
+    videos: ["gDemBcEtUAc"],
     content: `
 Blender's big yearly release dropped on **November 10, 2026**, and 5.3 is a meaty one — it closes out the year with headline features (real Gaussian splats, DLSS in the viewport) and a pile of quieter upgrades that'll quietly make your week better. Here's a guided tour of what actually matters, roughly in order of "ooh," plus a couple of video showcases at the end.
 
