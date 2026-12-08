@@ -25,7 +25,6 @@ import {
   transfersToShow,
 } from "../lib/payments"
 import { HOST_TIMEZONE } from "../lib/availability"
-import { BOOKING_URL } from "../lib/links"
 import { CURRENCIES, loadRates, formatConverted } from "../lib/currency"
 import { trackPaymentClick } from "../lib/tracking"
 
@@ -46,11 +45,11 @@ import { trackPaymentClick } from "../lib/tracking"
 // The payable packages offered in the picker, in order. These are the ids
 // that exist in ITEMS (lib/payments.js); the price and details come from
 // there, so this list only decides which are offered and what to call them
-// in the picker. The 16-session Portfolio Scene is deliberately absent — it
-// is quote-on-call, so it points to the free intro call instead of a price.
+// in the picker.
 const CHOICES = [
   { id: "session", short: "Single session" },
   { id: "prop", short: "Portfolio Prop" },
+  { id: "scene", short: "Portfolio Scene" },
 ]
 
 // Keyed by provider id. A provider with no entry here still renders — it
@@ -267,20 +266,6 @@ const Pay = () => {
                 )
               })}
             </div>
-            <p className="text-[12px] text-gray-500 mt-3 leading-relaxed">
-              Looking for the 16-session{" "}
-              <span className="text-gray-400">Portfolio Scene</span>? It&apos;s
-              arranged on your{" "}
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-orange-400 hover:text-orange-300 underline underline-offset-2"
-              >
-                free intro call
-              </a>
-              .
-            </p>
           </div>
         )}
 

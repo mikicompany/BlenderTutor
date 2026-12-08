@@ -16,8 +16,9 @@
 // What can be paid for here. Prices mirror the cards in Packages.jsx and are
 // in USD, matching what the site quotes everywhere else.
 //
-// Portfolio Scene is deliberately absent: it is priced on the intro call, so
-// there is no fixed amount to charge and a link promising one would be wrong.
+// All three tiers mirror the cards in Packages.jsx. Portfolio Scene used to be
+// quote-on-call, but it now has a firm price ($679 for 16 sessions), so it can
+// be paid for here like the others.
 export const ITEMS = {
   session: {
     name: "One 1-hour session",
@@ -41,6 +42,20 @@ export const ITEMS = {
       "Feedback between sessions",
       "Session recordings",
       "Final presentation renders",
+    ],
+  },
+  scene: {
+    name: "Portfolio Scene — 16 sessions",
+    amount: 679,
+    summary:
+      "Sixteen sessions that build a complete, studio-style environment — portfolio-ready, from blockout to lit final renders.",
+    includes: [
+      "16 one-hour sessions",
+      "Everything in Portfolio Prop",
+      "Scene composition and set dressing",
+      "Lighting and final renders",
+      "Engine-ready export",
+      "Portfolio and career guidance",
     ],
   },
 }
@@ -108,6 +123,7 @@ export const PROVIDERS = [
     chargeAmounts: {
       session: 0,
       prop: 0,
+      scene: 0,
     },
     //
     // That is what sends someone straight back to the booking calendar the
@@ -115,9 +131,11 @@ export const PROVIDERS = [
     // no idea what happens next.
     url: {
       session: "https://square.link/u/HtzvfdHJ",
-      // No link for the 8-session package yet, so the card button simply
-      // does not appear on /pay?item=prop. PayPal and Wise still do.
+      // No card link for the 8- or 16-session packages yet, so the card
+      // button simply does not appear on /pay?item=prop or ?item=scene.
+      // PayPal and Wise still do, so both remain payable.
       prop: "",
+      scene: "",
     },
   },
   {
