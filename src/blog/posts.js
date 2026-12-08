@@ -18,7 +18,7 @@ Free Blender video tutorials are everywhere — the hard part is knowing which o
 
 There's plenty more where these came from. The complete BlenderTutoring tutorial playlist lives here, and it grows as new videos go up:
 
-**[▶ Watch the full playlist on YouTube](https://www.youtube.com/playlist?list=PLaWdy9gz1ACs1AtqpeL6hd_1qFqzGJ2eu)**
+**[▶ Watch the full playlist on YouTube](https://www.youtube.com/playlist?list=PLCYlARIgJH2A)**
 
 ## 🧭 Watching is step one
 
