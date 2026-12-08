@@ -5,8 +5,9 @@ import { BOOKING_URL } from "../lib/links";
 // A compact "Book a free call" bar that slides up once a reader is ~40% through
 // an article. Most readers never reach the end-of-article CTA, so this catches
 // them mid-read. It hides again near the bottom so it doesn't fight the end CTA,
-// is dismissible for the session, and leaves the bottom-right corner clear for
-// the floating share button. The link is a Calendly URL, so the site's existing
+// is dismissible for the session. Its "Book a free call" CTA sits on the right,
+// so the floating share button lives in the bottom-LEFT corner to stay clear of
+// it. The link is a Calendly URL, so the site's existing
 // booking-click tracking already counts it.
 const StickyBookingBar = () => {
   const [show, setShow] = useState(false);

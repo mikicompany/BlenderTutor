@@ -37,7 +37,10 @@ const ShareButton = () => {
         : "Share with a friend";
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 print:hidden">
+    {/* Bottom-LEFT on purpose: the sticky "Book a free call" bar on articles
+        puts its CTA on the right, so a share button in the right corner
+        covered it. Left keeps the primary action clear. */}
+    <div className="fixed bottom-5 left-5 z-40 print:hidden">
       <button
         type="button"
         onClick={handleShare}
