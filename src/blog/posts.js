@@ -1,5 +1,179 @@
 export const posts = [
   {
+    slug: "blender-python-scripting-beginners",
+    title: "Blender Python Scripting for Beginners",
+    description: "Every click in Blender runs a Python command — so you can automate the boring parts. Where the console lives, your first script, the bpy.ops vs bpy.data trap, a real batch example, and turning it into an add-on.",
+    date: "2026-12-08",
+    thumbnail: "/blog-images/blender-python-bpy.jpg",
+    content: `
+Here's a thing most people never notice: **Blender is Python all the way down.** Every button you click, every value you drag, is running a Python command under the hood. Which means anything you can do by hand, you can tell Blender to do for you — a hundred times, instantly. Renaming 200 objects, scattering assets to a rule, building a turntable, fixing the same import quirk on every file: that's a few lines of script instead of an afternoon of clicking. You do **not** need to be a programmer to start. Here's the real beginner's on-ramp.
+
+![A dark code editor showing a short Blender Python (bpy) script that adds cubes in a loop](/blog-images/blender-python-bpy.jpg)
+
+> **Quick answer:** Open the **Scripting** workspace (top tab). Blender's Python module is called **bpy**. The two things you'll use constantly: **\`bpy.ops.*\`** runs *operators* (the same actions your clicks trigger) and **\`bpy.data.*\`** reaches straight into the file's data (objects, meshes, materials). Type commands in the **Python Console**, write longer ones in the **Text Editor**, and copy the exact Python of anything you click from the **Info** log. That's the whole starting kit.
+
+---
+
+## 🐍 Why Script At All?
+
+Blender's interface is great until you're doing the same thing for the 40th time. Scripting earns its keep the moment a task is **repetitive, rule-based, or has to happen the same way every file**:
+
+- Rename, re-origin, or re-scale a whole scene of objects at once.
+- Batch-import a folder of models and apply the same fixes to each.
+- Generate geometry from a rule (a spiral of 100 cubes, a city grid).
+- Automate exports, renders, or that one annoying cleanup step before Unity.
+
+It's the same instinct as [Geometry Nodes](/blog/blender-geometry-nodes-explained) — do it with rules, not by hand — but Python reaches *everything* in Blender, not just geometry.
+
+---
+
+## 🧭 Where Python Lives: the Scripting Workspace
+
+Click the **Scripting** tab along the very top of Blender. You get three panels that matter:
+
+- **Python Console** (bottom-left) — type a line, hit Enter, it runs *now*. Perfect for experimenting.
+- **Text Editor** (middle) — write, save and run multi-line scripts (the **Run Script** ▶ button, or Alt+P).
+- **Info** editor — a running log that prints the **actual Python** for almost everything you click in the whole app.
+
+That last one is the beginner's cheat code. Do something manually — add a cube, move it — then look at the Info log: it shows you the exact command. Copy it straight into your script. You learn the API by *using Blender normally and reading what it echoes back.*
+
+---
+
+## ⌨️ Your First Script
+
+In the Text Editor, type this and hit **Run Script** (▶):
+
+\`\`\`python
+import bpy
+
+# Add one cube at the center
+bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0))
+
+# Now add a row of 10 cubes with a loop
+for i in range(10):
+    bpy.ops.mesh.primitive_cube_add(location=(i * 2, 0, 0))
+\`\`\`
+
+Run it and a row of cubes appears. That's the whole magic: **\`import bpy\`** gives you Blender, and a normal Python \`for\` loop does in one go what would be 10 manual clicks. Change \`range(10)\` to \`range(100)\` and you've built something no one wants to place by hand.
+
+> **Stuck on an error you can't read, or not sure how to turn your repetitive task into a script?** That's a perfect thing to bring to a 1-on-1 — we'll write it together on your actual file. [Book a free call →](https://www.blendertutoring.com/#packages)
+
+---
+
+## ⚠️ The One Trap Every Beginner Hits: \`bpy.ops\` vs \`bpy.data\`
+
+This is *the* concept that separates "copied a script" from "can write one." There are two ways to touch anything:
+
+**\`bpy.ops\`** — *operators.* These are the exact actions your clicks trigger. They're easy to discover (the Info log prints them) but they're **context-sensitive and fragile**: they act on whatever is "active" and need the right area/selection, so they break when run in the wrong place.
+
+**\`bpy.data\`** — *direct data access.* This reaches straight into the file and changes a value explicitly. More to type, but **reliable and predictable** — it doesn't care what's selected.
+
+\`\`\`python
+# bpy.ops — simulates a click. Acts on the ACTIVE object, needs context.
+bpy.ops.transform.resize(value=(2, 2, 2))
+
+# bpy.data — reach the object by name and set it directly. Rock solid.
+cube = bpy.data.objects["Cube"]
+cube.scale = (2, 2, 2)
+cube.location.x = 5
+\`\`\`
+
+The rule of thumb: **use \`bpy.ops\` to discover what an action is called, then prefer \`bpy.data\` for anything you want to run reliably.** Most "my script works sometimes" problems are an \`ops\` call running without the context it expected.
+
+---
+
+## 🔁 A Real Example: Batch-Edit a Whole Scene
+
+Here's where it stops being a toy. Loop over everything in the file and act only on the meshes — rename them and lift them a meter:
+
+\`\`\`python
+import bpy
+
+for obj in bpy.data.objects:
+    if obj.type == 'MESH':
+        obj.name = "asset_" + obj.name
+        obj.location.z += 1.0
+        print("Fixed:", obj.name)
+\`\`\`
+
+Twenty objects or two thousand, it's the same four lines. Swap the body for whatever your repetitive task is — set a material, apply a modifier, clear custom split normals before an export — and you've automated the thing you used to dread.
+
+---
+
+## 🧩 Turn It Into an Add-On
+
+Once a script is useful, wrap it so it lives in Blender as a button. The minimum shape of an add-on is \`bl_info\` + an operator class + \`register\`/\`unregister\`:
+
+\`\`\`python
+bl_info = {
+    "name": "Add Ten Cubes",
+    "blender": (4, 0, 0),
+    "category": "Object",
+}
+
+import bpy
+
+class OBJECT_OT_add_ten_cubes(bpy.types.Operator):
+    bl_idname = "object.add_ten_cubes"
+    bl_label = "Add Ten Cubes"
+
+    def execute(self, context):
+        for i in range(10):
+            bpy.ops.mesh.primitive_cube_add(location=(i * 2, 0, 0))
+        return {'FINISHED'}
+
+def register():
+    bpy.utils.register_class(OBJECT_OT_add_ten_cubes)
+
+def unregister():
+    bpy.utils.unregister_class(OBJECT_OT_add_ten_cubes)
+
+if __name__ == "__main__":
+    register()
+\`\`\`
+
+Save it as a \`.py\` file, then **Edit ▸ Preferences ▸ Add-ons ▸ Install**, point it at the file, and tick it on. Press F3 and search "Add Ten Cubes" — your script is now a real Blender command. That's the same path every add-on on the market started from.
+
+---
+
+## 🧯 Common Gotchas
+
+- **\`RuntimeError: context is incorrect\`.** An \`bpy.ops\` call ran where it couldn't — wrong editor, nothing selected, or no active object. Fix the selection, or switch to the \`bpy.data\` equivalent.
+- **Nothing happened.** Many operators act on the *active* object. Set it first: \`bpy.context.view_layer.objects.active = obj\`.
+- **\`print()\` output is invisible.** It goes to the system console, not the Text Editor — open **Window ▸ Toggle System Console** (Windows) or launch Blender from a terminal (Mac/Linux) to see it.
+- **Undo surprises.** A script can do a lot in one step; Ctrl+Z may undo more (or less) than you expect. Save before you run something big.
+- **API changed between versions.** Blender's Python API shifts between releases. If a snippet from an old tutorial errors, check the current [Blender Python API docs](https://docs.blender.org/api/current/) for the new name.
+
+---
+
+## ❓ FAQ
+
+**Do I need to know Python first?**
+No. Start by copying commands out of the Info log and changing numbers. You'll pick up the Python (loops, variables) naturally as you go — this is one of the friendliest ways to *learn* Python, actually.
+
+**Where do I see the Python for something I clicked?**
+The **Info** editor in the Scripting workspace logs it. Do the action by hand, read the line it prints, reuse it.
+
+**\`bpy.ops\` or \`bpy.data\` — which should I use?**
+\`ops\` to find out what an action is called; \`data\` to run it reliably. Context errors almost always come from \`ops\`.
+
+**Is this the same as Geometry Nodes?**
+Related idea (rules instead of hand-work), different tool. [Geometry Nodes](/blog/blender-geometry-nodes-explained) is node-based and geometry-focused; Python scripts can touch *anything* in Blender. And if you want an AI to drive Blender, that runs on top of this same Python layer — see [Blender MCP](/blog/blender-mcp-what-setup-guides-leave-out).
+
+---
+
+## 🎯 The Takeaway
+
+You don't learn Blender's Python by memorizing an API — you learn it by doing things normally, reading the command Blender echoes into the Info log, and gluing those commands together with simple loops. Start in the console, graduate to the Text Editor, remember that \`bpy.data\` is the reliable door and \`bpy.ops\` is the clicky one, and the first time a five-line script saves you an hour of manual work, you're hooked. Automate the boring parts — that's the whole point.
+
+---
+
+**Read next:** [Blender Geometry Nodes: The Three Ideas That Make It Click](/blog/blender-geometry-nodes-explained) — the other half of "build it with rules, not by hand." · [Blender MCP in 2026](/blog/blender-mcp-what-setup-guides-leave-out) — letting an AI drive this same Python layer.
+
+*Want to turn your most annoying repetitive task into a script that just works? [Book a free intro call →](https://www.blendertutoring.com/#packages) — bring the task and your file, and we'll write (and explain) the script live.*
+`,
+  },
+  {
     slug: "geometry-nodes-for-beginners",
     title: "Geometry Nodes for Beginners: Your First Procedural Setup",
     description: "Geometry Nodes looks intimidating, but your first useful setup is four nodes. A gentle, click-by-click start — what it is, where it lives, and how to scatter an object across a surface with real randomness.",

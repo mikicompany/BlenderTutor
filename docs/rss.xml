@@ -5,8 +5,15 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blender Python Scripting for Beginners</title>
+      <link>https://www.blendertutoring.com/blog/blender-python-scripting-beginners</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-python-scripting-beginners</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Every click in Blender runs a Python command — so you can automate the boring parts. Where the console lives, your first script, the bpy.ops vs bpy.data trap, a real batch example, and turning it into an add-on.</description>
+    </item>
     <item>
       <title>Geometry Nodes for Beginners: Your First Procedural Setup</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-for-beginners</link>
