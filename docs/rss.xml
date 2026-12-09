@@ -5,8 +5,29 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Geometry Nodes vs Python in Blender: Which to Learn First</title>
+      <link>https://www.blendertutoring.com/blog/geometry-nodes-vs-python</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-vs-python</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Two ways to work procedurally in Blender — node-based Geometry Nodes and bpy Python scripting. What each is best at, the learning curve, and which a beginner should start with.</description>
+    </item>
+    <item>
+      <title>The 16-Session Portfolio Scene Plan, Week by Week</title>
+      <link>https://www.blendertutoring.com/blog/portfolio-scene-16-session-plan</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/portfolio-scene-16-session-plan</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What a complete game-art environment takes, session by session — the exact path from blockout to a lit, engine-ready scene you can put in your portfolio.</description>
+    </item>
+    <item>
+      <title>Blender Rigging Basics: Armatures, Bones &amp; Parenting</title>
+      <link>https://www.blendertutoring.com/blog/blender-rigging-basics</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-rigging-basics</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A beginner's guide to rigging in Blender — add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation, and strike your first pose.</description>
+    </item>
     <item>
       <title>The BlenderTutoring Video Tutorial Selection</title>
       <link>https://www.blendertutoring.com/blog/blendertutoring-video-tutorial-selection</link>

@@ -1,5 +1,259 @@
 export const posts = [
   {
+    slug: "geometry-nodes-vs-python",
+    title: "Geometry Nodes vs Python in Blender: Which to Learn First",
+    description: "Two ways to work procedurally in Blender — node-based Geometry Nodes and bpy Python scripting. What each is best at, the learning curve, and which a beginner should start with.",
+    date: "2026-12-09",
+    thumbnail: "/blog-images/geometry-nodes-vs-python.jpg",
+    content: `
+Blender gives you two completely different ways to stop doing things by hand and start doing them by *rule*: **Geometry Nodes** and **Python**. They overlap just enough that beginners get stuck choosing — so here's the honest comparison: what each is genuinely best at, the learning curve, and which one to learn first.
+
+![Geometry Nodes vs Python in Blender](/blog-images/geometry-nodes-vs-python.jpg)
+
+> **Quick answer:** **Geometry Nodes** is a visual, node-based system for *building and manipulating geometry* — no code, live feedback, perfect for scattering, procedural models and effects. **Python (bpy)** is text-based scripting that can automate or reach *anything* in Blender — files, objects, UI, exports — not just geometry. Beginners should learn **Geometry Nodes first**: it teaches procedural thinking with zero syntax.
+
+---
+
+## 🧩 What Each One Is
+
+**Geometry Nodes** is a modifier you build by wiring **nodes** together. Data flows left to right; you never type code. It's laser-focused on *geometry* — points, meshes, instances, curves — and it updates live as you drag a slider. If the task is "make geometry from a rule" (scatter rocks, build a fence, deform a surface), this is home. The mental model is [three ideas](/blog/blender-geometry-nodes-explained), and your [first setup is four nodes](/blog/geometry-nodes-for-beginners).
+
+**Python (bpy)** is Blender's scripting language. Every click you make runs a Python command under the hood, so a script can do anything the interface can — rename 200 objects, batch-import a folder, build an add-on, automate renders and exports. It reaches the *whole* application, not just geometry. The on-ramp is [here](/blog/blender-python-scripting-beginners).
+
+---
+
+## ⚖️ Side by Side
+
+| | Geometry Nodes | Python (bpy) |
+| --- | --- | --- |
+| **Format** | Visual nodes, no typing | Text / code |
+| **Scope** | Geometry only | Everything in Blender |
+| **Feedback** | Live, interactive | Run it, then see it |
+| **Learning curve** | Gentle — no syntax | Needs a little coding comfort |
+| **Best at** | Scattering, procedural models, effects | Automation, batch jobs, tools, exports |
+| **Reusable as** | Node groups / assets | Add-ons |
+| **Needs code?** | No | Yes |
+
+---
+
+## 🎯 When To Use Which
+
+Reach for **Geometry Nodes** when the output is *geometry* and you want to tune it by eye: scattering an environment, a procedural building or plant, motion graphics, deforming a mesh to a rule. It shines when "a bit more / a bit less" is a slider, not a number in a file.
+
+Reach for **Python** when the job is *repetitive or reaches outside geometry*: rename and re-origin a whole scene, fix the same import quirk on 50 files, export a batch with consistent settings, add a button to Blender. Python doesn't care what's selected or how many — it just does the thing.
+
+And they're not rivals — advanced setups use both: Python to *drive and automate*, Geometry Nodes to *build*.
+
+---
+
+## 🧭 Which Should a Beginner Learn First?
+
+**Geometry Nodes.** Two reasons:
+
+1. **Zero syntax.** You learn to *think procedurally* — rules, ranges, fields — without fighting Python errors at the same time. That thinking transfers straight to code later.
+2. **It's where beginners' needs are.** Most "ugh, I don't want to place these by hand" problems are geometry problems, and Geometry Nodes solves them live.
+
+Pick up **Python** once you hit a wall nodes can't cross — usually automation (batch exports, file cleanup) or wanting to build a real tool. By then the procedural mindset is already yours, and the syntax is the only new part.
+
+---
+
+## ❓ FAQ
+
+**Do I need Python to use Geometry Nodes?**
+No. They're separate systems; Geometry Nodes needs no code at all.
+
+**Can Geometry Nodes do everything Python can?**
+No — it only touches geometry. It can't rename files, batch-export, or add UI. That's Python's job.
+
+**Is one "more professional"?**
+Both are used in studios. Technical artists lean on Python for pipeline tools; everyone uses Geometry Nodes for content. Knowing both is the strong position.
+
+**I already know Python — should I skip Geometry Nodes?**
+No. For geometry work, nodes are faster and more direct than scripting mesh data by hand. Different tool, different job.
+
+---
+
+## 🎯 The Takeaway
+
+Geometry Nodes and Python aren't a competition — they're a visual tool for *building geometry* and a code tool for *automating everything*. Start with Geometry Nodes to learn procedural thinking the easy way, add Python when you need to reach past geometry, and you'll have both halves of what makes Blender feel like a superpower instead of a chore.
+
+---
+
+**Read next:** [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [Blender Python scripting for beginners](/blog/blender-python-scripting-beginners)
+
+*Not sure which one your project actually needs? [Book a free intro call →](https://www.blendertutoring.com/#packages) — show me what you're trying to build or automate, and we'll pick the right tool and set it up live.*
+`,
+  },
+  {
+    slug: "portfolio-scene-16-session-plan",
+    title: "The 16-Session Portfolio Scene Plan, Week by Week",
+    description: "What a complete game-art environment takes, session by session — the exact path from blockout to a lit, engine-ready scene you can put in your portfolio.",
+    date: "2026-12-09",
+    thumbnail: "/blog-images/portfolio-scene-plan.jpg",
+    content: `
+A single polished environment is the strongest thing a game-art portfolio can carry — it proves you can model, texture, light, compose *and* ship, not just make one pretty asset. That's exactly what the **Portfolio Scene** is built to produce: 16 one-on-one sessions that take you from an empty file to a lit, engine-ready scene you'd actually show a studio. Here's the whole plan, week by week, so you can see the path before you start.
+
+![The 16-session Portfolio Scene plan, week by week](/blog-images/portfolio-scene-plan.jpg)
+
+> **Quick answer:** The **Portfolio Scene** ($679, 16 one-hour sessions) runs in phases: **blockout & direction** (sessions 1–3), **modeling** (4–7), **UVs & trims** (8–9), **texturing** (10–12), **lighting** (13–14), **rendering** (15), and **export & presentation** (16). You finish with a complete environment, final renders, and an engine-ready export — plus the workflow to do it again on your own.
+
+---
+
+## 🧱 Sessions 1–3 · Blockout & direction
+
+Before a single detail, you decide *what you're making* and rough it in. We lock a reference board and art direction, build a greybox blockout to establish scale and composition, and set the camera early so every later decision serves the shot. You leave with a scene that already reads at a silhouette level — the single biggest predictor of whether the finished piece will land.
+
+**You walk away with:** a reference board, a blocked-out scene, and a locked hero camera.
+
+## 🔨 Sessions 4–7 · Modeling
+
+Now the real geometry. We build the hero assets and the modular kit that fills the space, keeping topology clean and game-ready as we go — good topology is far cheaper to fix now than later (see [quads vs triangles](/blog/quads-vs-triangles-blender)). Modular thinking here is what lets a small set of pieces build a whole environment.
+
+**You walk away with:** finished, clean-topology models for the hero and the kit.
+
+## 🧩 Sessions 8–9 · UVs & trim sheets
+
+Unwrapping with purpose: consistent [texel density](/blog/texel-density-blender) so nothing looks softer than its neighbour, and [trim sheets](/blog/trim-sheets-in-blender) so one texture dresses a whole level. This is the step that separates a "student scene" from a shippable one.
+
+**You walk away with:** clean UVs and a trim/texture layout plan.
+
+## 🎨 Sessions 10–12 · Texturing
+
+Materials and detail — base materials, wear, storytelling grime, and the small touches that make a surface believable instead of flat. We texture to the trim plan so the whole scene stays cohesive and performant.
+
+**You walk away with:** fully textured assets that read at both hero and background distance.
+
+## 💡 Sessions 13–14 · Lighting
+
+Where a scene becomes a *shot*. We light for mood and readability, shape the composition with light and shadow, and fix the flat, grey look most beginner renders get stuck in ([why your render looks flat](/blog/blender-render-looks-flat)).
+
+**You walk away with:** a lit scene with real atmosphere and a clear focal point.
+
+## 🖼️ Session 15 · Rendering
+
+Final frames: camera, render settings, denoising, and the post touches that make the beauty shot pop — without the noise and other gremlins that eat beginner renders ([noise fixes](/blog/blender-render-noisy-fix)).
+
+**You walk away with:** portfolio-quality final renders of your scene.
+
+## 🚀 Session 16 · Export & presentation
+
+The part most tutorials skip: getting it *out* clean. Engine-ready [export to Unity or Unreal](/blog/blender-to-unity-export), and laying the piece out as a portfolio entry that shows the process, not just the result — which is [what studios actually want to see](/blog/game-art-portfolio-what-studios-want).
+
+**You walk away with:** an engine-ready export and a finished portfolio piece.
+
+---
+
+## 📋 The Plan at a Glance
+
+| Sessions | Phase | Outcome |
+| --- | --- | --- |
+| 1–3 | Blockout & direction | Reference, greybox, hero camera |
+| 4–7 | Modeling | Clean hero + modular kit |
+| 8–9 | UVs & trims | Consistent texel density, trim plan |
+| 10–12 | Texturing | Cohesive, believable materials |
+| 13–14 | Lighting | Mood, atmosphere, focal point |
+| 15 | Rendering | Portfolio-quality final frames |
+| 16 | Export & presentation | Engine-ready export + portfolio layout |
+
+---
+
+## 🎯 One Scene, The Whole Pipeline
+
+The reason a finished scene beats a folder of loose assets is simple: it proves you can take something all the way. That's the whole point of the Portfolio Scene — not sixteen disconnected lessons, but one real project carried from blockout to a piece you're proud to submit, with the workflow to repeat it on your own.
+
+*Ready to build yours? [Start with a free intro call →](https://www.blendertutoring.com/#packages) — bring an idea (or borrow one of ours) and we'll map your scene together. The full 16-session Portfolio Scene is [$679](https://www.blendertutoring.com/pay?item=scene).*
+`,
+  },
+  {
+    slug: "blender-rigging-basics",
+    title: "Blender Rigging Basics: Armatures, Bones & Parenting",
+    description: "A beginner's guide to rigging in Blender — add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation, and strike your first pose.",
+    date: "2026-12-09",
+    thumbnail: "/blog-images/blender-rigging-basics.jpg",
+    content: `
+Rigging is the step that turns a static model into something you can *pose and animate* — and it's where a lot of beginners freeze, because the armature system looks nothing like the modeling tools they just learned. It isn't as scary as it looks. Here's the honest beginner path: add a skeleton, connect it to your mesh, and strike your first pose. (This is the written companion to our rigging video series.)
+
+![Blender rigging basics — armatures, bones and parenting](/blog-images/blender-rigging-basics.jpg)
+
+> **Quick answer:** Rigging a mesh is four moves. **Add ▸ Armature** to create a skeleton, build your **bones** in Edit Mode, select the mesh *then* the armature and **Ctrl+P ▸ With Automatic Weights** to bind them, then use **Pose Mode** to move it. If a joint deforms badly, you fix it with [weight painting](/blog/blender-rig-deforms-badly) — that's the one skill that separates a clean rig from a melty one.
+
+---
+
+## 🦴 What Rigging Actually Is
+
+A rig is a **skeleton** (an *armature*) living inside your mesh. Each **bone** controls a region of the surface, so when you rotate a bone, the mesh around it bends with it. "Rigging" is two jobs: **building the bones** in sensible places, and **binding** the mesh to them so each vertex follows the right bone by the right amount (its *weight*).
+
+Get those two right and posing is easy. Get the weights wrong and elbows collapse — which is the single most common beginner frustration.
+
+---
+
+## 🧷 Step 1 · Add an armature
+
+With your model in the scene, **Add ▸ Armature**. You get a single bone. Enter **Edit Mode** to shape your skeleton:
+
+- **Extrude** (E) from a bone's tip to grow the next connected bone — the chain is how motion travels (move the upper arm, the forearm follows).
+- Position bones to sit *inside* the mesh, at the real joints. Turn on **In Front** (armature properties ▸ Viewport Display) so you can see them through the mesh.
+- A simple prop might need two or three bones; a character needs a spine, limbs and so on — but the mechanics are identical.
+
+---
+
+## 🏷️ Step 2 · Name and mirror (do this early)
+
+Name bones clearly and use the **.L / .R** suffix for left/right pairs (e.g. **arm.L**, **arm.R**). It feels fussy now, but it's what lets Blender **mirror** bones, poses and weights later — and it's miserable to rename a finished rig. Good names are half of a sane rig.
+
+---
+
+## 🔗 Step 3 · Parent the mesh (the key move)
+
+This is the step everyone gets backwards: **select the mesh first, then Shift-select the armature** (order matters), and press **Ctrl+P ▸ With Automatic Weights**. Blender binds the mesh to the skeleton and makes its best guess at how much each bone influences each vertex.
+
+Now enter **Pose Mode**, grab a bone, rotate it — and the mesh moves. That's a working rig.
+
+---
+
+## 🎨 Step 4 · Fix deformation with weight painting
+
+Automatic Weights is a *guess*, and it gets confused where bones sit close together — armpits, hips, between fingers. When a pose crumples or the wrong area moves, you correct it by **painting weights**: telling Blender exactly how much a bone owns each vertex. It's the real craft of rigging, and it has its own guide: [why your rig deforms badly, and how to fix it](/blog/blender-rig-deforms-badly).
+
+---
+
+## ⚠️ Common Beginner Gotchas
+
+- **Nothing binds / "no deform" error:** you selected in the wrong order. Mesh first, armature last, *then* Ctrl+P.
+- **The whole mesh flies off when you pose:** usually an unapplied scale or transform — **Ctrl+A ▸ All Transforms** on the mesh and armature before binding.
+- **Bones move but the mesh doesn't:** the mesh isn't parented to the armature (no Armature modifier), or you're dragging the armature in Object Mode instead of posing in Pose Mode.
+- **Elbows/knees collapse:** weight painting, not a modeling problem.
+
+---
+
+## ❓ FAQ
+
+**Do I need to rig to animate?**
+To animate *deforming* things (characters, creatures), yes. Rigid props can be animated by moving the object directly, no rig needed.
+
+**Should I use a pre-made rig like Rigify?**
+Rigify is great *after* you understand the basics — it generates a full character rig fast. Learn the manual path first so you can fix it when it misbehaves.
+
+**Why is my character melting when posed?**
+Weights. Automatic Weights got a region wrong; paint it. This is normal and expected, not a sign you did something wrong.
+
+**What's the .L / .R naming for?**
+Symmetry — it lets Blender mirror bones, poses and weight painting across the body. Set it up before you rig the second side.
+
+---
+
+## 🎯 The Takeaway
+
+Rigging is four moves — add an armature, build bones, parent with automatic weights, pose — plus one real skill, weight painting, for when the deformation misbehaves. It looks alien next to modeling, but the loop is small, and once a model bends where you tell it to, the whole world of animation opens up. Start with a simple two-bone prop, nail the parenting order, and build up from there.
+
+---
+
+**Read next:** [Weight Painting in Blender: Why Your Rig Deforms Badly](/blog/blender-rig-deforms-badly) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners)
+
+*Rig fighting you — bones that won't bind, or a character that melts when you pose it? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Rigging is one of those things that clicks fast with someone watching the exact spot it goes wrong.*
+`,
+  },
+  {
     slug: "blendertutoring-video-tutorial-selection",
     title: "The BlenderTutoring Video Tutorial Selection",
     description: "A hand-picked selection of free BlenderTutoring video tutorials to watch — then work through the full playlist, and bring your questions to a 1-on-1.",
