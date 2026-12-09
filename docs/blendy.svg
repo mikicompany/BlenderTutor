@@ -1,0 +1,35 @@
+<svg viewBox="0 0 240 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blendy, the Blender Tutoring mascot">
+  <defs>
+    <linearGradient id="blendyBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F89A42"/>
+      <stop offset="1" stop-color="#E2680B"/>
+    </linearGradient>
+  </defs>
+  <!-- node antenna (a nod to Geometry Nodes) -->
+  <line x1="120" y1="58" x2="120" y2="36" stroke="#E2680B" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="120" cy="30" r="11" fill="#F89A42" stroke="#E2680B" stroke-width="3"/>
+  <!-- arms -->
+  <path d="M50 150 C 28 142 22 118 33 104" fill="none" stroke="#E2680B" stroke-width="17" stroke-linecap="round"/>
+  <path d="M190 158 C 212 162 218 182 209 196" fill="none" stroke="#E2680B" stroke-width="17" stroke-linecap="round"/>
+  <!-- feet -->
+  <ellipse cx="96" cy="230" rx="20" ry="11" fill="#C85B08"/>
+  <ellipse cx="146" cy="230" rx="20" ry="11" fill="#C85B08"/>
+  <!-- body -->
+  <path d="M120 56 C 182 56 198 106 198 142 C 198 200 164 226 120 226 C 76 226 42 200 42 142 C 42 106 58 56 120 56 Z" fill="url(#blendyBody)"/>
+  <!-- cheeks -->
+  <circle cx="78" cy="162" r="10" fill="#FBB974" opacity="0.75"/>
+  <circle cx="162" cy="162" r="10" fill="#FBB974" opacity="0.75"/>
+  <!-- eyes -->
+  <circle cx="100" cy="134" r="25" fill="#ffffff"/>
+  <circle cx="142" cy="134" r="25" fill="#ffffff"/>
+  <!-- left pupil: the signature Blender blue eye -->
+  <circle cx="104" cy="138" r="13" fill="#245787"/>
+  <circle cx="104" cy="138" r="6" fill="#0f1011"/>
+  <circle cx="108" cy="134" r="4" fill="#ffffff"/>
+  <!-- right pupil -->
+  <circle cx="138" cy="138" r="13" fill="#245787"/>
+  <circle cx="138" cy="138" r="6" fill="#0f1011"/>
+  <circle cx="142" cy="134" r="4" fill="#ffffff"/>
+  <!-- smile -->
+  <path d="M102 170 Q 121 188 140 170" fill="none" stroke="#7A3406" stroke-width="7" stroke-linecap="round"/>
+</svg>
