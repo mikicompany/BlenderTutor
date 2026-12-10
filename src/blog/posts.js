@@ -1,5 +1,141 @@
 export const posts = [
   {
+    slug: "geometry-nodes-instance-on-points",
+    title: "Instance on Points: The One Geometry Nodes Idea That Unlocks Everything",
+    description: "If you learn one Geometry Nodes node, make it Instance on Points. Here's what it does, the three inputs that matter, and why scattering, arrays, hair, crowds and procedural models are all the same trick underneath.",
+    date: "2026-12-10",
+    thumbnail: "/blog-images/geonodes-instances.jpg",
+    content: `
+People spend weeks poking at Geometry Nodes before it clicks that most of what they're trying to build is the *same move*: put copies of one thing onto a set of locations. In Blender that move has a name — **Instance on Points** — and once you really understand it, scattering rocks, building a brick wall, growing grass, filling a crowd and assembling a procedural model all stop being separate tutorials. They're one node with different inputs.
+
+![Instance on Points scattering copies of an object across a set of locations](/blog-images/geonodes-instances.jpg)
+
+> **Quick answer:** **Instance on Points** takes a set of *points* and places a copy (an "instance") of some *geometry* on each one. Change where the points are and you change the layout; change the geometry and you change what gets placed; feed it rotation and scale and the copies vary. Nearly every "scatter / array / fill" setup in Blender is this one node.
+
+---
+
+## 🧩 The three questions it answers
+
+Every Instance on Points setup is really you answering three questions, which map exactly to the node's three important inputs:
+
+1. **Where?** — the **Points** input. A grid, a circle, the surface of a mesh, the vertices of your own object — anything that produces points. This is the "where do the copies go" question.
+2. **What?** — the **Instance** input. The object or geometry you want copied. A single rock, a window frame, a blade of grass, a whole sub-assembly.
+3. **How?** — the **Rotation** and **Scale** inputs. Leave them empty and every copy is identical and boring. Feed them a little randomness and the result instantly looks real.
+
+If a scatter looks wrong, it's almost always one of those three you haven't thought about yet.
+
+---
+
+## 🌱 Why "instances" and not just copies
+
+This is the part that pays off later. An instance is not a real, separate copy of the geometry — it's a *pointer* that says "draw the original here, with this rotation and scale." Ten thousand instances of a tree cost almost nothing, because Blender stores the tree once and just remembers ten thousand transforms.
+
+That's why you can scatter a forest, a field of grass, or a city of buildings and still orbit the viewport. The moment you **Realize Instances** (a separate node), every copy becomes genuine geometry you can edit individually — and your scene gets heavy. The rule of thumb: stay in instances as long as you possibly can, and only realize when a later node genuinely needs real points or faces to work on.
+
+---
+
+## 🎲 The randomness that sells it
+
+A perfect grid of identical copies reads as "computer did this." Three cheap tweaks fix it, and they're the same three every artist reaches for:
+
+- **Random rotation** on Z — so copies aren't all facing the same way.
+- **Random scale** in a sensible range (say 0.8–1.3) — so sizes vary.
+- **Fewer, jittered points** — a pure grid is a dead giveaway; add a touch of randomness to position, or scatter on a surface with a density texture instead.
+
+A **Random Value** node wired into Rotation and Scale, with a different *seed* per instance, is the whole trick. This is exactly the "field" idea from the series — a value that's different at every point — so if that word still feels fuzzy, the [intermediate guide on attributes and fields](/blog/geometry-nodes-intermediate) is the one to read next.
+
+---
+
+## 🔧 Where you'll actually use it
+
+- **Scattering** — rocks on terrain, props in a scene, debris. (The [beginner guide](/blog/geometry-nodes-for-beginners) builds exactly this as your first setup.)
+- **Arrays** — fence posts, railway sleepers, a row of buildings. Points on a line, one instance each.
+- **Hair and grass** — points on a surface, a thin instance on each, random rotation and scale.
+- **Crowds and forests** — a handful of base meshes instanced thousands of times.
+- **Procedural models** — bricks in a wall, bolts on a panel, keys on a keyboard. Modelling by placement instead of by hand.
+
+---
+
+## 🎯 The underlying idea
+
+Instance on Points is the clearest example of what Geometry Nodes *is*: you don't model the result, you describe the rule that produces it. Decide where the points are, what sits on them, and how much each copy varies — and the forest, the wall or the crowd falls out of those three decisions.
+
+New to all of this? Start with the map: **[the three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained)**, then build your [first setup](/blog/geometry-nodes-for-beginners). And if you're still deciding between nodes and code for this kind of work, here's [Geometry Nodes vs Python](/blog/geometry-nodes-vs-python).
+
+---
+
+*Scatter looking fake and not sure which of the three inputs is the problem? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen — this is a five-minute fix with someone watching, and a long afternoon alone.*
+`,
+  },
+  {
+    slug: "geometry-nodes-vs-modifiers",
+    title: "Geometry Nodes vs Modifiers in Blender: When to Reach for Each",
+    description: "Geometry Nodes can do almost everything the classic modifiers do — so should you still use Array, Mirror, Bevel and Subdivision? A clear breakdown of when each is the right tool, with no dogma.",
+    date: "2026-12-10",
+    thumbnail: "/blog-images/geonodes-procedural.jpg",
+    content: `
+Here's a question that stalls a lot of people partway into learning Geometry Nodes: if nodes can array, mirror, bevel and deform geometry, *why are the old modifiers still there* — and which should you actually use? The honest answer is that they're both the modifier stack, and the right choice is about effort and control, not about one being modern and one being old.
+
+![Procedural geometry built with nodes — the same stack the classic modifiers live in](/blog-images/geonodes-procedural.jpg)
+
+> **Quick answer:** Reach for a **classic modifier** (Array, Mirror, Bevel, Subdivision Surface, Solidify…) when it does exactly what you need in one click — which is often. Reach for **Geometry Nodes** when you need logic the fixed modifiers can't express: conditional placement, randomness, driving values with textures or attributes, or a reusable tool you'll tweak for years. They stack together, so it's rarely either/or.
+
+---
+
+## 🧱 They live in the same place
+
+This surprises people: **Geometry Nodes is itself a modifier.** Open the modifier stack and "Geometry Nodes" sits in the same list as Array and Bevel, evaluated top to bottom like the rest. So you're never really choosing between two systems — you're choosing which entry to add to the same stack. You can have a Mirror, then a Geometry Nodes modifier, then a Subdivision Surface, all cooperating.
+
+That reframes the whole question. It's not "nodes *or* modifiers," it's "what's the least effort for this step."
+
+---
+
+## ✅ When a classic modifier wins
+
+Use the fixed modifier when it already does the job:
+
+- **Subdivision Surface** — smoothing. Nodes can subdivide, but nothing beats one Subsurf modifier for organic shading.
+- **Mirror** — symmetrical modelling. One checkbox, done.
+- **Bevel** — rounding edges globally. Fast, predictable.
+- **Solidify** — giving a surface thickness.
+- **Array** — a *simple, regular* repeat along one direction.
+
+If the setting you want is a slider on a built-in modifier, use the built-in modifier. Rebuilding it in nodes is a learning exercise, not a workflow.
+
+---
+
+## 🚀 When Geometry Nodes wins
+
+Reach for nodes the moment the task needs a *decision* or a *rule* the fixed modifiers can't make:
+
+- **Conditional or varied placement** — "scatter these, but only on slopes under 30°, and rotate each randomly." No classic modifier does this; [Instance on Points](/blog/geometry-nodes-instance-on-points) does it easily.
+- **Driven by data** — size, density or colour controlled by a texture, a weight, or a [field](/blog/geometry-nodes-intermediate).
+- **Non-linear arrays** — copies along a curve, around a circle, filling a surface — not just a straight line.
+- **A reusable tool** — wrap the whole thing in a node group with your own sliders and hand it to a teammate (covered in the [advanced guide](/blog/geometry-nodes-advanced)).
+- **One setup, many results** — change an input and the model rebuilds, instead of redoing manual edits.
+
+The test: *if you can describe it as a rule, nodes will do it. If it's a one-click standard operation, the modifier is faster.*
+
+---
+
+## 🤔 The grey area: Array
+
+Array is the honest overlap. The classic **Array modifier** is perfect for a fixed, evenly spaced repeat — fence boards, stairs, a radiator. The moment you want the copies to vary (random rotation, skipped gaps, following a surface, thinning out with distance), you've outgrown it and nodes are the answer. A good instinct: start with the Array modifier, and only move to nodes when you catch yourself wishing it had a setting it doesn't.
+
+---
+
+## 🎯 The underlying idea
+
+Modifiers are fixed tools that do one thing well. Geometry Nodes is a blank language you assemble into *any* tool — including re-creations of those modifiers, which is why it feels like it replaces them. It doesn't. It fills the gaps between them. The strong artists use both: fixed modifiers for the standard moves, nodes for everything that needs a rule.
+
+If nodes are still new, read **[the three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained)** first — it's the map for the whole topic — then build your [first node setup](/blog/geometry-nodes-for-beginners).
+
+---
+
+*Not sure whether your problem is a one-click modifier or a nodes job? [Book a free intro call →](https://www.blendertutoring.com/#packages) — describe what you're trying to build and I'll tell you the shortest path to it.*
+`,
+  },
+  {
     slug: "geometry-nodes-vs-python",
     title: "Geometry Nodes vs Python in Blender: Which to Learn First",
     description: "Two ways to work procedurally in Blender — node-based Geometry Nodes and bpy Python scripting. What each is best at, the learning curve, and which a beginner should start with.",
@@ -470,7 +606,7 @@ Geometry Nodes is the part of Blender people bounce off hardest — a wall of no
 
 ![A clean Blender render of one object scattered evenly across a surface — the first thing you build with Geometry Nodes](/blog-images/geonodes-scatter.jpg)
 
-> **Quick answer:** Geometry Nodes is Blender's **rule-based, non-destructive** way to build geometry — instead of placing 500 rocks by hand, you tell Blender *"scatter this across that"* and it does it, updating live when you change the rule. Add a **Geometry Nodes modifier**, click **New**, and your first scatter is: **Distribute Points on Faces → Instance on Points**, fed by an **Object Info** node. That's it.
+> **Quick answer:** Geometry Nodes is Blender's **rule-based, non-destructive** way to build geometry — instead of placing 500 rocks by hand, you tell Blender *"scatter this across that"* and it does it, updating live when you change the rule. Add a **Geometry Nodes modifier**, click **New**, and your first scatter is: **Distribute Points on Faces → Instance on Points**, fed by an **Object Info** node. That's it. (That middle node is the one worth really understanding — [here's why Instance on Points unlocks almost everything](/blog/geometry-nodes-instance-on-points).)
 
 ---
 
@@ -4327,6 +4463,20 @@ Geometry nodes is not a modelling tool with a strange interface. It is a small d
 Which is also why it is worth the effort. A tutorial gives you one scattered-rock setup. The three ideas give you every setup you can describe — and, eventually, the much better position of being able to look at someone else's node tree and simply read it.
 
 Be aware it is easy to build something that brings your machine to its knees, too; procedural does not mean free, and [the usual performance rules still apply](/blog/blender-running-slow).
+
+---
+
+## The full Geometry Nodes path
+
+This article is the map. Here is the ground, in the order that actually works:
+
+1. **[Geometry Nodes for Beginners: Your First Procedural Setup](/blog/geometry-nodes-for-beginners)** — four nodes, click by click. Scatter one object across a surface with real randomness. Start here if you have never opened the editor.
+2. **[Attributes, Fields & Real Control](/blog/geometry-nodes-intermediate)** — the "field" idea that trips everyone up, made concrete. This is where you stop copying setups and start steering them.
+3. **[Repeat Zones, Simulation & Reusable Tools](/blog/geometry-nodes-advanced)** — loops, simple sims, and wrapping a tree into a node group you can hand to someone else.
+
+And one question worth settling early: **[Geometry Nodes vs Python — which to learn first](/blog/geometry-nodes-vs-python)**. Short version: nodes for geometry you want to see and tweak, Python for logic and batch work. Most artists want nodes first.
+
+Two ideas it helps to have straight before part 1: **[Geometry Nodes vs Modifiers — when to reach for each](/blog/geometry-nodes-vs-modifiers)**, and **[Instance on Points, the one node that unlocks most setups](/blog/geometry-nodes-instance-on-points)**.
 
 ---
 
