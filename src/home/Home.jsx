@@ -13,7 +13,7 @@ import WorkCarousel from "../work/WorkCarousel";
 import Testimonials from "../testimonials/Testimonials";
 import FAQ from "../faq/FAQ";
 import Footer from "../footer/Footer";
-import { BOOKING_URL, BOOKING_LABEL } from "../lib/links";
+import { BOOKING_URL } from "../lib/links";
 
 // Shared by the hero buttons so the fixed navbar does not cover the heading
 // of whichever section is scrolled to.
@@ -23,6 +23,13 @@ const scrollToSection = (selector) => {
   const top = element.getBoundingClientRect().top + window.scrollY - 70;
   window.scrollTo({ top, behavior: "smooth" });
 };
+
+// Portrait shown beside the tutor's name in the hero. Left null on purpose:
+// /tutors/miki-butler.jpg is only a 160px logo mark, not a photo, and a logo
+// in the face slot reads as a placeholder. To switch it on, add a square
+// portrait (at least 200x200) to public/tutors/ and set, for example:
+//   const TUTOR_PORTRAIT = "/tutors/miki-butler-portrait.jpg";
+const TUTOR_PORTRAIT = null;
 
 // A number that counts up once, the first time it scrolls into view. Honours
 // prefers-reduced-motion by showing the final figure immediately.
@@ -200,7 +207,10 @@ const Home = () => {
 
         {/* HERO SECTION — the id also gives the navbar logo's #hero link a
             real target, and lets click tracking name this section. */}
-        <section id="hero" className="h-screen w-full flex flex-col items-center justify-center text-center px-6">
+        {/* min-height rather than a fixed h-screen: with the tutor line added,
+            a short phone would otherwise clip the buttons off the first
+            screen. The top padding clears the fixed navbar. */}
+        <section id="hero" className="min-h-[100svh] w-full flex flex-col items-center justify-center text-center px-6 pt-28 pb-16">
           <motion.div
             variants={container}
             initial="hidden"
@@ -212,7 +222,7 @@ const Home = () => {
               className="uppercase tracking-[0.2em] text-[11px] md:text-[12px] mb-4 font-bold"
               style={{color: '#F37D16'}}
             >
-              1-on-1 Blender Tutoring
+              1-on-1 Blender Tutoring for 3D Modeling &amp; Game Art
             </motion.h2>
 
             {/* The promise leads. The brand is already in the navbar, the tab
@@ -227,14 +237,45 @@ const Home = () => {
               <span className="text-orange-500">Blender game art pipeline</span>
             </motion.h1>
 
+            {/* States the offer outright on the first screen: what it is
+                (1-on-1 3D art mentorship for games) and who it is from. */}
             <motion.p
               variants={fadeInUp}
-              className="max-w-xl text-gray-300 text-base md:text-lg leading-relaxed mb-10"
+              className="max-w-xl text-gray-100 text-base md:text-lg leading-relaxed mb-6"
             >
-              Personalized mentoring for building high-quality, optimized game
-              assets — from low-poly modeling to engine-ready exports. Taught
-              live, one student at a time.
+              One-on-one 3D art mentorship for video games — personal guidance
+              from a working industry professional, from low-poly modeling to
+              engine-ready exports. Taught live, one student at a time.
             </motion.p>
+
+            {/* The person behind the offer. People hire a specific tutor, so
+                the name and credentials sit in the first screen instead of
+                four sections down. Everything here is already published in the
+                Meet Your Tutor section and the credentials strip below. */}
+            <motion.div
+              variants={fadeInUp}
+              className={`flex items-center gap-3 mb-9 ${
+                TUTOR_PORTRAIT ? "text-left" : "text-center"
+              }`}
+            >
+              {TUTOR_PORTRAIT && (
+                <img
+                  src={TUTOR_PORTRAIT}
+                  alt="Miki Butler"
+                  width="48"
+                  height="48"
+                  className="w-12 h-12 rounded-full object-cover border border-orange-500/60 shrink-0"
+                />
+              )}
+              <p className="leading-snug">
+                <span className="block text-white font-semibold text-[15px]">
+                  Taught by Miki Butler
+                </span>
+                <span className="block text-gray-200 text-[13px]">
+                  Senior Environment Artist · 18 years · Capcom, EA &amp; Ubisoft
+                </span>
+              </p>
+            </motion.div>
 
             <motion.div
               variants={fadeInUp}
@@ -249,12 +290,14 @@ const Home = () => {
                 className="cta-sheen w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 text-[15px] font-bold text-black rounded-xl transition-all hover:shadow-[0_0_20px_rgba(255,165,0,0.5)]"
                 style={{ backgroundColor: "#F37D16" }}
               >
-                {BOOKING_LABEL} <ArrowRight size={18} />
+                Book a free 15-minute call <ArrowRight size={18} />
               </a>
 
+              {/* Border and text lifted from gray-700 so the secondary button
+                  is still readable over the video on a phone in daylight. */}
               <button
                 onClick={() => scrollToSection("#about")}
-                className="w-full md:w-auto px-7 py-3.5 text-[15px] bg-transparent border border-gray-700 text-white rounded-xl transition-all hover:border-orange-500/60 hover:text-orange-400"
+                className="w-full md:w-auto px-7 py-3.5 text-[15px] bg-black/30 border border-gray-400 text-white rounded-xl transition-all hover:border-orange-500/60 hover:text-orange-400"
               >
                 How it works
               </button>
@@ -262,7 +305,7 @@ const Home = () => {
 
             <motion.p
               variants={fadeInUp}
-              className="text-gray-500 text-xs mt-5"
+              className="text-gray-300 text-xs mt-5"
             >
               15 minutes · No cost · No commitment
             </motion.p>

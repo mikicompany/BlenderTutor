@@ -25,7 +25,21 @@ const ShareButton = () => {
     return () => clearTimeout(t);
   }, [state]);
 
+  // On the home page the button waits until the visitor has scrolled past the
+  // hero: parked mid-right it sits on top of the first-screen headline copy on
+  // a phone. Every other page shows it straight away.
+  const isHome = pathname === "/";
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
   if (HIDDEN_ON.includes(pathname.replace(/\/$/, ""))) return null;
+  if (isHome && !pastHero) return null;
 
   const handleShare = async () => setState(await shareCurrentPage());
 
