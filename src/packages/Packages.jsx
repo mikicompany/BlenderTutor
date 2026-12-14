@@ -3,6 +3,15 @@ import { motion } from "framer-motion";
 import { Check, Target, Gift } from "lucide-react"; // npm install lucide-react
 import { BOOKING_URL } from "../lib/links";
 import { CURRENCIES, loadRates, formatConverted } from "../lib/currency";
+import PackageQuiz from "./PackageQuiz";
+
+// Maps a card to the id the quiz recommends, so the matching card can be
+// highlighted once the visitor has an answer.
+const PKG_ID = {
+  Starter: "starter",
+  "Portfolio Prop": "prop",
+  "Portfolio Scene": "scene",
+};
 
 // The packages are sold on what a student ends up with, not on how many hours
 // they buy — so each one that promises an outcome states it as a guarantee,
@@ -87,6 +96,8 @@ const REFERRAL_CREDIT = 20;
 const Packages = () => {
   const [rates, setRates] = useState(null)
   const [currency, setCurrency] = useState("USD")
+  // The package the quiz recommended, or null until it has been answered.
+  const [rec, setRec] = useState(null)
 
   useEffect(() => {
     let cancelled = false
@@ -125,9 +136,15 @@ const Packages = () => {
           </p>
         </motion.div>
 
+        {/* Three questions, one recommendation — for the visitor who is
+            interested but not sure which card to pick. */}
+        <PackageQuiz onResult={setRec} />
+
         {/* Pricing Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {packages.map((pkg, index) => (
+          {packages.map((pkg, index) => {
+            const isMatch = rec && PKG_ID[pkg.name] === rec;
+            return (
             <motion.div
               key={pkg.name}
               initial={{ opacity: 0, y: 30 }}
@@ -135,14 +152,16 @@ const Packages = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className={`relative p-6 rounded-xl border ${
-                pkg.highlighted
+                isMatch
+                  ? "border-orange-500 bg-orange-500/10 ring-2 ring-orange-500/40"
+                  : pkg.highlighted
                   ? "border-orange-500/50 bg-orange-500/5"
                   : "border-white/5 bg-white/[0.03]"
               } flex flex-col`}
             >
-              {pkg.badge && (
+              {(isMatch || pkg.badge) && (
                 <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-orange-500 text-black text-[9px] font-black uppercase px-3 py-0.5 rounded-full whitespace-nowrap">
-                  {pkg.badge}
+                  {isMatch ? "Your match" : pkg.badge}
                 </span>
               )}
 
@@ -233,7 +252,8 @@ const Packages = () => {
                 Start with a free call
               </a>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Referral — the one discount worth running for a 1:1 service: it
