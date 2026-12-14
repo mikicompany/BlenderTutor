@@ -48,15 +48,15 @@ const packages = [
   },
   {
     name: "Portfolio Scene",
-    // Quote-on-call, anchored at $640 USD (16 sessions, ~$40/hr — the next
-    // step down the per-hour ladder from the $349 Prop's ~$44, and $58 under
-    // buying two Props). Kept off the card on purpose: the flagship tier
-    // converts better after a conversation than as a cold number, and the
-    // commitment note below reads as a discussion rather than a disclaimer.
-    // $640 is the firm quote, not a starting point to negotiate up from.
-    price: null,
-    priceNote: "Priced in USD on your free call",
-    unit: "16 sessions",
+    // Firm published price: $679 for 16 sessions (~$42/hr — a step down the
+    // per-hour ladder from the $349 Prop's ~$44). Shown on the card because a
+    // hidden flagship price reads as "too expensive" and loses people before
+    // they ever book the call. Keep in sync with ITEMS.scene in lib/payments.js.
+    price: "679",
+    unit: "USD for 16 sessions",
+    // à-la-carte total (16 x $49), struck through to substantiate the saving.
+    compareAt: "784",
+    compareNote: "bought as 16 single sessions",
     description: "A complete environment, built the way studios build them.",
     outcome: "You finish with a full scene in your portfolio.",
     features: [

@@ -28,7 +28,10 @@ const scrollToSection = (selector) => {
 // prefers-reduced-motion by showing the final figure immediately.
 const StatCounter = ({ to, suffix = "", label, duration = 1400 }) => {
   const ref = useRef(null);
-  const [val, setVal] = useState(0);
+  // Starts at the REAL value, so the prerendered HTML, no-JS visitors, slow
+  // connections and crawlers all see "18+" rather than "0+". The count-up is a
+  // progressive enhancement layered on top once JS runs.
+  const [val, setVal] = useState(to);
 
   useEffect(() => {
     const el = ref.current;
@@ -36,7 +39,7 @@ const StatCounter = ({ to, suffix = "", label, duration = 1400 }) => {
     const reduce =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (reduce || typeof IntersectionObserver === "undefined") {
       setVal(to);
       return;
     }
@@ -47,6 +50,7 @@ const StatCounter = ({ to, suffix = "", label, duration = 1400 }) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting || started) return;
           started = true;
+          setVal(0); // rewind just before animating up to the real value
           const start = performance.now();
           const step = (now) => {
             const p = Math.min(1, (now - start) / duration);
