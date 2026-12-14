@@ -6,6 +6,7 @@ import Navbar from "../navbar/Navbar"
 import Footer from "../footer/Footer"
 import { posts } from "../blog/posts"
 import { BOOKING_URL, BOOKING_LABEL } from "../lib/links"
+import FreeCallIncludes from "../booking/FreeCallIncludes"
 
 // Pillar / hub page: organises the blog into a single learning path. It links
 // the key articles into a topic cluster — good for readers (a clear route
@@ -196,6 +197,9 @@ const StartHere = () => {
             Reading is great. A senior game artist watching your screen and
             fixing the exact thing you're stuck on is faster. First call is free.
           </p>
+          <div className="mb-7">
+            <FreeCallIncludes variant="compact" />
+          </div>
           <a
             href={BOOKING_URL}
             target="_blank"

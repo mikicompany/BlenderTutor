@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { BOOKING_URL } from "../lib/links";
+import FreeCallIncludes from "../booking/FreeCallIncludes";
 
 // A strong, consistent booking call-to-action at the foot of every article.
 // The blog pulls in readers from search; this is the hand-off from "I read a
@@ -19,6 +20,7 @@ const BlogCTA = () => (
       call and get it unstuck live — one-on-one with a senior environment artist who
       ships game art for a living. No cost, no commitment.
     </p>
+    <FreeCallIncludes variant="compact" />
     <a
       href={BOOKING_URL}
       target="_blank"

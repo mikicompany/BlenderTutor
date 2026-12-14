@@ -13,6 +13,7 @@ import WorkCarousel from "../work/WorkCarousel";
 import Testimonials from "../testimonials/Testimonials";
 import FAQ from "../faq/FAQ";
 import Footer from "../footer/Footer";
+import FreeCallIncludes from "../booking/FreeCallIncludes";
 import { BOOKING_URL } from "../lib/links";
 
 // Shared by the hero buttons so the fixed navbar does not cover the heading
@@ -342,6 +343,11 @@ const Home = () => {
             </span>
           </div>
         </section>
+
+        {/* What the free call includes, right after the first screen: the
+            question at the booking button is "review or sales pitch?", so the
+            answer sits one scroll below it instead of inside the FAQ. */}
+        <FreeCallIncludes />
 
         {/* Order matters here: what you get, then who teaches it, then what it
             costs. Pricing used to sit directly under the hero, which asked
