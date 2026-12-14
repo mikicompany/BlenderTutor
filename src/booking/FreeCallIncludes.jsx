@@ -9,7 +9,7 @@ import { BOOKING_URL } from "../lib/links";
 //
 // One list so the home page, the blog CTA and /start can never drift apart.
 // Keep it consistent with the FAQ answer in faq/FAQ.jsx.
-export const FREE_CALL_ITEMS = [
+const FREE_CALL_ITEMS = [
   "A chat about your Blender experience and goals",
   "An assessment of which skills to build next",
   "A recommendation for the best package for you",

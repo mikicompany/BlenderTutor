@@ -13,18 +13,15 @@ import {
   Wallet,
   CheckCircle2,
   Info,
-  Clock,
 } from "lucide-react"
 import { FaPaypal, FaCcVisa, FaCcMastercard, FaCcAmex } from "react-icons/fa"
 import Navbar from "../navbar/Navbar"
-import BookingCalendar from "./BookingCalendar"
 import {
   resolveItem,
   resolveName,
   methodsFor,
   transfersToShow,
 } from "../lib/payments"
-import { HOST_TIMEZONE } from "../lib/availability"
 import { CURRENCIES, loadRates, formatConverted } from "../lib/currency"
 import { trackPaymentClick } from "../lib/tracking"
 
@@ -32,12 +29,13 @@ import { trackPaymentClick } from "../lib/tracking"
 // menu, excluded from the sitemap, and marked noindex — a payment page in
 // search results is at best confusing and at worst something to impersonate.
 //
-// It does both halves of starting a session: take the money, then book the
-// time. Splitting those across two links is how a paid student ends up never
-// scheduling, or scheduling into the free 15-minute consult by mistake.
+// Payment only. Scheduling is not done here: the time is agreed separately
+// (the session is confirmed by email once payment arrives). The old in-page
+// booking calendar was removed from this page on purpose, so the link does one
+// job. src/pay/BookingCalendar.jsx and lib/availability.js are kept, unused.
 //
 // It takes two optional query parameters:
-//   ?item=session|prop   which package is being paid for (default: session)
+//   ?item=session|prop|scene   which package is being paid for (default: session)
 //   ?name=Alex           puts "Prepared for Alex" at the top
 //
 // Neither is required, so the bare /pay URL is always valid.
@@ -62,21 +60,12 @@ const ICONS = {
   wise: Globe,
 }
 
-// The page is two things in sequence — pay, then pick a time — and numbering
-// them is what stops the calendar at the bottom reading as an alternative to
-// paying rather than the step after it.
-const Step = ({ n, title, children }) => (
-  <div className="flex gap-4">
-    <span
-      aria-hidden="true"
-      className="shrink-0 w-7 h-7 rounded-full bg-orange-500/15 text-orange-500 text-xs font-bold flex items-center justify-center"
-    >
-      {n}
-    </span>
-    <div className="flex-1 min-w-0">
-      <h2 className="text-base font-bold mb-4 mt-0.5">{title}</h2>
-      {children}
-    </div>
+// The page is a single job — take the payment — so it is one titled section
+// rather than a numbered sequence.
+const PaySection = ({ title, children }) => (
+  <div>
+    <h2 className="text-base font-bold mb-4 mt-0.5">{title}</h2>
+    {children}
   </div>
 )
 
@@ -130,10 +119,6 @@ const Pay = () => {
   // exactly as it was before.
   const justPaid = params.get("paid") === "1"
 
-  // The slot chosen in step one, so step two can name it instead of asking
-  // for money against nothing in particular.
-  const [bookedSlot, setBookedSlot] = useState(null)
-
   const [rates, setRates] = useState(null)
   const [currency, setCurrency] = useState("USD")
 
@@ -159,10 +144,10 @@ const Pay = () => {
   return (
     <div className="relative w-full min-h-screen bg-black">
       <Helmet>
-        <title>Book and pay for your session — Blender Tutoring</title>
+        <title>Pay for your session — Blender Tutoring</title>
         <meta
           name="description"
-          content="Choose a time for your Blender Tutoring session, then pay. Card, PayPal or Wise."
+          content="Pay for your Blender Tutoring session. Card, PayPal or Wise."
         />
         {/* Sent privately, so it has no business being indexed — and a
             payment page in search results is worth impersonating. */}
@@ -175,11 +160,11 @@ const Pay = () => {
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content="Book and pay for your Blender session — Blender Tutoring"
+          content="Pay for your Blender session — Blender Tutoring"
         />
         <meta
           property="og:description"
-          content="1:1 Blender tutoring with a senior environment artist. Pick your time, then pay securely."
+          content="1:1 Blender tutoring with a senior environment artist. Pay securely by card, PayPal or Wise."
         />
         <meta
           property="og:image"
@@ -195,11 +180,11 @@ const Pay = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Book and pay for your Blender session — Blender Tutoring"
+          content="Pay for your Blender session — Blender Tutoring"
         />
         <meta
           name="twitter:description"
-          content="1:1 Blender tutoring with a senior environment artist. Pick your time, then pay securely."
+          content="1:1 Blender tutoring with a senior environment artist. Pay securely by card, PayPal or Wise."
         />
         <meta
           name="twitter:image"
@@ -214,14 +199,14 @@ const Pay = () => {
         <p className="text-orange-500 uppercase tracking-[0.3em] text-[10px] font-bold mb-3">
           Payment
         </p>
-        <h1 className="text-3xl font-bold mb-2">Book and pay for your session</h1>
+        <h1 className="text-3xl font-bold mb-2">Pay for your session</h1>
         {name ? (
           <p className="text-gray-400 text-sm mb-10">
             Prepared for <span className="text-white font-medium">{name}</span>.
           </p>
         ) : (
           <p className="text-gray-400 text-sm mb-10">
-            Pick a time, then pay. Takes about two minutes.
+            Takes about two minutes.
           </p>
         )}
 
@@ -304,56 +289,14 @@ const Pay = () => {
         </div>
 
         <div className="space-y-12">
-          {/* The section id is what the booking-click tracking reports as the
-              origin of a click, so a booking started here is distinguishable
-              from one started on the home page. */}
-          <section id="book-session">
-            <Step n="1" title="Pick your time">
-              <BookingCalendar
-                item={item}
-                prefillName={name}
-                alreadyPaid={justPaid}
-                onBooked={setBookedSlot}
-              />
-            </Step>
-          </section>
-
-          <Step n="2" title={justPaid ? "Payment received" : "Pay for the session"}>
+          <PaySection title={justPaid ? "Payment received" : "Pay for the session"}>
             {justPaid && (
               <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.07] p-5 flex gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-px" />
                 <p className="text-[13px] text-emerald-50/90 leading-relaxed">
                   Thanks — that went through. Your receipt is on its way by
-                  email from the payment provider, and your session is
-                  confirmed.
-                </p>
-              </div>
-            )}
-
-            {/* Named once a slot is chosen, so the payment is attached to a
-                specific session rather than being money asked for in the
-                abstract. */}
-            {!justPaid && bookedSlot && (
-              <div className="rounded-xl border border-orange-500/25 bg-orange-500/[0.07] p-4 mb-4 flex gap-2.5">
-                <Clock className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
-                <p className="text-[13px] text-orange-100/90 leading-relaxed">
-                  Holding{" "}
-                  <strong className="font-semibold">
-                    {/* Pacific, matching step one. The same slot shown on two
-                        different clocks on one page is how somebody ends up
-                        certain of the wrong hour. */}
-                    {new Intl.DateTimeFormat("en-US", {
-                      weekday: "long",
-                      day: "numeric",
-                      month: "long",
-                      hour: "numeric",
-                      minute: "2-digit",
-                      hour12: true,
-                      timeZone: HOST_TIMEZONE,
-                      timeZoneName: "short",
-                    }).format(new Date(bookedSlot))}
-                  </strong>{" "}
-                  for you. It is confirmed once payment arrives.
+                  email from the payment provider. I&apos;ll be in touch to
+                  confirm your time.
                 </p>
               </div>
             )}
@@ -473,7 +416,7 @@ const Pay = () => {
                 <p className="text-sm text-orange-100/90 leading-relaxed mb-3">
                   Online payment is being set up right now. Email me and
                   I&apos;ll send you an invoice you can pay by card straight
-                  away — you can still pick your time below.
+                  away.
                 </p>
                 <a
                   href="mailto:info@blendertutoring.com"
@@ -548,7 +491,7 @@ const Pay = () => {
               </label>
             )}
 
-          </Step>
+          </PaySection>
         </div>
 
         <p className="text-[11.5px] text-gray-500 leading-relaxed mt-12 pt-8 border-t border-white/10">
