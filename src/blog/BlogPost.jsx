@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { posts } from "./posts"
+import { relatedPosts } from "./related"
 import Navbar from "../navbar/Navbar"
 import Footer from "../footer/Footer"
 import BlogCTA from "./BlogCTA"
@@ -210,16 +211,13 @@ const LeadMagnet = ({ file, tag = "guide", title, blurb }) => {
   )
 }
 
-// Picks the next few posts in order, wrapping around. Deterministic, so the
-// link graph is stable between builds, and because every post is somebody's
-// neighbour it guarantees each one is both linked from and linking to others
-// — most posts previously ended with no onward link at all, which leaves
-// readers at a dead end and gives search engines nothing to follow.
+// The three most topically related articles (see ./related.js). This used to
+// be "the next three posts by date", which was deterministic and left no post
+// without an onward link, but pointed a UV guide at whatever was published
+// after it. Same guarantees now — stable between builds, nobody orphaned — but
+// the links are between pages that are actually about the same thing.
 function relatedTo(post, count = 3) {
-  const i = posts.findIndex((p) => p.slug === post.slug)
-  return Array.from({ length: Math.min(count, posts.length - 1) }, (_, n) =>
-    posts[(i + n + 1) % posts.length]
-  )
+  return relatedPosts(post, count)
 }
 
 const RelatedPosts = ({ post }) => {
