@@ -5,8 +5,15 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing</title>
+      <link>https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake it.</description>
+    </item>
     <item>
       <title>Instance on Points: The One Geometry Nodes Idea That Unlocks Everything</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-instance-on-points</link>

@@ -1,5 +1,141 @@
 export const posts = [
   {
+    slug: "grease-pencil-line-art-modifier",
+    title: "Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing",
+    description: "Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake it.",
+    date: "2026-12-15",
+    thumbnail: "/blog-images/grease-pencil-line-art.jpg",
+    content: `
+Most people meet Grease Pencil as a drawing tool. But one of its best tricks involves no drawing at all: point it at a **3D model** and Blender draws the outline for you. That's the **Line Art** modifier, and it turns a prop you've already built into a clean 2D drawing you can edit, animate and re-style. For game artists it's a quick way to make turnaround sheets, silhouettes, icons and documentation straight from the model.
+
+![One 3D crate and the Line Art drawing Blender generates from it](/blog-images/grease-pencil-line-art.jpg)
+
+> **Quick answer:** **Line Art** is a Grease Pencil modifier that reads your 3D geometry and generates real, editable strokes: outlines, sharp edges, intersections and material boundaries. Add it from **Add ▸ Grease Pencil ▸ Scene Line Art**, aim the camera, and render with **EEVEE or Workbench**. Tune the **edge types** and **thickness**, then **bake** it when you're happy so you can edit the strokes by hand.
+
+---
+
+## ✏️ What Line Art Actually Does
+
+Line Art looks at your scene through the active camera and works out where lines *should* be: the silhouette of each object, the creases where surfaces meet at a sharp angle, the spot where one object cuts through another. It then draws those as **Grease Pencil strokes**.
+
+Because the output is real Grease Pencil, you can do everything you'd do with a hand-drawn stroke: change the material (colour), thicken or thin it, wobble it with modifiers, edit individual strokes, or animate it. And because it's driven by the model, it updates when you move the camera or tweak the mesh.
+
+---
+
+## 🆚 Line Art vs Freestyle
+
+Blender has had another line tool for years: **Freestyle**. They look similar in a render, but they work differently, and that decides which to reach for.
+
+- **Freestyle** draws lines at *render time*, straight into the image. There are no strokes in your scene to edit; you tweak its settings and re-render.
+- **Line Art** creates actual **Grease Pencil strokes in the scene**. You can see them in the viewport, edit them, restyle them with modifiers, bake them, and put them on a separate layer.
+
+If you only want a quick outlined render, Freestyle is fine. If you want lines you can **control, edit or reuse**, use Line Art.
+
+---
+
+## 🚀 Set It Up in Four Steps
+
+1. **Add it.** In the Add menu, go to **Add ▸ Grease Pencil** and choose one of three options: **Scene Line Art** (draws everything in the scene), **Collection Line Art** (only one collection), or **Object Line Art** (a single object). Scene is the easiest place to start.
+2. **Check the camera.** Line Art draws from the **active camera**. If the lines look wrong or empty, the camera is the first thing to check.
+3. **Open the modifier.** Select the new Line Art object and open its **Modifiers** tab. Everything below lives in the **Line Art** modifier.
+4. **Render with EEVEE or Workbench.** Cycles doesn't render Grease Pencil, so use **EEVEE** or **Workbench** for the lines. If you love a Cycles render, render the lines as a separate pass and combine them in the compositor.
+
+A tip for a clean "drawing" look: set the 3D meshes to a flat, plain shading so only the strokes read. That's how every Line Art image in this guide was made.
+
+---
+
+## 🧩 Edge Types: What Each One Finds
+
+The most important part of the modifier is the list of **edge types**. Each one tells Line Art to look for a different kind of line. Turn them on one at a time to see what each contributes:
+
+![The same crate rendered four times: contour only, then plus crease, plus intersection, plus material boundaries](/blog-images/grease-pencil-line-art-edge-types.jpg)
+
+- **Contour** is the silhouette: the outer shape of each object, where it meets the background or another object. On its own it gives you a clean outline, which is perfect for a quick *silhouette check*.
+- **Crease** finds sharp edges *inside* the shape, including bevels. It's controlled by the **Crease Threshold** (140° by default): surfaces meeting at a sharper angle than that get a line.
+- **Intersection** draws a line where two objects cut through each other. On the crate, this is where the canister meets the lid and where the handle sits in the panel.
+- **Material** draws a line wherever two **materials** meet, even on a perfectly flat face. This is how the inset panel appears in the last image. Note that it's **off by default**.
+- **Edge Marks** uses edges you've marked yourself in Edit Mode with **Mark Freestyle Edge**, so you decide exactly which edges get a line.
+- **Loose** draws edges that aren't part of any face. There are also advanced options for lines from a light's point of view (**Light Contour** and **Shadow**), which most people never need.
+
+By default Contour, Crease, Intersection, Edge Marks and Loose are on, and Material is off. Switching them off is as important as switching them on: the cleanest drawings usually use *fewer* edge types, not more.
+
+---
+
+## 🎚️ The Settings That Matter
+
+Line Art has a lot of options. These are the ones you'll actually change:
+
+- **Thickness.** The default is a heavy **25** in the version I tested, which looks chunky on most renders. Nearly everyone turns it down to somewhere around 4 to 10 to start.
+- **Crease Threshold.** Lower it and fewer edges get lines; raise it and soft edges start to appear. On low-poly or faceted models, this is how you stop every polygon edge from being outlined.
+- **Source.** Scene, Collection or Object: which things Line Art looks at. Use Collection to draw one prop out of a busy scene.
+- **Object usage.** Each object has its own **Line Art** panel in the Object properties with a **Usage** setting: *Include*, *Occlusion Only*, *Exclude*, *Intersection Only* and more. The useful one is **Occlusion Only**: the object *hides* lines behind it without drawing lines of its own. It's perfect for a ground plane.
+- **Chaining.** Joins short line segments into longer, smoother strokes. Turn on the chaining options if your lines look broken into tiny pieces.
+- **Overscan.** Draws a little beyond the edge of the frame (0.1 by default) so lines near the border don't break up.
+- **Occlusion range.** Lets lines hidden behind other surfaces show through, for x-ray or technical looks.
+- **Target Layer and Material.** Which Grease Pencil layer and which material the strokes use. Change the *material* to change the line colour.
+- **Use Cache.** Reuses the calculation between frames, which helps when the scene isn't changing.
+
+---
+
+## 🎨 Three Looks From the Same Line Art
+
+Once you have the lines, styling them is the fun part:
+
+![The same Line Art in three looks: toon with heavy outer line, white blueprint on blue, and a wobbly pencil sketch](/blog-images/grease-pencil-line-art-looks.jpg)
+
+- **Toon.** Use **two Line Art objects** on the same scene: one with only **Contour** switched on and a thick line, one with the other edge types and a thin line. The result is the heavy-outline, fine-detail look you see in cartoons and game art books.
+- **Blueprint.** Make a Grease Pencil material that's white, point the modifier's **Material** at it, and set the world and the meshes to blue. Technical drawings in two minutes.
+- **Sketch.** Add a **Noise** modifier *after* the Line Art modifier. A small amount of noise stops the strokes looking ruler-straight and gives them a hand-drawn wobble. Keep it subtle: too much and the lines look crumpled.
+
+Grease Pencil's other modifiers (**Thickness**, **Offset**, **Tint**, **Opacity**) stack on top the same way, so you can build a style once and reuse it.
+
+---
+
+## 💾 Bake It, Then Edit the Strokes
+
+While the Line Art modifier is live, Blender recalculates the lines whenever anything changes. That keeps them accurate, but it also means you can't hand-edit them. When you're happy with the result, click **Bake** in the modifier.
+
+Baking turns the generated lines into **ordinary Grease Pencil strokes**. Now you can switch to Edit or Draw mode and tidy them: delete a stray line, thicken a stroke, redraw a corner. You can also share the file with someone who doesn't need the original scene setup.
+
+Keep a copy of the un-baked version if you might change the model later: baking is a snapshot, and re-running Line Art on the changed model gives you fresh lines to bake again.
+
+---
+
+## 🎮 Where This Helps a Game Artist
+
+- **Silhouette checks.** Turn on **Contour** only and look at the shape. A prop that reads clearly as an outline will read clearly in a game. This is the fastest way to spot a muddy silhouette.
+- **Turnaround sheets.** Show your prop from several angles with clean lines next to the shaded render. It makes a [portfolio piece](/blog/game-art-portfolio-what-studios-want) look considered.
+- **2D icons and sprites.** Render small Line Art images of your 3D props for inventory icons, UI or wiki pages.
+- **Documentation.** Blueprint-style callouts of a prop's parts are easy to produce and easy for a team to understand.
+
+Line Art rewards tidy models. Clean bevels and clear forms give clean lines, which is one more reason to get comfortable with [hard surface modeling](/blog/hard-surface-modeling-blender) and [low poly modeling](/blog/low-poly-modeling-blender) first.
+
+---
+
+## ⚠️ Beginner Gotchas
+
+- **"My lines are enormous."** The default thickness is high. Turn it down.
+- **"There are no lines in my render."** Render with **EEVEE or Workbench**, not Cycles, and check the Line Art object isn't hidden for rendering.
+- **"The lines are empty or in the wrong place."** Line Art draws from the **active camera**. Make sure you have one and that it's the active camera.
+- **"Every polygon is outlined."** Lower the **Crease Threshold** (try 110°) or switch Crease off, so only genuinely sharp edges get a line.
+- **"The lines flicker in my animation."** Try **Use Cache**, or **bake** the lines for the frames you need.
+- **"Everything got slow."** Dense meshes are heavy for Line Art. Use **Collection** or **Object** Line Art on just the prop you need, or bake and hide the modifier.
+- **"My menus don't match."** Blender 4.3 rebuilt Grease Pencil (version 3). Line Art is still there and works the same way, but some labels and panels have moved, so look for the names used in this guide.
+
+---
+
+## 🎯 The Takeaway
+
+Line Art is the bridge between the 3D skills you already have and 2D output: model it once, then get outlines, silhouettes, sheets and stylised drawings for free. Start with **Scene Line Art**, turn the **thickness** down, and play with the **edge types** until it looks the way you want. Then bake it and make it yours.
+
+New to Grease Pencil in general? Start with the [complete Grease Pencil guide](/blog/grease-pencil-in-blender), then come back here to put your 3D models to work.
+
+---
+
+*Line Art not behaving on your own prop, or want a turnaround sheet that looks great in your portfolio? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Most Line Art problems are one setting, and it's a five-minute fix with someone watching.*
+`,
+  },
+  {
     slug: "geometry-nodes-instance-on-points",
     title: "Instance on Points: The One Geometry Nodes Idea That Unlocks Everything",
     description: "If you learn one Geometry Nodes node, make it Instance on Points. Here's what it does, the three inputs that matter, and why scattering, arrays, hair, crowds and procedural models are all the same trick underneath.",
@@ -1886,6 +2022,7 @@ Because strokes are real 3D objects, Grease Pencil shines as a bridge between 2D
 - **2D characters in 3D sets** — a hand-drawn character walking through a rendered environment, lit by the same lamps.
 - **Annotations and notes** — scribble directions onto a model for yourself or a client (there's also a lightweight *Annotate* tool for this).
 - **Effects** — smoke, impact lines, sparks and other hand-drawn flourishes added on top of a 3D render.
+- **Line art from your 3D models** — the **Line Art** modifier turns any 3D model into editable outline strokes, so you can make silhouettes, turnaround sheets and toon looks without drawing anything. [Here's the full guide to Line Art →](/blog/grease-pencil-line-art-modifier)
 
 You control how strokes sit in space with the **Stroke Placement** setting (on the 3D cursor, on the surface of objects, or on a flat plane facing the view), which decides where your 2D marks land in the 3D world.
 
