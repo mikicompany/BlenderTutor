@@ -7,6 +7,7 @@ import { relatedPosts } from "./related"
 import Navbar from "../navbar/Navbar"
 import Footer from "../footer/Footer"
 import BlogCTA from "./BlogCTA"
+import BlogBackdrop from "./BlogBackdrop"
 import StickyBookingBar from "./StickyBookingBar"
 import { useState } from "react"
 import { subscribeToNewsletter, isValidEmail } from "../lib/newsletter"
@@ -351,8 +352,9 @@ const BlogPost = () => {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbs)}</script>
       </Helmet>
+      <BlogBackdrop />
       <Navbar />
-      <div className="max-w-3xl mx-auto px-6 py-24 text-white">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-white">
         <Link to="/blog" className="text-orange-400 hover:underline text-sm mb-8 block">
           ← Back to Blog
         </Link>
@@ -377,7 +379,7 @@ const BlogPost = () => {
         <RelatedPosts post={post} />
         {!post.leadMagnet && <Subscribe />}
       </div>
-      <Footer />
+      <div className="relative z-10"><Footer /></div>
       <StickyBookingBar />
     </div>
   )

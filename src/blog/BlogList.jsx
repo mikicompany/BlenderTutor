@@ -4,6 +4,7 @@ import { posts } from "./posts"
 import Navbar from "../navbar/Navbar"
 
 import Footer from "../footer/Footer"
+import BlogBackdrop from "./BlogBackdrop"
 const BlogList = () => {
   return (
     <div className="relative w-full min-h-screen bg-black">
@@ -23,8 +24,9 @@ const BlogList = () => {
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://www.blendertutoring.com/og-image.jpg" />
       </Helmet>
+      <BlogBackdrop />
       <Navbar />
-      <div className="max-w-3xl mx-auto px-6 py-24 text-white">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-white">
         <h1 className="text-4xl font-bold mb-10">Blog</h1>
         {posts.map((post) => (
           <Link
@@ -59,7 +61,7 @@ const BlogList = () => {
           </Link>
         ))}
       </div>
-      <Footer />
+      <div className="relative z-10"><Footer /></div>
     </div>
   )
 }
