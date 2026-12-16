@@ -60,8 +60,8 @@
     .home{ font-size:12px; font-weight:700; color:var(--mut); text-decoration:none; border:1px solid var(--border); border-radius:9px; padding:8px 12px; }
     .home:hover{ border-color:var(--accent); color:var(--accent-2); }
 
-    .layout{ display:grid; grid-template-columns:1.25fr .9fr; gap:18px; align-items:start; }
-    @media (max-width:880px){ .layout{ grid-template-columns:1fr; } }
+    .layout{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr); gap:18px; align-items:start; }
+    @media (max-width:880px){ .layout{ grid-template-columns:minmax(0,1fr); } .preview-col .card{ overflow-x:auto; } .bl{ min-width:640px; } }
 
     .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); margin-bottom:16px; }
     .card h2{ font-size:11.5px; font-weight:800; margin:0 0 13px; text-transform:uppercase; letter-spacing:.6px; color:var(--mut); }
@@ -130,10 +130,19 @@
 
     /* ── Controls ─────────────────────────────── */
     .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .preview-col{ position:sticky; top:14px; align-self:start; }
+    @media (max-width:880px){ .preview-col{ position:static; } }
+    .dots{ display:inline-flex; margin-right:7px; vertical-align:-2px; }
+    .dots i{ width:11px; height:11px; border-radius:50%; border:1px solid rgba(255,255,255,.18); margin-left:-3px; }
+    .dots i:first-child{ margin-left:0; }
+    .preset{ display:inline-flex; align-items:center; }
+    .preset.on{ border-color:var(--accent); background:var(--accent-soft); color:var(--accent-2); }
+    .btn.surprise{ background:linear-gradient(135deg,#e8812e,#ff9d4d); color:var(--on-accent); border:none; font-weight:800; }
     .presets{ display:flex; gap:7px; flex-wrap:wrap; }
     .preset{ font-size:12px; font-weight:700; border:1px solid var(--border); background:var(--surface-2); color:var(--fg); border-radius:999px; padding:7px 12px; }
     .preset:hover{ border-color:var(--accent); color:var(--accent-2); }
     .swatches{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
+    @media (max-width:520px){ .swatches{ grid-template-columns:minmax(0,1fr); } }
     .sw{ display:flex; align-items:center; gap:9px; }
     .sw label{ font-size:12px; font-weight:600; flex:1; }
     .sw input[type=color]{ width:34px; height:28px; padding:0; border:1px solid var(--border-2); border-radius:7px; background:none; cursor:pointer; }
@@ -162,7 +171,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="glyph">🎨</div>
+    <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="8" cy="9" r="3.4" fill="#241002"/><circle cx="16" cy="9" r="3.4" fill="#fff6e6"/><circle cx="12" cy="16" r="3.4" fill="#4772b3"/></svg></div>
     <div><h1>Blender Theme Maker</h1><div class="sub">Design a theme live · export install-ready <span class="mono">.xml</span></div></div>
     <div class="sp"></div>
     <a class="home" href="/">blendertutoring.com ↗</a>
@@ -298,6 +307,7 @@
       <div class="card">
         <h2>Presets</h2>
         <div class="presets" id="presets"></div>
+        <div class="row" style="margin-top:12px"><button class="btn surprise" id="surprise">Surprise me</button><span class="hint" style="margin:0 0 0 10px;align-self:center">A random, readable theme</span></div>
       </div>
 
       <div class="card">
@@ -319,6 +329,7 @@
         <div class="row">
           <button class="btn" id="export">⬇ Download .xml</button>
           <button class="btn ghost" id="import">Import .xml…</button>
+          <button class="btn ghost" id="share">Copy share link</button>
           <input type="file" id="file" accept=".xml" hidden>
         </div>
         <p class="hint" style="margin-top:12px">File name becomes the theme name in Blender's Themes list.</p>
@@ -430,8 +441,10 @@ FIELDS.forEach(function(f){
 var currentPresetName='custom';
 var presetHost=document.getElementById('presets');
 Object.keys(PRESETS).forEach(function(name){
-  var b=document.createElement('button'); b.className='preset'; b.textContent=name;
-  b.addEventListener('click',function(){ currentPresetName=name; loadPalette(PRESETS[name]); });
+  var b=document.createElement('button'); b.className='preset';
+  var pp=PRESETS[name]; b.innerHTML='<span class="dots"><i style="background:'+pp.bg+'"></i><i style="background:'+pp.panel+'"></i><i style="background:'+pp.accent+'"></i></span>';
+  b.appendChild(document.createTextNode(name)); b.dataset.name=name;
+  b.addEventListener('click',function(){ currentPresetName=name; loadPalette(PRESETS[name]); markPreset(); });
   presetHost.appendChild(b);
 });
 var roundEl=document.getElementById('round'), roundVal=document.getElementById('roundval'), vpSingle=document.getElementById('vpsingle');
@@ -442,6 +455,7 @@ function syncControls(){
   FIELDS.forEach(function(f){ var k=f[0]; document.getElementById('c_'+k).value=clean(P[k]); document.getElementById('h_'+k).value=clean(P[k]); });
   roundEl.value=P.round; roundVal.textContent=Number(P.round).toFixed(2); vpSingle.checked=!!P.single;
 }
+function markPreset(){ document.querySelectorAll('.preset').forEach(function(b){ b.classList.toggle('on', b.dataset.name===currentPresetName); }); }
 function loadPalette(src){ P=Object.assign({}, src); syncControls(); applyPreview(); }
 
 // ── XML export ──────────────────────────────────────────────
@@ -548,6 +562,30 @@ document.getElementById('export').addEventListener('click',function(){
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'theme_export', preset: currentPresetName || 'custom' });
 });
+
+
+// ── Surprise me + share links ───────────────────────────────
+function hsl(h,sat,l){ h/=360; sat/=100; l/=100; var a=sat*Math.min(l,1-l);
+  function f(n){ var k=(n+h*12)%12; var c=l-a*Math.max(-1,Math.min(k-3,9-k,1)); return Math.round(255*c).toString(16).padStart(2,'0'); }
+  return '#'+f(0)+f(8)+f(4); }
+document.getElementById('surprise').addEventListener('click',function(){
+  var h=Math.floor(Math.random()*360), light=Math.random()<0.2, ah=(h+150+Math.floor(Math.random()*60))%360, s=14+Math.random()*16;
+  var t=light?{bg:hsl(h,s,76),header:hsl(h,s,70),panel:hsl(h,s,84),text:hsl(h,20,14),textHi:'#000000',button:hsl(h,s,88),accent:hsl(ah,60,38),vpTop:hsl(h,s-4,62),vpBottom:hsl(h,s-4,56),objSel:'#ff8c00',objActive:'#ffaa40',vertEdge:'#ff8c00'}
+    :{bg:hsl(h,s,19),header:hsl(h,s,14),panel:hsl(h,s,25),text:hsl(h,18,86),textHi:'#ffffff',button:hsl(h,s,31),accent:hsl(ah,62,62),vpTop:hsl(h,s,26),vpBottom:hsl(h,s,17),objSel:'#ff8c00',objActive:'#ffaa40',vertEdge:'#ff8c00'};
+  t.round=0.4; t.single=false; currentPresetName='custom'; loadPalette(t); markPreset();
+  document.getElementById('tname').value='Surprise '+Math.floor(Math.random()*900+100); toast('New random theme');
+});
+function encodeTheme(){ var o={n:document.getElementById('tname').value,p:P}; return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodeTheme(str){ str=str.replace(/-/g,'+').replace(/_/g,'/'); while(str.length%4)str+='='; return JSON.parse(decodeURIComponent(escape(atob(str)))); }
+document.getElementById('share').addEventListener('click',function(){
+  var url=location.origin+location.pathname+'#t='+encodeTheme();
+  var done=function(){ toast('Share link copied'); };
+  try{ navigator.clipboard.writeText(url).then(done,function(){ prompt('Copy this link',url); }); }catch(e){ prompt('Copy this link',url); }
+});
+(function loadFromHash(){ var m=location.hash.match(/^#t=([\w-]+)/); if(!m) return;
+  try{ var o=decodeTheme(m[1]); var base=Object.assign({},PRESETS['Blender Dark'],o.p||{}); FIELDS.forEach(function(f){ base[f[0]]=clean(base[f[0]]); });
+    currentPresetName='custom'; loadPalette(base); if(o.n) document.getElementById('tname').value=String(o.n).slice(0,60); toast('Loaded shared theme'); }catch(e){} })();
+markPreset();
 
 // ── Import an existing theme .xml ───────────────────────────
 document.getElementById('import').addEventListener('click',function(){ document.getElementById('file').click(); });

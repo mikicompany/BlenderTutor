@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MRSNFX33');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Blender Sprint: Timed Modelling Practice Timer</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="description" content="A free practice timer for Blender artists. Pick your exact minutes, choose Easy, Normal or Hard, and keep it running in the background while you model." />
+  <link rel="canonical" href="https://www.blendertutoring.com/sprint" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blender Tutoring" />
+  <meta property="og:title" content="Blender Sprint: timed modelling practice" />
+  <meta property="og:description" content="Set exact minutes, keep the timer running in the background, and in Hard mode finish with a post-mortem." />
+  <meta property="og:url" content="https://www.blendertutoring.com/sprint" />
+  <meta property="og:image" content="https://www.blendertutoring.com/og-image.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Blender Sprint","url":"https://www.blendertutoring.com/sprint","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free timed practice tool for Blender artists with custom minutes, background timing and a Hard-mode post-mortem.","publisher":{"@type":"Organization","name":"Blender Tutoring","url":"https://www.blendertutoring.com"}}</script>
+  <link rel="preload" href="/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <style>
+    :root{ color-scheme:dark; --bg:#14110e; --surface:#1b1713; --surface-2:#231d17; --border:#352c22; --border-2:#48392b;
+      --fg:#f0e9e1; --mut:#a49686; --faint:#6f6153; --accent:#e8812e; --accent-2:#ff9d4d; --on-accent:#241002; --bad:#e0584b; --ok:#6cc08b; }
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Manrope",system-ui,sans-serif;padding:22px 16px 60px;-webkit-font-smoothing:antialiased}
+    .wrap{max-width:760px;margin:0 auto}
+    header.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .glyph{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#ff9a3c,#e2540a);display:grid;place-items:center;flex:none}
+    h1{font-size:20px;margin:0;font-weight:800} .sub{font-size:12px;color:var(--mut);font-weight:600} .sp{flex:1}
+    .home{font-size:12px;font-weight:700;color:var(--mut);text-decoration:none;border:1px solid var(--border);border-radius:9px;padding:8px 12px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+    h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .chip,.seg button{font:inherit;font-weight:700;font-size:13px;border:1px solid var(--border);background:var(--surface-2);color:var(--fg);border-radius:999px;padding:8px 14px;cursor:pointer}
+    .chip.on,.seg button.on{border-color:var(--accent);background:#e8812e22;color:var(--accent-2)}
+    .seg{display:flex;gap:8px;flex-wrap:wrap}
+    .seg button .d{display:block;font-weight:500;font-size:11px;color:var(--mut);margin-top:2px}
+    .seg button{border-radius:12px;text-align:left;padding:10px 14px;flex:1;min-width:150px}
+    input[type=number],select,textarea{font:inherit;background:var(--surface-2);border:1px solid var(--border);color:var(--fg);border-radius:10px;padding:9px 11px}
+    input[type=number]{width:96px;font-size:18px;font-weight:800}
+    textarea{width:100%;min-height:70px;resize:vertical}
+    .label{font-size:13px;color:var(--mut)} .label b{color:var(--fg)}
+    .btn{font:inherit;font-weight:800;border:1px solid var(--border-2);background:var(--surface-2);color:var(--fg);border-radius:12px;padding:12px 20px;cursor:pointer}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .btn:disabled{opacity:.4;cursor:not-allowed}
+    .clock{font-size:clamp(56px,16vw,104px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:center;line-height:1.05;margin:6px 0 10px}
+    .clock.low{color:var(--bad)}
+    .bar{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,#e8812e,#ff9d4d);width:0;transition:width .4s linear}
+    .meta{text-align:center;color:var(--mut);font-size:13px;margin-bottom:14px}
+    .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:6px;background:#e8812e22;color:var(--accent-2)}
+    .tag.hard{background:#e0584b22;color:#ff8a7d}
+    .center{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .checks label{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font-size:13.5px}
+    .checks input{margin-top:3px}
+    .hist{font-size:13px} .hist .h{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--border);padding:9px 0}
+    .hist .h:first-child{border-top:none} .hist small{color:var(--mut)}
+    .hint{font-size:12px;color:var(--faint)}
+    a{color:var(--accent-2)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></div>
+    <div><h1>Blender Sprint</h1><div class="sub">Timed modelling practice · runs in the background</div></div>
+    <div class="sp"></div>
+    <a class="home" href="/free">Free tools</a>
+  </header>
+
+  <section class="card" id="setup">
+    <h2>1. Mode</h2>
+    <div class="seg" id="modes">
+      <button data-m="easy"><b>Easy</b><span class="d">Pause and add time whenever</span></button>
+      <button data-m="normal" class="on"><b>Normal</b><span class="d">Pause once, add up to 5 min</span></button>
+      <button data-m="hard"><b>Hard</b><span class="d">No pause, no extra time, post-mortem required</span></button>
+    </div>
+    <h2 style="margin-top:20px">2. How many minutes?</h2>
+    <div class="row" id="chips"></div>
+    <div class="row" style="margin-top:12px">
+      <label for="mins" class="label"><b>Custom:</b></label>
+      <input type="number" id="mins" min="1" max="180" step="1" inputmode="numeric" value="25" aria-describedby="minsLabel">
+      <span class="label">minutes</span>
+    </div>
+    <p class="label" id="minsLabel" style="margin:10px 0 0"></p>
+    <h2 style="margin-top:20px">3. Challenge</h2>
+    <div class="row"><select id="challenge" style="flex:1;min-width:200px"></select><button class="chip" id="rand">Random</button></div>
+    <div class="row" style="margin-top:14px"><label class="label"><input type="checkbox" id="awake"> Keep my screen awake</label></div>
+    <div class="center" style="margin-top:18px"><button class="btn primary" id="start">Start sprint</button></div>
+  </section>
+
+  <section class="card" id="run" hidden>
+    <div class="meta"><span class="tag" id="modeTag"></span><span id="chName"></span></div>
+    <div class="clock mono" id="clock">25:00</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta" id="endsAt"></div>
+    <div class="center">
+      <button class="btn" id="pause">Pause</button>
+      <button class="btn" id="plus">+5 min</button>
+      <button class="btn" id="finish">Finish</button>
+      <button class="btn" id="abandon">Abandon</button>
+    </div>
+    <p class="hint" style="text-align:center;margin-top:14px" id="bgHint">You can switch tabs or lock your phone. The timer keeps real time and alerts you when it ends.</p>
+  </section>
+
+  <section class="card" id="done" hidden>
+    <h2 id="doneTitle">Time's up</h2>
+    <p id="doneText" class="label"></p>
+    <div id="pm" hidden>
+      <h2 style="margin-top:14px">Post-mortem (Hard mode)</h2>
+      <p class="hint" style="margin:0 0 10px">Fill in at least one box to save this sprint.</p>
+      <label class="label"><b>What worked?</b></label><textarea id="pm1"></textarea>
+      <label class="label" style="display:block;margin-top:10px"><b>What blocked me?</b></label><textarea id="pm2"></textarea>
+      <label class="label" style="display:block;margin-top:10px"><b>What would I do differently?</b></label><textarea id="pm3"></textarea>
+      <div class="checks" style="margin-top:12px">
+        <label><input type="checkbox" class="pmc"> Scale and rotation applied (Ctrl+A)</label>
+        <label><input type="checkbox" class="pmc"> Clean quads, no stray n-gons or poles in bad places</label>
+        <label><input type="checkbox" class="pmc"> Normals face outward, shading looks right</label>
+        <label><input type="checkbox" class="pmc"> UVs unwrapped with seams in hidden spots</label>
+        <label><input type="checkbox" class="pmc"> Objects named sensibly</label>
+      </div>
+    </div>
+    <div class="center" style="margin-top:16px"><button class="btn primary" id="save">Save and finish</button></div>
+  </section>
+
+  <section class="card"><h2>Recent sprints</h2><div class="hist" id="hist"></div></section>
+  <p class="hint">Sprints and notes are stored only in this browser. Stuck on a model? <a href="/#packages">Book a free intro call</a>.</p>
+</div>
+
+<script>
+var CH=['Low-poly crate with a lid','Stylised coffee mug with a handle','Sci-fi door panel (hard surface)','Cartoon tree in three shapes','Simple sword: blade, guard, grip','Treasure chest, low poly','Modular wall piece with trim','Potion bottle with a cork','Stone lantern','Pixel-style mushroom in 3D','Vending machine from references','Garden gnome blockout'];
+var $=function(i){return document.getElementById(i)};
+var S={mode:'normal',mins:25}, KEY='bsprint.v1', HKEY='bsprint.hist';
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var run=load(KEY,null), worker=null, lock=null, plusUsed=0, pausedOnce=false;
+
+[10,15,25,45,60].forEach(function(m){var b=document.createElement('button');b.className='chip';b.textContent=m+' min';b.dataset.m=m;b.onclick=function(){$('mins').value=m;upd()};$('chips').appendChild(b)});
+CH.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c;$('challenge').appendChild(o)});
+$('rand').onclick=function(){$('challenge').value=Math.floor(Math.random()*CH.length)};
+$('modes').querySelectorAll('button').forEach(function(b){b.onclick=function(){S.mode=b.dataset.m;$('modes').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});save('bsprint.pref',{mode:S.mode,mins:S.mins})}});
+function clampMin(){var v=Math.round(Number($('mins').value));if(!isFinite(v)||v<1)v=1;if(v>180)v=180;return v}
+function fmtClock(d){return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+function upd(){var m=clampMin();S.mins=m;var secs=m*60,end=new Date(Date.now()+secs*1000);
+  var h=Math.floor(m/60),r=m%60,human=h?(h+' h'+(r?' '+r+' min':'')):'';
+  $('minsLabel').innerHTML='<b>'+m+' minute'+(m===1?'':'s')+'</b> = '+secs.toLocaleString()+' seconds'+(human&&h?' ('+human+')':'')+'. If you start now it ends at <b>'+fmtClock(end)+'</b>.';
+  $('chips').querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',Number(c.dataset.m)===m)});save('bsprint.pref',{mode:S.mode,mins:m})}
+$('mins').addEventListener('input',upd);$('mins').addEventListener('blur',function(){$('mins').value=clampMin();upd()});
+var pref=load('bsprint.pref',null);if(pref){S.mode=pref.mode||'normal';$('mins').value=pref.mins||25;$('modes').querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.m===S.mode)})}
+upd();setInterval(function(){if(!$('setup').hidden)upd()},30000);
+
+function fmt(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=function(n){return String(n).padStart(2,'0')};return (h?h+':':'')+p(m)+':'+p(x)}
+function remaining(){if(!run)return 0;return run.paused?run.left:Math.max(0,run.end-Date.now())}
+function show(id){['setup','run','done'].forEach(function(s){$(s).hidden=(s!==id)})}
+function render(){if(!run)return;var left=remaining(),tot=run.total;
+  $('clock').textContent=fmt(left);$('clock').classList.toggle('low',left<60000&&left>0);
+  $('bar').style.width=(100*(1-left/tot))+'%';
+  document.title=run.paused?'⏸ '+fmt(left)+' · Blender Sprint':fmt(left)+' · Blender Sprint';
+  $('endsAt').textContent=run.paused?'Paused':'Ends at '+fmtClock(new Date(run.end));
+  var hard=run.mode==='hard';
+  $('pause').hidden=hard;$('plus').hidden=hard;$('pause').textContent=run.paused?'Resume':'Pause';
+  $('pause').disabled=(run.mode==='normal'&&pausedOnce&&!run.paused);
+  $('plus').disabled=(run.mode==='normal'&&plusUsed>=1);
+  if(left<=0&&!run.paused&&!run.done){run.done=true;end('Time\u2019s up')}}
+function tickStart(){if(worker)return;try{var b=new Blob(['setInterval(function(){postMessage(1)},500)'],{type:'text/javascript'});worker=new Worker(URL.createObjectURL(b));worker.onmessage=render}catch(e){worker=null;window._iv=setInterval(render,500)}}
+function tickStop(){if(worker){worker.terminate();worker=null}if(window._iv){clearInterval(window._iv);window._iv=null}}
+function beep(){try{var C=new (window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=880;g.gain.value=.2;o.start();setTimeout(function(){o.stop()},700)}catch(e){}}
+function notify(t){try{if('Notification' in window&&Notification.permission==='granted')new Notification('Blender Sprint',{body:t})}catch(e){}}
+async function wake(on){try{if(on&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen')}else if(lock){lock.release();lock=null}}catch(e){}}
+function begin(){var m=clampMin(),ms=m*60000;
+  if('Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}
+  run={mode:S.mode,total:ms,end:Date.now()+ms,paused:false,left:ms,challenge:CH[$('challenge').value||0],mins:m,startedAt:Date.now()};
+  plusUsed=0;pausedOnce=false;save(KEY,run);wake($('awake').checked);enterRun()}
+function enterRun(){$('modeTag').textContent=run.mode.toUpperCase();$('modeTag').className='tag'+(run.mode==='hard'?' hard':'');$('chName').textContent=run.challenge+' · '+run.mins+' min';show('run');tickStart();render()}
+$('start').onclick=begin;
+$('pause').onclick=function(){if(!run)return;if(!run.paused){run.left=Math.max(0,run.end-Date.now());run.paused=true;pausedOnce=true}else{run.end=Date.now()+run.left;run.paused=false}save(KEY,run);render()};
+$('plus').onclick=function(){if(!run)return;var add=5*60000;if(run.mode==='normal'){if(plusUsed>=1)return;plusUsed++}run.total+=add;if(run.paused)run.left+=add;else run.end+=add;save(KEY,run);render()};
+$('finish').onclick=function(){if(!run)return;run.done=true;end('Sprint finished')};
+$('abandon').onclick=function(){if(!run)return;if(confirm(run.mode==='hard'?'Abandon a Hard sprint? It will be logged as abandoned.':'Abandon this sprint?')){log({abandoned:true});clearRun();show('setup');upd()}};
+function clearRun(){run=null;try{localStorage.removeItem(KEY)}catch(e){}tickStop();wake(false);document.title='Blender Sprint: Timed Modelling Practice Timer'}
+function end(title){tickStop();wake(false);beep();notify(title+': '+run.challenge);
+  var used=Math.round((run.total-remaining())/60000);
+  $('doneTitle').textContent=title;$('doneText').textContent=run.challenge+' · '+run.mode+' · '+run.mins+' min'+(run.total>run.mins*60000?' (+'+Math.round((run.total-run.mins*60000)/60000)+' added)':'')+'.';
+  $('pm').hidden=(run.mode!=='hard');$('pm1').value=$('pm2').value=$('pm3').value='';document.querySelectorAll('.pmc').forEach(function(c){c.checked=false});
+  show('done');document.title='✔ Done · Blender Sprint'}
+function log(extra){var h=load(HKEY,[]);var e=Object.assign({at:Date.now(),challenge:run.challenge,mode:run.mode,mins:run.mins},extra||{});h.unshift(e);save(HKEY,h.slice(0,20));drawHist()}
+$('save').onclick=function(){
+  var extra={};
+  if(run.mode==='hard'){var t=[$('pm1').value,$('pm2').value,$('pm3').value];if(!t.join('').trim()){alert('Hard mode needs a post-mortem. Fill in at least one box.');return}
+    extra.pm={worked:t[0],blocked:t[1],differently:t[2],checks:[].map.call(document.querySelectorAll('.pmc'),function(c){return c.checked})}}
+  log(extra);clearRun();show('setup');upd()};
+function drawHist(){var h=load(HKEY,[]);$('hist').innerHTML=h.length?h.map(function(e){var d=new Date(e.at);return '<div class="h"><span><b>'+e.challenge.replace(/</g,'&lt;')+'</b><br><small>'+e.mode+' · '+e.mins+' min'+(e.abandoned?' · abandoned':'')+(e.pm?' · post-mortem saved':'')+'</small></span><small>'+d.toLocaleDateString([], {month:'short',day:'numeric'})+'</small></div>'}).join(''):'<p class="hint" style="margin:0">No sprints yet.</p>'}
+drawHist();
+document.addEventListener('visibilitychange',function(){if(!document.hidden){render();if($('awake').checked&&run&&!run.paused)wake(true)}});
+window.addEventListener('pagehide',function(){if(run)save(KEY,run)});
+if(run&&!run.done){plusUsed=0;enterRun()}
+</script>
+</body>
+</html>
