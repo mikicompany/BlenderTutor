@@ -3493,13 +3493,10 @@ So it is a discipline of consistency rather than quality. You are not making any
     title: "Blender to Unity: Export Without the Scale and Rotation Mess",
     description: "Models landing in Unity sideways or 100x too small? The Blender export and Unity import settings that bring assets in upright and correctly scaled.",
     date: "2026-11-03",
-    thumbnail: "/blog-images/blender-unity-pipeline.jpg",
     content: `
 You export a model from Blender, drag it into Unity, and it arrives lying on its back, a hundred times too small, with no materials. Nothing is broken. Blender and Unity just disagree about three things, and if you settle all three once, every asset after it comes in clean.
 
 Here is what to set, on both ends.
-
-![The Blender export settings and the Unity import settings that make an asset land upright and correctly scaled](/blog-images/blender-unity-pipeline.svg)
 
 ---
 
@@ -3616,9 +3613,7 @@ A normal map is an image where the red, green and blue of each pixel encode a *d
 
 **Baking** is the step that produces that image. Blender fires rays from the low-poly surface outward, finds the high-poly surface they hit, measures which way *it* faces, and writes that direction into the texture at the matching UV coordinate. Two meshes go in, your detailed one and your game-ready one, and one image comes out.
 
-Almost every baking problem is one of three things: the rays missing or mis-hitting, the image being interpreted wrong, or the two meshes disagreeing about what "flat" means. Here is the map.
-
-![A symptom map for normal bakes: purple surface, washed-out detail, skewed streaks, visible seams, and inverted bumps, each with its cause and fix](/blog-images/normal-map-symptoms.svg)
+Almost every baking problem is one of three things: the rays missing or mis-hitting, the image being interpreted wrong, or the two meshes disagreeing about what "flat" means. The sections below take them one at a time.
 
 ---
 
@@ -3726,11 +3721,8 @@ Get it right and you have the core move of all game art: the detail of a sculpt,
     title: "Blender 5 Features: What Changed in 5.0, 5.1 and 5.2",
     description: "ACES and HDR colour, Geometry Nodes bundles and closures, node-based hair and cloth, Cycles speedups: the whole 5.x line, sorted by what you will notice.",
     date: "2026-10-25",
-    thumbnail: "/blog-images/blender-5-feature-map.jpg",
     content: `
 Three releases in nine months, each with a changelog long enough to put you off reading it. Here is the whole Blender 5 line in one place, sorted by whether you will actually notice it.
-
-![The Blender 5 releases side by side: 5.0 in November 2025, 5.1 in March 2026, 5.2 LTS in July 2026, with the headline additions of each](/blog-images/blender-5-feature-map.svg)
 
 | Release | Date | Supported until |
 |---|---|---|
@@ -4095,9 +4087,7 @@ So the useful skill is not knowing a fix. It is reading the symptom.
 
 Those are three real renders, not illustrations. Same model, same light, same material setup. The magenta one is Blender's actual output when an image datablock points at a file that is not there. I broke the path on purpose rather than painting the colour in.
 
-Here is the whole decision tree before we go through it properly.
-
-![A symptom map: magenta means a missing file, grey everywhere means Solid shading, one flat colour means collapsed UVs, right-until-you-render means an unlinked node, and stretched means unapplied scale](/blog-images/blender-texture-symptom-map.svg)
+The sections below take the symptoms one at a time, cheapest check first.
 
 ---
 
@@ -4307,13 +4297,10 @@ Check the wireframe.
     title: "Blender MCP in 2026: What the Setup Guides Leave Out",
     description: "The package was renamed, the version requirements contradict each other, and the code tool has no sandbox. What the walkthroughs leave out.",
     date: "2026-10-24",
-    thumbnail: "/blog-images/blender-mcp-trust-boundary.jpg",
     content: `
 There is no shortage of guides for connecting an AI assistant to Blender. Most of them work. What almost none of them tell you is what you just agreed to, why half the commands on the internet use a package name that no longer exists, and why the version requirement in one guide flatly contradicts the next.
 
 This is the article for the twenty minutes after the setup worked.
-
-![How a prompt reaches Blender, and where the model's text becomes code running on your machine](/blog-images/blender-mcp-trust-boundary.svg)
 
 ---
 
@@ -4434,7 +4421,9 @@ Then you try to change something, scatter on a different surface, vary the size 
 
 That is not a you problem. Geometry nodes has three ideas underneath it, and almost every tutorial teaches a recipe instead of teaching those. Learn the three and the node editor stops being a magic spell you copy and starts being something you can reason about.
 
-![Fields versus values, socket shapes, domains, and the spreadsheet as debugger](/blog-images/geometry-nodes-fields-domains.svg)
+![A geometry nodes tree where Position and Index feed a Scale node into the Set Position node, so the value is a field evaluated per point](/blog-images/manual-geonodes-field-flow.jpg)
+
+*Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
 ![A dense field of instanced cubes, each one sized and coloured differently by a field — the payoff of understanding geometry nodes instead of copying a recipe](/blog-images/geometry-nodes-cubes.jpg)
 
@@ -4604,8 +4593,6 @@ So you search for the fix, and this is where it gets genuinely annoying: every g
 
 They are not all wrong. They are answering for a specific Blender version, a specific engine and a specific kind of asset, and none of them says so. Which is why the useful thing to learn here is not a settings preset, it is why the disagreement exists, and the one test that settles it for your setup in about two minutes.
 
-![Blender, Unity and Unreal axis conventions, the Apply Scalings options, and the reference cube test](/blog-images/fbx-export-axes-scale.svg)
-
 ---
 
 ## Two Programs, Two Sets Of Assumptions
@@ -4736,8 +4723,6 @@ Blender has started dragging. You search for a fix and get the same list everyon
 Some of that will help. But "Blender is slow" describes at least three different problems with three different causes, and the generic list only fixes one of them. If your Blender locks up solid for five seconds every couple of minutes, no amount of lowering subdivision levels will touch it, because that is not a scene complexity problem at all.
 
 So before you change a single setting, work out which kind of slow you have.
-
-![Three kinds of slow in Blender and what causes each one](/blog-images/blender-slow-three-kinds.svg)
 
 ---
 
@@ -4877,7 +4862,9 @@ The frustrating part is that there are about six separate causes for this, they 
 
 Here they are in the order worth checking, cheapest first.
 
-![The face orientation test, and a six-step ladder for diagnosing bad shading](/blog-images/shading-artifact-ladder.svg)
+![The same mesh shaded flat on the left and smooth on the right, with vertex normals drawn in pink](/blog-images/manual-normals-flat-vs-smooth.jpg)
+
+*Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
 ---
 
@@ -5017,8 +5004,6 @@ Your character bends at the elbow and something goes wrong. The surface pinches 
 So you open Weight Paint mode, pick up the brush, and three hours later it is broken in a different way.
 
 Here is the thing nobody tells you early enough: **most weight-painting problems are not painting problems.** They are mesh problems, scale problems or normalisation problems, and brushing over them is sanding a wall with the wallpaper still on.
-
-![Deformation symptoms, their causes, and what to check before painting](/blog-images/rig-deformation-symptoms.svg)
 
 ---
 
@@ -5175,7 +5160,9 @@ Everything you render looks like it was injection-moulded. The wood looks like p
 
 This is such a universal stage that it is almost a rite of passage. It is also four specific, fixable problems, and the first one is not an art problem at all. It is a checkbox.
 
-![PBR texture wiring and safe value ranges in Blender](/blog-images/pbr-colorspace-values.svg)
+![A Principled BSDF sphere with roughness stepping from 0 on the left to 1 on the right](/blog-images/manual-principled-roughness.jpg)
+
+*Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
 ---
 
@@ -5293,15 +5280,12 @@ Uniform roughness, half-metallic plastic, albedo with shadows painted in: none o
     title: "What a Game Art Portfolio Actually Needs in 2026",
     description: "Job postings describe the role in detail, for free. The gap between what they ask for and what most junior portfolios show \u2014 and how to close it.",
     date: "2026-10-17",
-    thumbnail: "/blog-images/portfolio-vs-job-postings.jpg",
     content: `
 Most beginner portfolios are built around a reasonable assumption: make impressive-looking things, and studios will be impressed.
 
 The assumption is reasonable and it is wrong, because it answers a question nobody asked. A portfolio is not an art gallery. It is evidence that you can do a specific job, and the job is described, in some detail, for free, in the postings themselves.
 
 Read a few and a gap appears immediately between what they ask for and what most portfolios show.
-
-![What portfolios show versus what job postings ask for](/blog-images/portfolio-vs-job-postings.svg)
 
 ---
 
@@ -5405,15 +5389,12 @@ That portfolio is less fun to make than five original hero renders. It is also t
     title: "Quads vs Triangles in Blender: What Actually Matters",
     description: "Your engine triangulates everything on export, so the never-use-triangles rule misses the point. Where quads genuinely matter, and why n-gons are worse.",
     date: "2026-10-17",
-    thumbnail: "/blog-images/quads-triangles-ngons.jpg",
     content: `
 "Always use quads. Never use triangles." You will hear this in your first week and keep hearing it forever.
 
 It is about half right, and the half that is wrong causes real damage, people spend hours forcing an all-quad mesh in places where it buys them nothing, and leave n-gons sitting in places where they genuinely matter.
 
 Here is what is actually going on.
-
-![Where triangles are safe and where they are not](/blog-images/quads-triangles-ngons.svg)
 
 ---
 
@@ -5526,8 +5507,6 @@ You modelled it carefully. The topology is clean, the textures are fine, and the
 That is almost never a modelling problem. **Flat renders are a contrast problem**, and contrast is lighting.
 
 Here is how to tell what is wrong, and the four things that are usually causing it.
-
-![Top-down three point lighting diagram with key, fill and rim angles](/blog-images/blender-three-point-lighting.svg)
 
 ---
 
@@ -5648,8 +5627,6 @@ Samples are the brute-force answer, and usually the wrong first move. **Noise is
 
 Work out which one you have first.
 
-![Four kinds of Cycles render noise and what fixes each](/blog-images/blender-render-noise-types.svg)
-
 ---
 
 ## Which Noise Do You Have?
@@ -5751,7 +5728,6 @@ If you are still deciding whether to be in Cycles at all, [that is a different q
     title: "Should You Upgrade to Blender 5.2 LTS?",
     description: "Your files are fine \u2014 your addons are the risk. What the 5.x Python changes broke, a ten-minute check before you move, and when to simply wait.",
     date: "2026-10-17",
-    thumbnail: "/blog-images/blender-5-upgrade-decision.jpg",
     content: `
 Blender 5.2 LTS landed in July 2026 and is supported until July 2028. Every "what's new" post will show you the feature list. None of them answer the question you actually have, which is: **if I upgrade, does my setup still work on Monday?**
 
@@ -5762,8 +5738,6 @@ Short version:
 - **On 4.5 LTS for stability reasons?** You have time. Move deliberately, not today.
 
 The rest of this is why.
-
-![Should you upgrade to Blender 5.2 LTS - decision flow](/blog-images/blender-5-upgrade-decision.svg)
 
 ---
 
@@ -5853,7 +5827,6 @@ What will actually slow you down is not the version number. [It is the gap betwe
     title: "Text-to-3D in Blender: What AI Can and Can't Model Yet",
     description: "An honest look at AI 3D generators in a real Blender pipeline \u2014 what they save you, where the topology falls apart, and the jobs they are actually good for.",
     date: "2026-10-16",
-    thumbnail: "/blog-images/ai-topology-vs-edge-loops.jpg",
     content: `
 Search "best AI 3D tools" and you will get a dozen ranked lists. Almost all of them are written by the companies selling the tools, or by affiliates earning a cut. That is not a conspiracy, it is just how that corner of the internet pays for itself, but it does mean the honest answer is hard to find.
 
@@ -5861,7 +5834,9 @@ So here is the honest answer, from someone who ships game art for a living.
 
 **Text-to-3D is genuinely useful now, for a narrower set of jobs than the marketing suggests.** The dividing line is not quality. It is whether the thing you are making has to move.
 
-![Even quads versus edge loops at a joint](/blog-images/ai-topology-vs-edge-loops.svg)
+![Four spheres with an edge loop, an edge ring, a face loop and a face ring highlighted in orange](/blog-images/manual-edge-face-loops.jpg)
+
+*Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
 ---
 
@@ -5966,15 +5941,12 @@ Learn to model properly. Then let the robot make your forty crates.
     title: "Connecting GPT-6 Astra to Blender",
     description: "Astra can drive Blender directly through MCP rather than handing you Python to paste. Here's the setup, a worked example, and where it stops being useful.",
     date: "2026-10-02",
-    thumbnail: "/blog-images/gpt-astra-blender-stack.jpg",
     content: `
 Most "AI in Blender" posts show you a chat window producing a Python script, which you then paste into the Scripting tab and hope. That is not a workflow. That is a very slow way to copy text.
 
 Connecting **GPT-6 Astra** to Blender through **MCP** is a different thing. The model gets to read your actual scene and run code against the session you already have open. It can see that your object is named Cube.003, that it sits at the wrong origin, and act on that, rather than guessing from your description.
 
 Worth saying up front: this is genuinely useful for a narrow set of jobs and close to useless for the rest. The setup is below, then an honest account of which is which.
-
-![How GPT-6 Astra connects to Blender: model, client, MCP server, addon](/blog-images/gpt-astra-blender-stack.svg)
 
 ---
 
@@ -6117,7 +6089,9 @@ Blender's **Mirror Modifier** removes that problem entirely. You model *half* an
 
 It is one of the first modifiers worth learning properly, and it will save you hours on nearly every symmetrical thing you ever build.
 
-![How the Mirror Modifier turns half a mesh into a full symmetrical object](/blog-images/mirror-modifier-diagram.svg)
+![The Mirror modifier panel in Blender, showing the axis, clipping and merge options](/blog-images/manual-mirror-modifier-panel.jpg)
+
+*Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
 ---
 
@@ -6259,8 +6233,6 @@ Blender and Unreal Engine are good at almost exactly opposite things, which is p
 
 And the entire pipeline, end to end, costs nothing to start.
 
-![What survives the Blender to Unreal handoff, and what does not](/blog-images/blender-unreal-handoff.svg)
-
 ---
 
 ## Why They Fit So Well
@@ -6374,8 +6346,6 @@ Here's the short version, then the details.
 
 > 💡 **The one-line answer:** EEVEE is fast and approximates light. Cycles is slow and simulates it. Beginners should work in EEVEE and render finals in Cycles until they have a reason not to. (EEVEE keeps closing the gap, too, [Blender 5.3 added Material Lighting nodes](/blog/whats-new-blender-5-3) for proper toon and stylised shading.)
 
-![EEVEE the rasterizer against Cycles the path tracer, compared](/blog-images/cycles-eevee-compare.svg)
-
 ---
 
 ## What Actually Separates Them
@@ -6466,7 +6436,9 @@ Modelling clicks eventually. Materials sort of click. Then you try to put an ima
 
 This is the wall. More beginners stall here than anywhere else in Blender, and it's almost always because nobody explained what the process is actually *for*.
 
-![A cube with seams marked, and the same cube unwrapped into a flat net](/blog-images/uv-unwrap-seams.svg)
+![The Suzanne monkey head mesh with UV seams marked in red along the cut lines](/blog-images/manual-uv-seams-suzanne.jpg)
+
+*Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
 ---
 
@@ -6654,8 +6626,6 @@ Congratulations, genuinely. Blender Guru's donut is where a huge share of all Bl
 
 But now comes the question the tutorial doesn't answer: **what next?**
 
-![Tutorial hell as a closed loop, against the build loop that moves forward](/blog-images/donut-tutorial-loop.svg)
-
 ---
 
 ## First, Give Yourself Credit
@@ -6755,15 +6725,12 @@ That feedback gap is exactly why we do one-on-one mentoring: you build **your ow
     title: "How Long Does It Take to Learn Blender? Honest Timeline",
     description: "How long does it take to learn Blender? A senior artist's honest breakdown — what you can do in a week, a month, and a year. No hype, no shortcuts.",
     date: "2026-06-09",
-    thumbnail: "/blog-images/blender-learning-timeline.jpg",
     content: `
 Everyone asks this before they start. The honest answer is: it depends on what you mean by "learn."
 
 Blender is deep. You could spend a lifetime mastering every corner of it. But getting to a point where you're making things you're genuinely proud of? That's more achievable than most people think.
 
 Here's a realistic breakdown based on consistent practice, even just **30–60 minutes a day**.
-
-![A five-stage timeline for learning Blender, from week one to job-ready](/blog-images/blender-learning-timeline.svg)
 
 ---
 
@@ -7028,13 +6995,10 @@ Don't install everything at once. Follow this order:
     title: "The Most Important Blender Keyboard Shortcuts for Beginners",
     description: "Stop clicking through menus. These Blender keyboard shortcuts will immediately speed up your workflow — learn them once, use them forever.",
     date: "2026-06-19",
-    thumbnail: "/blog-images/blender-shortcuts-keys.jpg",
     content: `
 If there's one thing that separates a slow Blender workflow from a fast one, it's shortcuts. Blender is designed to be used with a keyboard, almost every action has one, and learning the essential ones early will make everything feel less clunky.
 
 Here are the shortcuts that matter most when you're starting out.
-
-![Blender keyboard shortcuts grouped as keycaps by what they do](/blog-images/blender-shortcuts-keys.svg)
 
 ---
 
@@ -7184,13 +7148,10 @@ Bookmark this page, it works as a cheat sheet you can pull up whenever you forge
     title: "Best Free Blender Tutorials (2026): Which to Actually Watch",
     description: "Drowning in Blender tutorials? A senior artist's honest pick of the free courses and channels worth your time — and the order to watch them in.",
     date: "2026-06-19",
-    thumbnail: "/blog-images/free-tutorial-path.jpg",
     content: `
 Blender has one of the best free learning ecosystems of any creative software. The problem isn't finding tutorials, it's knowing which ones are actually worth your time.
 
 Here's an honest breakdown of the best free resources, what they're good for, and what order to use them in.
-
-![A four-stop route through the best free Blender tutorials](/blog-images/free-tutorial-path.svg)
 
 ---
 

@@ -27,6 +27,7 @@ const ROUTES = [
   '/radar',
   '/start',
   '/glossary',
+  '/credits',
   '/terms',
   '/privacy',
   // Needs a real file like any other route — it is sent as a link and must
