@@ -22,6 +22,15 @@ import { IMG_FORMATS } from "./image-formats"
 // 70–80% smaller than the JPEG), wrap it in a <picture> so modern browsers
 // fetch the small version and older ones fall back to the original <img>.
 const mdComponents = {
+  // Wide tables scroll inside their own box instead of pushing the whole page
+  // sideways on a phone.
+  table({ node, ...props }) {
+    return (
+      <div className="overflow-x-auto -mx-1 px-1 my-6">
+        <table {...props} />
+      </div>
+    )
+  },
   img({ node, src = "", alt = "", ...props }) {
     const dims = IMAGE_DIMS[src]
     const img = (

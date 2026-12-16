@@ -12,28 +12,28 @@
       <link>https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake it.</description>
+      <description>Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake.</description>
     </item>
     <item>
-      <title>Instance on Points: The One Geometry Nodes Idea That Unlocks Everything</title>
+      <title>Instance on Points: The Key Geometry Nodes Idea</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-instance-on-points</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-instance-on-points</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>If you learn one Geometry Nodes node, make it Instance on Points. Here's what it does, the three inputs that matter, and why scattering, arrays, hair, crowds and procedural models are all the same trick underneath.</description>
+      <description>Learn one Geometry Nodes node: Instance on Points. What it does, the three inputs that matter, and why scattering, arrays, hair and crowds are the same trick.</description>
     </item>
     <item>
-      <title>Geometry Nodes vs Modifiers in Blender: When to Reach for Each</title>
+      <title>Geometry Nodes vs Modifiers: When to Use Each</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-vs-modifiers</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-vs-modifiers</guid>
       <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Geometry Nodes can do almost everything the classic modifiers do — so should you still use Array, Mirror, Bevel and Subdivision? A clear breakdown of when each is the right tool, with no dogma.</description>
+      <description>Geometry Nodes can do most of what classic modifiers do. So should you still use Array, Mirror, Bevel and Subdivision? When each is the right tool.</description>
     </item>
     <item>
       <title>Geometry Nodes vs Python in Blender: Which to Learn First</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-vs-python</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-vs-python</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Two ways to work procedurally in Blender — node-based Geometry Nodes and bpy Python scripting. What each is best at, the learning curve, and which a beginner should start with.</description>
+      <description>Two ways to work procedurally in Blender: Geometry Nodes or bpy Python scripting. What each is best at, the learning curve, and which to learn first.</description>
     </item>
     <item>
       <title>The 16-Session Portfolio Scene Plan, Week by Week</title>
@@ -47,7 +47,7 @@
       <link>https://www.blendertutoring.com/blog/blender-rigging-basics</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-rigging-basics</guid>
       <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-      <description>A beginner's guide to rigging in Blender — add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation, and strike your first pose.</description>
+      <description>Beginner's guide to rigging in Blender: add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation and strike a pose.</description>
     </item>
     <item>
       <title>The BlenderTutoring Video Tutorial Selection</title>
@@ -61,105 +61,105 @@
       <link>https://www.blendertutoring.com/blog/blender-python-scripting-beginners</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-python-scripting-beginners</guid>
       <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Every click in Blender runs a Python command — so you can automate the boring parts. Where the console lives, your first script, the bpy.ops vs bpy.data trap, a real batch example, and turning it into an add-on.</description>
+      <description>Every click in Blender runs a Python command. Find the console, write your first script, avoid the bpy.ops vs bpy.data trap and automate a real batch job.</description>
     </item>
     <item>
       <title>Geometry Nodes for Beginners: Your First Procedural Setup</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-for-beginners</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-for-beginners</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>Geometry Nodes looks intimidating, but your first useful setup is four nodes. A gentle, click-by-click start — what it is, where it lives, and how to scatter an object across a surface with real randomness.</description>
+      <description>Your first useful Geometry Nodes setup is four nodes. A click-by-click start: what it is, where it lives, and how to scatter an object across a surface.</description>
     </item>
     <item>
-      <title>Geometry Nodes, Intermediate: Attributes, Fields &amp; Real Control</title>
+      <title>Geometry Nodes Intermediate: Attributes &amp; Fields</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-intermediate</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-intermediate</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>You can scatter — now control it. Drive density with a texture, vary every instance with fields, pick randomly from a collection, align to the surface, and wrap it all into a reusable node group.</description>
+      <description>You can scatter, now control it. Drive density with a texture, vary instances with fields, pick from a collection, align to surfaces and reuse it all.</description>
     </item>
     <item>
-      <title>Geometry Nodes, Advanced: Repeat Zones, Simulation &amp; Reusable Tools</title>
+      <title>Geometry Nodes Advanced: Repeat Zones &amp; Simulation</title>
       <link>https://www.blendertutoring.com/blog/geometry-nodes-advanced</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/geometry-nodes-advanced</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>The deep end — iterate with Repeat Zones, make things grow with Simulation Zones, pass attributes to your shaders, keep it fast, and package node groups into drag-and-drop tools for your whole pipeline.</description>
+      <description>The deep end of Geometry Nodes: Repeat Zones, Simulation Zones, attributes into shaders, keeping it fast, and packaging node groups into reusable tools.</description>
     </item>
     <item>
       <title>Multi-User in Blender: Real-Time Collaboration, Explained</title>
       <link>https://www.blendertutoring.com/blog/blender-multiuser-collaboration</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-multiuser-collaboration</guid>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <description>The free Multi-User add-on lets several artists edit the same Blender scene live over the network — like multiplayer for Blender. What it is, how the client/server setup works, what actually syncs, and the networking gotchas to expect.</description>
+      <description>The free Multi-User add-on lets several artists edit one Blender scene live over a network. How the setup works, what syncs, and the networking gotchas.</description>
     </item>
     <item>
       <title>Everything Good in Blender 5.3</title>
       <link>https://www.blendertutoring.com/blog/whats-new-blender-5-3</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/whats-new-blender-5-3</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Blender 5.3 landed in November 2026 with native Gaussian splats, a DLSS viewport denoiser, Vulkan by default, EEVEE toon shading and a stack of editor upgrades. A tour of what's actually worth your time — with videos.</description>
+      <description>Blender 5.3 brings native Gaussian splats, a DLSS viewport denoiser, Vulkan by default and EEVEE toon shading. What's actually worth your time, with videos.</description>
     </item>
     <item>
       <title>Good Topology vs Bad Topology in Blender</title>
       <link>https://www.blendertutoring.com/blog/good-vs-bad-topology</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/good-vs-bad-topology</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Topology is the layout of the polygons in your mesh — and it quietly decides whether your model subdivides cleanly, deforms well, shades smoothly and unwraps without pain. What good topology looks like, what bad topology costs, and the rules that get you there.</description>
+      <description>Topology decides whether a model subdivides, deforms, shades and unwraps cleanly. What good topology looks like, what bad costs, and the rules to follow.</description>
     </item>
     <item>
       <title>Blender Is Coming to Tablets: Where It Really Stands</title>
       <link>https://www.blendertutoring.com/blog/blender-on-tablets</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-on-tablets</guid>
       <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <description>The Blender Foundation announced an official iPad and tablet version — a full 3D suite, not a lite app. The story so far, what's been shown, and the honest state of play.</description>
+      <description>The Blender Foundation announced an official iPad and tablet version: a full 3D suite, not a lite app. The story so far and the honest state of play.</description>
     </item>
     <item>
       <title>Blender Went Vulkan: Why That's a Big Deal</title>
       <link>https://www.blendertutoring.com/blog/blender-vulkan-why-it-matters</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-vulkan-why-it-matters</guid>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Blender 5.3 made Vulkan the default graphics backend on Windows and Linux, retiring decades-old OpenGL. What Vulkan is, why the switch matters, and what it means for your viewport and your work.</description>
+      <description>Blender 5.3 made Vulkan the default graphics backend on Windows and Linux. What Vulkan is, why the switch matters, and what it means for your viewport.</description>
     </item>
     <item>
       <title>Trim Sheets in Blender: One Texture, a Whole Level</title>
       <link>https://www.blendertutoring.com/blog/trim-sheets-in-blender</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/trim-sheets-in-blender</guid>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Trim sheets are how environment artists texture an entire building, corridor or sci-fi wall from one small texture — and keep it sharp and memory-light. What they are, when to use them, and how to build and apply one in Blender.</description>
+      <description>Trim sheets let environment artists texture a whole wall or corridor from one small texture. What they are, when to use them, and how to build one in Blender.</description>
     </item>
     <item>
-      <title>Gaussian Splatting in Blender 5.3: What It Is &amp; How to Use It</title>
+      <title>Gaussian Splatting in Blender 5.3: What It Is, How to Use</title>
       <link>https://www.blendertutoring.com/blog/gaussian-splatting-in-blender</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/gaussian-splatting-in-blender</guid>
       <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Blender 5.3 can import and render 3D Gaussian Splatting scenes — photoreal captures of real places, live in your viewport. What it is, why it matters for game art, and how to start.</description>
+      <description>Blender 5.3 can import and render 3D Gaussian Splatting scenes, photoreal captures of real places, live in the viewport. What it is and how to start.</description>
     </item>
     <item>
       <title>Ucupaint: Layer-Based Texture Painting in Blender</title>
       <link>https://www.blendertutoring.com/blog/ucupaint-texture-painting</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/ucupaint-texture-painting</guid>
       <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Blender's built-in texture paint is one image and a brush. Ucupaint is a free add-on that adds a full layer-based painting system — masks, adjustment layers, normals and baking. What it is, why it matters, and how to start.</description>
+      <description>Blender's texture paint is one image and a brush. Ucupaint is a free add-on adding layers, masks, adjustment layers, normals and baking. How to start.</description>
     </item>
     <item>
       <title>Grease Pencil in Blender: The Complete Guide</title>
       <link>https://www.blendertutoring.com/blog/grease-pencil-in-blender</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/grease-pencil-in-blender</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Blender is also a free 2D animation studio. A complete beginner's guide to Grease Pencil v3: the five modes, strokes and fill materials, layers, frame-by-frame animation with onion skinning, and using 2D drawings in 3D scenes.</description>
+      <description>Blender is also a free 2D animation studio. Beginner's guide to Grease Pencil: modes, strokes and fills, layers, onion-skin animation and 2D in 3D scenes.</description>
     </item>
     <item>
       <title>How to Edit Video in Blender with the VSE</title>
       <link>https://www.blendertutoring.com/blog/video-editing-in-blender</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/video-editing-in-blender</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Blender has a full built-in video editor. Learn the Video Sequence Editor from scratch: strips, channels, cutting and trimming, titles and audio, and the exact FFmpeg / MP4 / H.264 export settings.</description>
+      <description>Blender has a full built-in video editor. Learn the Video Sequence Editor: strips, channels, cutting, titles and audio, plus FFmpeg / MP4 / H.264 export.</description>
     </item>
     <item>
       <title>DLSS in Blender: What It Is &amp; How to Enable It</title>
       <link>https://www.blendertutoring.com/blog/dlss-in-blender</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/dlss-in-blender</guid>
       <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
-      <description>As of Blender 5.3, Cycles can use NVIDIA DLSS Ray Reconstruction to turn a grainy preview into a clean viewport in real time. What it is, why it matters, and how to switch it on.</description>
+      <description>As of Blender 5.3, Cycles can use NVIDIA DLSS Ray Reconstruction to turn a grainy preview into a clean viewport in real time. What it is and how to enable it.</description>
     </item>
     <item>
       <title>How to Make Glass in Blender</title>
@@ -236,21 +236,21 @@
       <link>https://www.blendertutoring.com/blog/blender-retopology</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-retopology</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
-      <description>A sculpt looks finished but can't be rigged, UV'd or textured. Retopology rebuilds it as clean quads — what it is, when you need it, and how to do it in Blender.</description>
+      <description>A sculpt looks finished but can't be rigged, UV'd or textured. Retopology rebuilds it as clean quads: what it is, when you need it, and how to do it.</description>
     </item>
     <item>
       <title>Texel Density in Blender: Why Your Textures Look Uneven</title>
       <link>https://www.blendertutoring.com/blog/texel-density-blender</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/texel-density-blender</guid>
       <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
-      <description>One asset crisp, the next blurry? That's texel density — texture pixels per unit of surface. What it is, the standard values, and how to keep it even in Blender.</description>
+      <description>One asset crisp, the next blurry? That's texel density: texture pixels per unit of surface. What it is, the standard values and how to keep it even.</description>
     </item>
     <item>
       <title>Blender to Unity: Export Without the Scale and Rotation Mess</title>
       <link>https://www.blendertutoring.com/blog/blender-to-unity-export</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-to-unity-export</guid>
       <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Models landing in Unity sideways or 100x too small? The Blender export and Unity import settings that make assets come in upright and correctly scaled, every time.</description>
+      <description>Models landing in Unity sideways or 100x too small? The Blender export and Unity import settings that bring assets in upright and correctly scaled.</description>
     </item>
     <item>
       <title>Blender Normal Map Baking: Why Yours Comes Out Wrong</title>
@@ -260,21 +260,21 @@
       <description>Baked a normal map that came out purple, streaky, or inverted? The five things that break a Blender bake — each with the symptom that gives it away.</description>
     </item>
     <item>
-      <title>Blender 5 Features: What Actually Changed Across 5.0, 5.1 and 5.2</title>
+      <title>Blender 5 Features: What Changed in 5.0, 5.1 and 5.2</title>
       <link>https://www.blendertutoring.com/blog/blender-5-features</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-5-features</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-      <description>ACES and HDR colour, bundles and closures in Geometry Nodes, node-based hair and cloth, and the Cycles speedups — the whole 5.x line, sorted by whether you will notice it.</description>
+      <description>ACES and HDR colour, Geometry Nodes bundles and closures, node-based hair and cloth, Cycles speedups: the whole 5.x line, sorted by what you will notice.</description>
     </item>
     <item>
       <title>Blender for Beginners: The Order to Learn It In</title>
       <link>https://www.blendertutoring.com/blog/blender-for-beginners</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-for-beginners</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-      <description>A complete starting guide — which version to install, the keys that matter on day one, what to build after the donut, and a 30-day plan that fits around a job. Free PDF included.</description>
+      <description>A complete starting guide: which version to install, the keys that matter on day one, what to build after the donut, and a 30-day plan. Free PDF included.</description>
     </item>
     <item>
-      <title>Blender Texture Not Showing: Magenta, Grey, or Nothing at All</title>
+      <title>Blender Texture Not Showing: Magenta, Grey or Nothing</title>
       <link>https://www.blendertutoring.com/blog/blender-texture-not-showing</link>
       <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-texture-not-showing</guid>
       <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>

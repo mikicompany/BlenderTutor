@@ -2,7 +2,7 @@ export const posts = [
   {
     slug: "grease-pencil-line-art-modifier",
     title: "Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing",
-    description: "Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake it.",
+    description: "Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake.",
     date: "2026-12-15",
     thumbnail: "/blog-images/grease-pencil-line-art.jpg",
     content: `
@@ -137,8 +137,8 @@ New to Grease Pencil in general? Start with the [complete Grease Pencil guide](/
   },
   {
     slug: "geometry-nodes-instance-on-points",
-    title: "Instance on Points: The One Geometry Nodes Idea That Unlocks Everything",
-    description: "If you learn one Geometry Nodes node, make it Instance on Points. Here's what it does, the three inputs that matter, and why scattering, arrays, hair, crowds and procedural models are all the same trick underneath.",
+    title: "Instance on Points: The Key Geometry Nodes Idea",
+    description: "Learn one Geometry Nodes node: Instance on Points. What it does, the three inputs that matter, and why scattering, arrays, hair and crowds are the same trick.",
     date: "2026-12-10",
     thumbnail: "/blog-images/geonodes-instances.jpg",
     content: `
@@ -205,8 +205,8 @@ New to all of this? Start with the map: **[the three ideas that make Geometry No
   },
   {
     slug: "geometry-nodes-vs-modifiers",
-    title: "Geometry Nodes vs Modifiers in Blender: When to Reach for Each",
-    description: "Geometry Nodes can do almost everything the classic modifiers do — so should you still use Array, Mirror, Bevel and Subdivision? A clear breakdown of when each is the right tool, with no dogma.",
+    title: "Geometry Nodes vs Modifiers: When to Use Each",
+    description: "Geometry Nodes can do most of what classic modifiers do. So should you still use Array, Mirror, Bevel and Subdivision? When each is the right tool.",
     date: "2026-12-10",
     thumbnail: "/blog-images/geonodes-procedural.jpg",
     content: `
@@ -274,7 +274,7 @@ If nodes are still new, read **[the three ideas that make Geometry Nodes click](
   {
     slug: "geometry-nodes-vs-python",
     title: "Geometry Nodes vs Python in Blender: Which to Learn First",
-    description: "Two ways to work procedurally in Blender — node-based Geometry Nodes and bpy Python scripting. What each is best at, the learning curve, and which a beginner should start with.",
+    description: "Two ways to work procedurally in Blender: Geometry Nodes or bpy Python scripting. What each is best at, the learning curve, and which to learn first.",
     date: "2026-12-09",
     content: `
 Blender gives you two completely different ways to stop doing things by hand and start doing them by *rule*: **Geometry Nodes** and **Python**. They overlap just enough that beginners get stuck choosing — so here's the honest comparison: what each is genuinely best at, the learning curve, and which one to learn first.
@@ -433,7 +433,7 @@ The reason a finished scene beats a folder of loose assets is simple: it proves 
   {
     slug: "blender-rigging-basics",
     title: "Blender Rigging Basics: Armatures, Bones & Parenting",
-    description: "A beginner's guide to rigging in Blender — add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation, and strike your first pose.",
+    description: "Beginner's guide to rigging in Blender: add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation and strike a pose.",
     date: "2026-12-09",
     content: `
 Rigging is the step that turns a static model into something you can *pose and animate* — and it's where a lot of beginners freeze, because the armature system looks nothing like the modeling tools they just learned. It isn't as scary as it looks. Here's the honest beginner path: add a skeleton, connect it to your mesh, and strike your first pose. (This is the written companion to our rigging video series.)
@@ -550,7 +550,7 @@ If you're not sure where to start, the [order to learn Blender in](/blog/blender
   {
     slug: "blender-python-scripting-beginners",
     title: "Blender Python Scripting for Beginners",
-    description: "Every click in Blender runs a Python command — so you can automate the boring parts. Where the console lives, your first script, the bpy.ops vs bpy.data trap, a real batch example, and turning it into an add-on.",
+    description: "Every click in Blender runs a Python command. Find the console, write your first script, avoid the bpy.ops vs bpy.data trap and automate a real batch job.",
     date: "2026-12-08",
     content: `
 Here's a thing most people never notice: **Blender is Python all the way down.** Every button you click, every value you drag, is running a Python command under the hood. Which means anything you can do by hand, you can tell Blender to do for you — a hundred times, instantly. Renaming 200 objects, scattering assets to a rule, building a turntable, fixing the same import quirk on every file: that's a few lines of script instead of an afternoon of clicking. You do **not** need to be a programmer to start. Here's the real beginner's on-ramp.
@@ -721,7 +721,7 @@ You don't learn Blender's Python by memorizing an API — you learn it by doing 
   {
     slug: "geometry-nodes-for-beginners",
     title: "Geometry Nodes for Beginners: Your First Procedural Setup",
-    description: "Geometry Nodes looks intimidating, but your first useful setup is four nodes. A gentle, click-by-click start — what it is, where it lives, and how to scatter an object across a surface with real randomness.",
+    description: "Your first useful Geometry Nodes setup is four nodes. A click-by-click start: what it is, where it lives, and how to scatter an object across a surface.",
     date: "2026-12-02",
     thumbnail: "/blog-images/geonodes-scatter.jpg",
     content: `
@@ -821,8 +821,8 @@ Four nodes, and you've made something you could never place by hand — that upd
   },
   {
     slug: "geometry-nodes-intermediate",
-    title: "Geometry Nodes, Intermediate: Attributes, Fields & Real Control",
-    description: "You can scatter — now control it. Drive density with a texture, vary every instance with fields, pick randomly from a collection, align to the surface, and wrap it all into a reusable node group.",
+    title: "Geometry Nodes Intermediate: Attributes & Fields",
+    description: "You can scatter, now control it. Drive density with a texture, vary instances with fields, pick from a collection, align to surfaces and reuse it all.",
     date: "2026-12-02",
     thumbnail: "/blog-images/geonodes-instances.jpg",
     content: `
@@ -918,8 +918,8 @@ Scattering is the "hello world." *Control* — density masks, per-instance field
   },
   {
     slug: "geometry-nodes-advanced",
-    title: "Geometry Nodes, Advanced: Repeat Zones, Simulation & Reusable Tools",
-    description: "The deep end — iterate with Repeat Zones, make things grow with Simulation Zones, pass attributes to your shaders, keep it fast, and package node groups into drag-and-drop tools for your whole pipeline.",
+    title: "Geometry Nodes Advanced: Repeat Zones & Simulation",
+    description: "The deep end of Geometry Nodes: Repeat Zones, Simulation Zones, attributes into shaders, keeping it fast, and packaging node groups into reusable tools.",
     date: "2026-12-02",
     thumbnail: "/blog-images/geonodes-procedural.jpg",
     content: `
@@ -1026,7 +1026,7 @@ Loop it (Repeat), let it evolve (Simulation), let your shader read it (named att
   {
     slug: "blender-multiuser-collaboration",
     title: "Multi-User in Blender: Real-Time Collaboration, Explained",
-    description: "The free Multi-User add-on lets several artists edit the same Blender scene live over the network — like multiplayer for Blender. What it is, how the client/server setup works, what actually syncs, and the networking gotchas to expect.",
+    description: "The free Multi-User add-on lets several artists edit one Blender scene live over a network. How the setup works, what syncs, and the networking gotchas.",
     date: "2026-12-01",
     thumbnail: "/blog-images/blender-multiuser-collab.jpg",
     content: `
@@ -1128,12 +1128,14 @@ Multi-User turns Blender from a single-player tool into a shared workshop. The a
 **Read next:** [Everything Good in Blender 5.3](/blog/whats-new-blender-5-3) — the release that made the viewport faster and prettier, which makes live collaboration feel even better.
 
 *Stuck getting Multi-User to connect, or want someone to walk your scene with you in real time? [Book a free intro call →](https://www.blendertutoring.com/#packages) — we'll get you set up and fix something real together, live in your file.*
+
+**Keep reading:** [What a Game Art Portfolio Actually Needs in 2026](/blog/game-art-portfolio-what-studios-want) · [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple)
 `,
   },
   {
     slug: "whats-new-blender-5-3",
     title: "Everything Good in Blender 5.3",
-    description: "Blender 5.3 landed in November 2026 with native Gaussian splats, a DLSS viewport denoiser, Vulkan by default, EEVEE toon shading and a stack of editor upgrades. A tour of what's actually worth your time — with videos.",
+    description: "Blender 5.3 brings native Gaussian splats, a DLSS viewport denoiser, Vulkan by default and EEVEE toon shading. What's actually worth your time, with videos.",
     date: "2026-11-28",
     thumbnail: "/blog-images/blender-53.jpg",
     videos: ["gDemBcEtUAc"],
@@ -1221,7 +1223,7 @@ New to all this and not sure where to start with the firehose of features? [Book
   {
     slug: "good-vs-bad-topology",
     title: "Good Topology vs Bad Topology in Blender",
-    description: "Topology is the layout of the polygons in your mesh — and it quietly decides whether your model subdivides cleanly, deforms well, shades smoothly and unwraps without pain. What good topology looks like, what bad topology costs, and the rules that get you there.",
+    description: "Topology decides whether a model subdivides, deforms, shades and unwraps cleanly. What good topology looks like, what bad costs, and the rules to follow.",
     date: "2026-11-27",
     leadMagnet: {
       file: "/blender-topology-cheat-sheet.pdf",
@@ -1317,7 +1319,7 @@ Want someone to look over your mesh and point out exactly where the flow goes wr
   {
     slug: "blender-on-tablets",
     title: "Blender Is Coming to Tablets: Where It Really Stands",
-    description: "The Blender Foundation announced an official iPad and tablet version — a full 3D suite, not a lite app. The story so far, what's been shown, and the honest state of play.",
+    description: "The Blender Foundation announced an official iPad and tablet version: a full 3D suite, not a lite app. The story so far and the honest state of play.",
     date: "2026-11-26",
     content: `
 For years, "Blender on a tablet" meant a workaround — streaming your desktop, propping up a 2-in-1, or giving up. Then in **July 2025** the Blender Foundation said the thing artists had been asking for out loud: they're building an **official tablet version**, starting with the iPad. It's a genuinely big deal — and, as of now, a genuinely unfinished one. Here's the real story.
@@ -1403,12 +1405,14 @@ You don't have to wait to get tablet-style input into Blender:
 ## 🎯 Takeaway
 
 Official Blender on a tablet went from wishful thinking to a real, Foundation-backed project with a working prototype — and then into the long, quiet middle of serious software development. It's coming, the ambition is the *full* Blender rather than a lite app, but there's no date and the roadmap has wobbled. Watch the space, keep sharpening your skills on desktop, and know that when it lands you'll be ready to pick it up — literally.
+
+**Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners) · [Blender 5 Features: What Changed in 5.0, 5.1 and 5.2](/blog/blender-5-features)
 `,
   },
   {
     slug: "blender-vulkan-why-it-matters",
     title: "Blender Went Vulkan: Why That's a Big Deal",
-    description: "Blender 5.3 made Vulkan the default graphics backend on Windows and Linux, retiring decades-old OpenGL. What Vulkan is, why the switch matters, and what it means for your viewport and your work.",
+    description: "Blender 5.3 made Vulkan the default graphics backend on Windows and Linux. What Vulkan is, why the switch matters, and what it means for your viewport.",
     date: "2026-11-25",
     content: `
 Most Blender updates add buttons you can see. **Blender 5.3** flipped a switch you can't — and it might be the most important change in years. As of 5.3, Blender draws your viewport with **Vulkan** by default on Windows and Linux, retiring the decades-old **OpenGL** backend it had leaned on since the beginning. Here's what that means, why it's a big deal, and whether you need to do anything.
@@ -1488,12 +1492,14 @@ If your work ends up in Unity, Unreal or Godot, this is more than trivia. Vulkan
 ## 🎯 Takeaway
 
 Vulkan is the quiet, foundational kind of upgrade: no new button, but you're now running Blender on a modern graphics engine instead of a thirty-year-old one. That means a snappier viewport today and a clear runway for the features coming next — and it brings Blender in line with the real-time world your assets live in. Nothing to configure, everything to gain.
+
+**Keep reading:** [Everything Good in Blender 5.3](/blog/whats-new-blender-5-3) · [Blender Running Slow? Viewport Lag, Freezes and Fixes](/blog/blender-running-slow) · [DLSS in Blender: What It Is & How to Enable It](/blog/dlss-in-blender)
 `,
   },
   {
     slug: "trim-sheets-in-blender",
     title: "Trim Sheets in Blender: One Texture, a Whole Level",
-    description: "Trim sheets are how environment artists texture an entire building, corridor or sci-fi wall from one small texture — and keep it sharp and memory-light. What they are, when to use them, and how to build and apply one in Blender.",
+    description: "Trim sheets let environment artists texture a whole wall or corridor from one small texture. What they are, when to use them, and how to build one in Blender.",
     date: "2026-11-24",
     leadMagnet: {
       file: "/game-ready-blender-asset-checklist.pdf",
@@ -1631,12 +1637,14 @@ Together they hit both **quality and performance** — exactly the balance studi
 Trim sheets are the backbone of fast, consistent, memory-light environment art. One small texture — planned as strips, reused by sliding UVs — can dress an entire level, and it's a learnable, repeatable skill rather than a dark art. Build one good sheet, UV a kit onto it, and you'll never texture a modular scene the slow way again.
 
 If you want to go from "I get the idea" to actually shipping a trim sheet and a modular kit built on it, that's exactly the kind of thing we do in a **1:1 session** — bring a wall or a prop and we'll plan the strips, bake the sheet, and UV a kit onto it live.
+
+**Keep reading:** [Texel Density in Blender: Why Your Textures Look Uneven](/blog/texel-density-blender) · [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners) · [What a Game Art Portfolio Actually Needs in 2026](/blog/game-art-portfolio-what-studios-want)
 `,
   },
   {
     slug: "gaussian-splatting-in-blender",
-    title: "Gaussian Splatting in Blender 5.3: What It Is & How to Use It",
-    description: "Blender 5.3 can import and render 3D Gaussian Splatting scenes — photoreal captures of real places, live in your viewport. What it is, why it matters for game art, and how to start.",
+    title: "Gaussian Splatting in Blender 5.3: What It Is, How to Use",
+    description: "Blender 5.3 can import and render 3D Gaussian Splatting scenes, photoreal captures of real places, live in the viewport. What it is and how to start.",
     date: "2026-11-19",
     content: `
 Point a phone at a real object, walk around it, wait a few minutes — and then spin that exact object inside Blender, every reflection and soft shadow intact, photoreal from any angle. That's **3D Gaussian Splatting**, and as of **Blender 5.3** it's built right in: you can import and render splat scenes in the viewport, no add-on required. Here's what it actually is, why it's a big deal for environment and game art, and how to get your first splat into Blender.
@@ -1747,12 +1755,14 @@ Gaussian splatting is the first time "capture a real place and render it live, p
 And if you want a hand wiring it into a real scene — lighting your own models to sit believably inside a captured environment is the genuinely tricky part — that's exactly what a [free call](https://www.blendertutoring.com/#packages) is for.
 
 ---
+
+**Keep reading:** [DLSS in Blender: What It Is & How to Enable It](/blog/dlss-in-blender)
 `,
   },
   {
     slug: "ucupaint-texture-painting",
     title: "Ucupaint: Layer-Based Texture Painting in Blender",
-    description: "Blender's built-in texture paint is one image and a brush. Ucupaint is a free add-on that adds a full layer-based painting system \u2014 masks, adjustment layers, normals and baking. What it is, why it matters, and how to start.",
+    description: "Blender's texture paint is one image and a brush. Ucupaint is a free add-on adding layers, masks, adjustment layers, normals and baking. How to start.",
     date: "2026-11-14",
     content: `
 Blender can model, sculpt, render and animate — but the moment you try to *texture paint* something, you hit a wall. The built-in tool is one image and a brush. No layers, no masks, no non-destructive adjustments. Make a mistake halfway through and you are painting over your own work with no way back. For years the answer was "export to Substance Painter." Not any more. **Ucupaint** is a free, open-source add-on that bolts a proper **layer-based painting system** onto Blender — think Photoshop or Substance layers, living right inside your material. Here's what it is, why it's a big deal, and how to start using it.
@@ -1863,7 +1873,7 @@ Texture painting has long been Blender's weakest link, the one place artists sti
   {
     slug: "grease-pencil-in-blender",
     title: "Grease Pencil in Blender: The Complete Guide",
-    description: "Blender is also a free 2D animation studio. A complete beginner's guide to Grease Pencil v3: the five modes, strokes and fill materials, layers, frame-by-frame animation with onion skinning, and using 2D drawings in 3D scenes.",
+    description: "Blender is also a free 2D animation studio. Beginner's guide to Grease Pencil: modes, strokes and fills, layers, onion-skin animation and 2D in 3D scenes.",
     date: "2026-11-12",
     // Email gate (#get-the-guide) rendered by BlogPost: subscribing reveals
     // this PDF. Its own title/blurb so the box describes the GP guide, not the
@@ -2017,7 +2027,7 @@ Grease Pencil turns Blender into a genuine 2D animation studio — one where you
   {
     slug: "video-editing-in-blender",
     title: "How to Edit Video in Blender with the VSE",
-    description: "Blender has a full built-in video editor. Learn the Video Sequence Editor from scratch: strips, channels, cutting and trimming, titles and audio, and the exact FFmpeg / MP4 / H.264 export settings.",
+    description: "Blender has a full built-in video editor. Learn the Video Sequence Editor: strips, channels, cutting, titles and audio, plus FFmpeg / MP4 / H.264 export.",
     date: "2026-11-12",
     content: `
 Here's something most people learning Blender never find out: it ships with a complete video editor. Not a toy, not a "render your animation" button — an actual non-linear editor where you can cut clips, layer footage, add titles, mix audio and export a finished video. It's called the **Video Sequence Editor** (the VSE), it's been in Blender for years, and it's free, already installed, and good enough to cut together a tutorial, a YouTube video, or the shots from your own renders. Here's how it works, from opening it to exporting an MP4.
@@ -2140,12 +2150,14 @@ Blender's Video Sequence Editor won't replace a dedicated pro NLE for a feature 
 **Read next:** [Cycles vs EEVEE: Which Blender Render Engine Should You Use?](/blog/cycles-vs-eevee) — before you edit an animation, you have to render it; here's how to pick the engine that gets you there fastest.
 
 *Rendering shots and not sure how to stitch them into something watchable? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen — we'll walk through your edit and export settings together, start to finish.*
+
+**Keep reading:** [The BlenderTutoring Video Tutorial Selection](/blog/blendertutoring-video-tutorial-selection) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners)
 `,
   },
   {
     slug: "dlss-in-blender",
     title: "DLSS in Blender: What It Is & How to Enable It",
-    description: "As of Blender 5.3, Cycles can use NVIDIA DLSS Ray Reconstruction to turn a grainy preview into a clean viewport in real time. What it is, why it matters, and how to switch it on.",
+    description: "As of Blender 5.3, Cycles can use NVIDIA DLSS Ray Reconstruction to turn a grainy preview into a clean viewport in real time. What it is and how to enable it.",
     date: "2026-11-12",
     thumbnail: "/blog-images/dlss-lookdev-character.jpg",
     content: `
@@ -3241,7 +3253,7 @@ Once that clicks, the melting cube stops being frustrating and becomes obvious �
   {
     slug: "blender-retopology",
     title: "Retopology in Blender: Turning a Sculpt Into a Usable Mesh",
-    description: "A sculpt looks finished but can't be rigged, UV'd or textured. Retopology rebuilds it as clean quads — what it is, when you need it, and how to do it in Blender.",
+    description: "A sculpt looks finished but can't be rigged, UV'd or textured. Retopology rebuilds it as clean quads: what it is, when you need it, and how to do it.",
     date: "2026-11-04",
     thumbnail: "/blog-images/blender-retopology.jpg",
     content: `
@@ -3366,7 +3378,7 @@ So retopology is the moment a sculpt stops being a nice image and becomes an ass
         "A printable one-page checklist that runs every model through the 10 things behind 90% of import problems — scale, orientation, topology, UVs, materials, normals, export settings and the per-engine Unity / Unreal / Godot gotchas. Enter your email and it’s yours, plus the occasional short Blender tip. No spam, unsubscribe any time.",
     },
     title: "Texel Density in Blender: Why Your Textures Look Uneven",
-    description: "One asset crisp, the next blurry? That's texel density — texture pixels per unit of surface. What it is, the standard values, and how to keep it even in Blender.",
+    description: "One asset crisp, the next blurry? That's texel density: texture pixels per unit of surface. What it is, the standard values and how to keep it even.",
     date: "2026-11-04",
     thumbnail: "/blog-images/blender-texel-density.jpg",
     content: `
@@ -3479,7 +3491,7 @@ So it is a discipline of consistency rather than quality. You are not making any
         "A printable one-page checklist that runs every model through the 10 things behind 90% of import problems — scale, orientation, topology, UVs, materials, normals, export settings and the per-engine Unity / Unreal / Godot gotchas. Enter your email and it’s yours, plus the occasional short Blender tip. No spam, unsubscribe any time.",
     },
     title: "Blender to Unity: Export Without the Scale and Rotation Mess",
-    description: "Models landing in Unity sideways or 100x too small? The Blender export and Unity import settings that make assets come in upright and correctly scaled, every time.",
+    description: "Models landing in Unity sideways or 100x too small? The Blender export and Unity import settings that bring assets in upright and correctly scaled.",
     date: "2026-11-03",
     thumbnail: "/blog-images/blender-unity-pipeline.jpg",
     content: `
@@ -3711,8 +3723,8 @@ Get it right and you have the core move of all game art: the detail of a sculpt,
 
   {
     slug: "blender-5-features",
-    title: "Blender 5 Features: What Actually Changed Across 5.0, 5.1 and 5.2",
-    description: "ACES and HDR colour, bundles and closures in Geometry Nodes, node-based hair and cloth, and the Cycles speedups — the whole 5.x line, sorted by whether you will notice it.",
+    title: "Blender 5 Features: What Changed in 5.0, 5.1 and 5.2",
+    description: "ACES and HDR colour, Geometry Nodes bundles and closures, node-based hair and cloth, Cycles speedups: the whole 5.x line, sorted by what you will notice.",
     date: "2026-10-25",
     thumbnail: "/blog-images/blender-5-feature-map.jpg",
     content: `
@@ -3871,7 +3883,7 @@ Most "what's new" coverage is written for generalists. Narrowing it to this site
   {
     slug: "blender-for-beginners",
     title: "Blender for Beginners: The Order to Learn It In",
-    description: "A complete starting guide — which version to install, the keys that matter on day one, what to build after the donut, and a 30-day plan that fits around a job. Free PDF included.",
+    description: "A complete starting guide: which version to install, the keys that matter on day one, what to build after the donut, and a 30-day plan. Free PDF included.",
     date: "2026-10-25",
     thumbnail: "/blog-images/blender-beginners-lighting.jpg",
     // The PDF is a lead magnet: the in-article "download" links point at an
@@ -4066,7 +4078,7 @@ Everything else is detail, and the detail is much easier to pick up once somethi
 
   {
     slug: "blender-texture-not-showing",
-    title: "Blender Texture Not Showing: Magenta, Grey, or Nothing at All",
+    title: "Blender Texture Not Showing: Magenta, Grey or Nothing",
     description: "Five different problems all look like a missing texture. Magenta means one thing, flat grey another, one solid colour a third. Read the symptom first.",
     date: "2026-10-25",
     thumbnail: "/blog-images/blender-texture-not-showing.jpg",
@@ -5495,6 +5507,8 @@ Topology is not a tidiness contest. It is a set of decisions about what the mesh
 **Read next:** [Good Topology vs Bad Topology in Blender](/blog/good-vs-bad-topology) — the bigger picture around this rule: edge flow, poles, density, and when bad topology is genuinely fine (grab the free [topology cheat sheet](/blog/good-vs-bad-topology#get-the-guide) while you're there).
 
 *Not sure whether your topology will survive rigging? [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+
+**Keep reading:** [Retopology in Blender: Turning a Sculpt Into a Usable Mesh](/blog/blender-retopology)
 `,
   },
 
@@ -6084,6 +6098,8 @@ If you are early enough that modelling itself is still hard, this is a distracti
 **Read next:** [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple) — once a file is clean and consistently named, getting it into an engine stops being painful.
 
 *Automating chores is easy. Knowing which chores matter takes someone who has shipped. [Book a free intro call →](https://blendertutoring.com/#packages)*
+
+**Keep reading:** [Text-to-3D in Blender: What AI Can and Can't Model Yet](/blog/text-to-3d-blender-ai) · [Blender Python Scripting for Beginners](/blog/blender-python-scripting-beginners)
 `,
   },
   {
@@ -6217,6 +6233,8 @@ Use the modifier while blocking out and modelling. Use sculpt symmetry once you 
 The Mirror Modifier turns symmetrical modelling from a tedious, error-prone chore into something you stop thinking about. Centre your origin, pick the axis, turn on Clipping — three habits, and you will reach for it on almost every character, vehicle and prop you ever build.
 
 Next time you start something symmetrical, build one half first. The rest arrives for free.
+
+**Keep reading:** [Subdivision Surface in Blender: Stop It Melting Your Edges](/blog/blender-subdivision-support-loops) · [Geometry Nodes vs Modifiers: When to Use Each](/blog/geometry-nodes-vs-modifiers)
 `,
   },
   {
@@ -6337,6 +6355,8 @@ But knowing that Unreal is waiting changes how you learn Blender. You start cari
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners) — the skill that matters most once your models start leaving Blender.
 
 *Want to build toward a real-time portfolio piece rather than another tutorial file? [Book a free intro call →](https://blendertutoring.com/#packages)*
+
+**Keep reading:** [Blender FBX Export: Fixing Wrong Scale and Rotation](/blog/blender-fbx-export-scale-rotation) · [Blender to Unity: Export Without the Scale and Rotation Mess](/blog/blender-to-unity-export)
     `
   },
   {
@@ -6851,6 +6871,8 @@ Working with someone experienced — even for a handful of sessions — can cut 
 ---
 
 *That's exactly what I offer at BlenderTutoring. If you want to learn faster with someone guiding you through it, [book a session →](https://blendertutoring.com/#packages)*
+
+**Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [Best Free Blender Tutorials (2026): Which to Actually Watch](/blog/best-free-blender-tutorials) · [What to Do After the Blender Donut: Escape Tutorial Hell](/blog/life-beyond-the-donut)
     `
   },
   {
@@ -6992,6 +7014,8 @@ Don't install everything at once. Follow this order:
 ---
 
 *Want to learn Blender faster with someone guiding you through it? [Book a 1-on-1 session →](https://blendertutoring.com/#packages)*
+
+**Keep reading:** [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [Retopology in Blender: Turning a Sculpt Into a Usable Mesh](/blog/blender-retopology)
     `
   },
 
@@ -7144,6 +7168,8 @@ Bookmark this page — it works as a cheat sheet you can pull up whenever you fo
 ---
 
 *Learning Blender and want to move faster? [Book a 1-on-1 tutoring session →](https://blendertutoring.com/#packages)*
+
+**Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [10 Blender Modeling Addons Every Beginner Should Know](/blog/best-blender-modeling-addons-for-beginners)
     `
   },
 
@@ -7279,6 +7305,8 @@ You can follow 50 tutorials perfectly and still be building bad habits — topol
 **Read next:** [What to Make After the Blender Donut Tutorial](/blog/life-beyond-the-donut) — what to do once the tutorials stop being enough.
 
 *Want feedback on your actual work instead of just following along? [Book a session →](https://blendertutoring.com/#packages)*
+
+**Keep reading:** [How Long Does It Take to Learn Blender? Honest Timeline](/blog/how-long-to-learn-blender)
     `
   }
 ]
