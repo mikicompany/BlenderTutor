@@ -81,9 +81,12 @@ const Footer = () => {
   <div className="border-t border-white/10 pt-12 px-6 md:px-32 flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] text-gray-500">
     <p>© 2026 Blender Tutor. All rights reserved.</p>
 
-    <div className="flex gap-6">
+    <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
       <Link to="/blog" className="hover:text-white transition-colors">
         Blog
+      </Link>
+      <Link to="/glossary" className="hover:text-white transition-colors">
+        Glossary
       </Link>
       <a
         href="/blender-theme-maker/"

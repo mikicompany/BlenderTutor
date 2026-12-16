@@ -26,6 +26,7 @@ const ROUTES = [
   ...posts.map(p => `/blog/${p.slug}`),
   '/radar',
   '/start',
+  '/glossary',
   '/terms',
   '/privacy',
   // Needs a real file like any other route — it is sent as a link and must

@@ -6,6 +6,7 @@ import BlogList from './blog/BlogList'
 import BlogPost from './blog/BlogPost'
 import Radar from './radar/Radar'
 import Terms from './terms/Terms'
+import Glossary from './glossary/Glossary'
 import Privacy from './privacy/Privacy'
 import Pay from './pay/Pay'
 import StartHere from './start/StartHere'
@@ -37,6 +38,7 @@ const App = () => {
           <Route path="/blog" element={<BlogList />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/radar" element={<Radar />} />
+          <Route path="/glossary" element={<Glossary />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/start" element={<StartHere />} />

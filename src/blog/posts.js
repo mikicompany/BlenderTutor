@@ -4073,6 +4073,8 @@ Everything else is detail, and the detail is much easier to pick up once somethi
 **Read next:** [How Long Does It Take to Learn Blender From Scratch?](/blog/how-long-to-learn-blender). The realistic timeline for the months after these thirty days, with what "good" looks like at each stage.
 
 *Stuck somewhere specific, or want the thirty days compressed? [Book a free intro call →](https://www.blendertutoring.com/#packages). An hour with someone watching your screen tends to clear up what a month of tutorials could not.*
+
+**Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
 `,
   },
 
@@ -6873,6 +6875,8 @@ Working with someone experienced, even for a handful of sessions, can cut months
 *That's exactly what I offer at BlenderTutoring. If you want to learn faster with someone guiding you through it, [book a session →](https://blendertutoring.com/#packages)*
 
 **Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [Best Free Blender Tutorials (2026): Which to Actually Watch](/blog/best-free-blender-tutorials) · [What to Do After the Blender Donut: Escape Tutorial Hell](/blog/life-beyond-the-donut)
+
+**Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
     `
   },
   {
@@ -7170,6 +7174,8 @@ Bookmark this page, it works as a cheat sheet you can pull up whenever you forge
 *Learning Blender and want to move faster? [Book a 1-on-1 tutoring session →](https://blendertutoring.com/#packages)*
 
 **Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [10 Blender Modeling Addons Every Beginner Should Know](/blog/best-blender-modeling-addons-for-beginners)
+
+**Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
     `
   },
 
