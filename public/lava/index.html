@@ -20,11 +20,11 @@
   <meta property="og:title" content="Lava — Sculpt Layers for Blender" />
   <meta property="og:description" content="A calm sculpting space for Blender with sculpt layers, quick masks, a history strip and turntable render. Free, v1.2.0." />
   <meta property="og:url" content="https://www.blendertutoring.com/lava" />
-  <meta property="og:image" content="https://www.blendertutoring.com/lava/layer-stack.png" />
-  <meta property="og:image:width" content="2960" />
-  <meta property="og:image:height" content="1262" />
+  <meta property="og:image" content="https://www.blendertutoring.com/lava/media/lava-ui.jpg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1166" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://www.blendertutoring.com/lava/layer-stack.png" />
+  <meta name="twitter:image" content="https://www.blendertutoring.com/lava/media/lava-ui.jpg" />
   <title>Lava — Sculpt Layers for Blender</title>
   <!-- Self-hosted fonts (no render-blocking Google Fonts request). -->
   <link rel="preload" href="/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,6 +76,14 @@
     .hint{ font-size:12.5px; color:var(--faint); margin-top:14px; }
 
     /* shots */
+    .vid{ width:100%; display:block; border-radius:var(--radius); border:1px solid var(--border); box-shadow:0 14px 40px rgba(0,0,0,.5); background:#1b1b1d; }
+    .clip{ width:100%; display:block; border-radius:10px; margin:0 0 14px; background:#1b1b1d; aspect-ratio:1; object-fit:contain; }
+    .gal3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+    @media (max-width:760px){ .gal3{ grid-template-columns:1fr; } }
+    .gal{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+    .gal img{ width:100%; height:auto; display:block; border-radius:var(--radius); border:1px solid var(--border); background:#000; }
+    @media (max-width:640px){ .gal{ grid-template-columns:1fr; } }
+    .playbtn{ display:none; margin:12px auto 0; }
     .shot{ margin:40px 0; }
     .shot img{ width:100%; border-radius:var(--radius); border:1px solid var(--border); box-shadow:0 14px 40px rgba(0,0,0,.5); }
     .cap{ font-size:13px; color:var(--mut); text-align:center; margin-top:12px; }
@@ -143,8 +151,12 @@
     </section>
 
     <div class="shot">
-      <img src="layer-stack.png" alt="One sculpt shown with two layers at four different strength settings — base, plus big forms, plus wrinkles, then wrinkles dialed back to 35%" />
-      <p class="cap">Same 40,962-vertex mesh in all four. Nothing was re-sculpted — only the layer strength values changed.</p>
+      <video class="vid" id="heroVid" autoplay muted loop playsinline preload="metadata" poster="media/demo-poster.jpg" width="1600" height="972" aria-label="Screen recording of Lava 1.2: sculpting a Tumi with the tool rack, adding a sculpt layer and dialing its strength, then switching the Look to Bronze">
+        <source src="media/demo.webm" type="video/webm" />
+        <source src="media/demo.mp4" type="video/mp4" />
+      </video>
+      <button class="btn ghost playbtn" id="heroPlay" type="button">Play the demo</button>
+      <p class="cap">Lava 1.2 in Blender: sculpting a Tumi, dialing a layer's strength, then changing the Look. Real screen recording.</p>
     </div>
   </div>
 
@@ -156,7 +168,15 @@
     </div>
   </section>
 
-  <section class="block">
+    <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">See it move</p>
+      <h3>Three things, in a few seconds each.</h3>
+      <div class="gal3"><figure style="margin:0"><video class="clip" muted loop playsinline preload="none" data-lazy aria-label="Dragging a layer strength slider while the Tumi changes"><source src="media/clip-layers.webm" type="video/webm" /><source src="media/clip-layers.mp4" type="video/mp4" /></video><figcaption><b style="color:var(--fg);font-size:14px">Dial a layer</b><p style="font-size:13px;color:var(--mut);margin:4px 0 0">Drag a layer's strength down and up and the sculpt follows, live.</p></figcaption></figure><figure style="margin:0"><video class="clip" muted loop playsinline preload="none" data-lazy aria-label="Sculpting with the Hot, Warm and Cold tool rack"><source src="media/clip-sculpt.webm" type="video/webm" /><source src="media/clip-sculpt.mp4" type="video/mp4" /></video><figcaption><b style="color:var(--fg);font-size:14px">Sculpt with the rack</b><p style="font-size:13px;color:var(--mut);margin:4px 0 0">Brushes grouped Hot, Warm and Cold, with size and intensity beside them.</p></figcaption></figure><figure style="margin:0"><video class="clip" muted loop playsinline preload="none" data-lazy aria-label="Switching the Look from grey clay to bronze"><source src="media/clip-looks.webm" type="video/webm" /><source src="media/clip-looks.mp4" type="video/mp4" /></video><figcaption><b style="color:var(--fg);font-size:14px">Change the look</b><p style="font-size:13px;color:var(--mut);margin:4px 0 0">Flip through the looks, from grey clay to bronze, in one click.</p></figcaption></figure></div>
+    </div>
+  </section>
+
+<section class="block">
     <div class="wrap">
       <p class="eyebrow">What it does</p>
       <h3>What's inside.</h3>
@@ -166,12 +186,28 @@
         <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg></div><h4>The Crucible radial</h4><p>Eight favourites in a ring around the cursor: Clay, Chisel, Melt, Remesh, Inflate, Mask, Grab and New Layer.</p></div>
         <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>Quick masks</h4><p>Cavity, Ridges, Grow, Shrink, Invert and Clear, one click each, so you can mask without hunting for menus.</p></div>
         <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div><h4>History strip</h4><p>Lava keeps its own snapshots, up to ten tiles you can jump back to, separate from Blender's undo steps.</p></div>
-        <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg></div><h4>Turntable render</h4><p>One click renders your sculpt spinning on a plinth to a 4-second 1080p MP4, then puts your scene back as it was.</p></div>
+        <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg></div><h4>Looks and turntable</h4><p>Switch between nine looks, from clay to bronze, then render a 4-second 1080p turntable MP4. Lava puts your scene back as it was.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="how">
+    <section class="block">
+    <div class="wrap">
+      <p class="eyebrow">In context</p>
+      <h3>The whole screen is the sculpt.</h3>
+      <p>Lava hides Blender's panels and gives you a quiet workspace: tools on the left, layers and objects on the right, and the actions you need along the bottom.</p>
+      <div class="shot" style="margin-top:24px">
+        <img src="media/lava-ui.jpg" width="1920" height="1166" loading="lazy" alt="Lava 1.2 interface: tool rack on the left, Sculpt Layers and Objects panels on the right, mask chips along the top and Crystallize and Bake to Kiln buttons at the bottom, with a bronze Tumi in the middle" />
+        <p class="cap">Lava 1.2 sculpting a Tumi. Crystallize and Bake to Kiln are visible but still in progress, so they don't work yet.</p>
+      </div>
+      <div class="gal">
+        <figure style="margin:0"><img src="media/tumi-4.webp" width="1080" height="1349" loading="lazy" alt="Front view of the sculpted Tumi, a ceremonial figure with a large crescent headdress, rendered in clay" /><figcaption class="cap">The Tumi demo sculpt, front.</figcaption></figure>
+        <figure style="margin:0"><img src="media/tumi-5.webp" width="1080" height="1349" loading="lazy" alt="Three-quarter view of the same Tumi showing the depth of the headdress and the blade" /><figcaption class="cap">Three-quarter view, rendered in Blender.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+<section class="block" id="how">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
       <h3>Layers are shape keys, so they save with your file.</h3>
@@ -208,5 +244,18 @@
       <a href="https://www.blendertutoring.com/blog">Blog</a>
     </div>
   </footer>
+
+  <script>
+  (function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero=document.getElementById('heroVid'),btn=document.getElementById('heroPlay');
+    if(reduce&&hero){ hero.removeAttribute('autoplay'); try{hero.pause();}catch(e){} hero.controls=true; if(btn){btn.style.display='block';btn.onclick=function(){hero.play();btn.style.display='none';};} }
+    var clips=[].slice.call(document.querySelectorAll('video[data-lazy]'));
+    if(reduce){ clips.forEach(function(v){ v.controls=true; }); return; }
+    if(!('IntersectionObserver' in window)){ clips.forEach(function(v){ v.preload='metadata'; v.autoplay=true; }); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ v.play().catch(function(){}); } else { v.pause(); } }); },{rootMargin:'120px'});
+    clips.forEach(function(v){ io.observe(v); });
+  })();
+  </script>
 </body>
 </html>
