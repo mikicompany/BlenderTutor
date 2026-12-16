@@ -276,11 +276,8 @@ If nodes are still new, read **[the three ideas that make Geometry Nodes click](
     title: "Geometry Nodes vs Python in Blender: Which to Learn First",
     description: "Two ways to work procedurally in Blender — node-based Geometry Nodes and bpy Python scripting. What each is best at, the learning curve, and which a beginner should start with.",
     date: "2026-12-09",
-    thumbnail: "/blog-images/geometry-nodes-vs-python.jpg",
     content: `
 Blender gives you two completely different ways to stop doing things by hand and start doing them by *rule*: **Geometry Nodes** and **Python**. They overlap just enough that beginners get stuck choosing — so here's the honest comparison: what each is genuinely best at, the learning curve, and which one to learn first.
-
-![Geometry Nodes vs Python in Blender](/blog-images/geometry-nodes-vs-python.jpg)
 
 > **Quick answer:** **Geometry Nodes** is a visual, node-based system for *building and manipulating geometry* — no code, live feedback, perfect for scattering, procedural models and effects. **Python (bpy)** is text-based scripting that can automate or reach *anything* in Blender — files, objects, UI, exports — not just geometry. Beginners should learn **Geometry Nodes first**: it teaches procedural thinking with zero syntax.
 
@@ -361,11 +358,8 @@ Geometry Nodes and Python aren't a competition — they're a visual tool for *bu
     title: "The 16-Session Portfolio Scene Plan, Week by Week",
     description: "What a complete game-art environment takes, session by session — the exact path from blockout to a lit, engine-ready scene you can put in your portfolio.",
     date: "2026-12-09",
-    thumbnail: "/blog-images/portfolio-scene-plan.jpg",
     content: `
 A single polished environment is the strongest thing a game-art portfolio can carry — it proves you can model, texture, light, compose *and* ship, not just make one pretty asset. That's exactly what the **Portfolio Scene** is built to produce: 16 one-on-one sessions that take you from an empty file to a lit, engine-ready scene you'd actually show a studio. Here's the whole plan, week by week, so you can see the path before you start.
-
-![The 16-session Portfolio Scene plan, week by week](/blog-images/portfolio-scene-plan.jpg)
 
 > **Quick answer:** The **Portfolio Scene** ($679, 16 one-hour sessions) runs in phases: **blockout & direction** (sessions 1–3), **modeling** (4–7), **UVs & trims** (8–9), **texturing** (10–12), **lighting** (13–14), **rendering** (15), and **export & presentation** (16). You finish with a complete environment, final renders, and an engine-ready export — plus the workflow to do it again on your own.
 
@@ -441,11 +435,8 @@ The reason a finished scene beats a folder of loose assets is simple: it proves 
     title: "Blender Rigging Basics: Armatures, Bones & Parenting",
     description: "A beginner's guide to rigging in Blender — add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation, and strike your first pose.",
     date: "2026-12-09",
-    thumbnail: "/blog-images/blender-rigging-basics.jpg",
     content: `
 Rigging is the step that turns a static model into something you can *pose and animate* — and it's where a lot of beginners freeze, because the armature system looks nothing like the modeling tools they just learned. It isn't as scary as it looks. Here's the honest beginner path: add a skeleton, connect it to your mesh, and strike your first pose. (This is the written companion to our rigging video series.)
-
-![Blender rigging basics — armatures, bones and parenting](/blog-images/blender-rigging-basics.jpg)
 
 > **Quick answer:** Rigging a mesh is four moves. **Add ▸ Armature** to create a skeleton, build your **bones** in Edit Mode, select the mesh *then* the armature and **Ctrl+P ▸ With Automatic Weights** to bind them, then use **Pose Mode** to move it. If a joint deforms badly, you fix it with [weight painting](/blog/blender-rig-deforms-badly) — that's the one skill that separates a clean rig from a melty one.
 
@@ -530,7 +521,6 @@ Rigging is four moves — add an armature, build bones, parent with automatic we
     title: "The BlenderTutoring Video Tutorial Selection",
     description: "A hand-picked selection of free BlenderTutoring video tutorials to watch — then work through the full playlist, and bring your questions to a 1-on-1.",
     date: "2026-12-08",
-    thumbnail: "/blog-images/video-tutorial-selection.jpg",
     videos: [
       "Oz2alwiACy0",
       "TumrA0XsX0A",
@@ -562,11 +552,8 @@ If you're not sure where to start, the [order to learn Blender in](/blog/blender
     title: "Blender Python Scripting for Beginners",
     description: "Every click in Blender runs a Python command — so you can automate the boring parts. Where the console lives, your first script, the bpy.ops vs bpy.data trap, a real batch example, and turning it into an add-on.",
     date: "2026-12-08",
-    thumbnail: "/blog-images/blender-python-bpy.jpg",
     content: `
 Here's a thing most people never notice: **Blender is Python all the way down.** Every button you click, every value you drag, is running a Python command under the hood. Which means anything you can do by hand, you can tell Blender to do for you — a hundred times, instantly. Renaming 200 objects, scattering assets to a rule, building a turntable, fixing the same import quirk on every file: that's a few lines of script instead of an afternoon of clicking. You do **not** need to be a programmer to start. Here's the real beginner's on-ramp.
-
-![A dark code editor showing a short Blender Python (bpy) script that adds cubes in a loop](/blog-images/blender-python-bpy.jpg)
 
 > **Quick answer:** Open the **Scripting** workspace (top tab). Blender's Python module is called **bpy**. The two things you'll use constantly: **\`bpy.ops.*\`** runs *operators* (the same actions your clicks trigger) and **\`bpy.data.*\`** reaches straight into the file's data (objects, meshes, materials). Type commands in the **Python Console**, write longer ones in the **Text Editor**, and copy the exact Python of anything you click from the **Info** log. That's the whole starting kit.
 
@@ -1153,7 +1140,6 @@ Multi-User turns Blender from a single-player tool into a shared workshop. The a
     content: `
 Blender's big yearly release dropped on **November 10, 2026**, and 5.3 is a meaty one — it closes out the year with headline features (real Gaussian splats, DLSS in the viewport) and a pile of quieter upgrades that'll quietly make your week better. Here's a guided tour of what actually matters, roughly in order of "ooh," plus a couple of video showcases at the end.
 
-![A Blender 5.3 banner with a point-cloud splat and feature chips: DLSS viewport, Vulkan default, EEVEE toon shading, Grease Pencil tools, VSE ripple edit, Projects system](/blog-images/blender-53.svg)
 
 > **The short version:** 5.3 brings **native 3D Gaussian splats**, an **NVIDIA DLSS viewport denoiser**, **Vulkan as the default backend**, **EEVEE Material Lighting nodes** (hello, proper toon shading), a redesigned **Video Sequencer** with ripple editing, big **Grease Pencil** additions, an optional **Projects** system with ACES colour management, and modelling niceties like a **Quad-Sphere**. It's a free update — here's what to actually play with first.
 
@@ -1237,7 +1223,6 @@ New to all this and not sure where to start with the firehose of features? [Book
     title: "Good Topology vs Bad Topology in Blender",
     description: "Topology is the layout of the polygons in your mesh — and it quietly decides whether your model subdivides cleanly, deforms well, shades smoothly and unwraps without pain. What good topology looks like, what bad topology costs, and the rules that get you there.",
     date: "2026-11-27",
-    thumbnail: "/blog-images/topology.svg",
     leadMagnet: {
       file: "/blender-topology-cheat-sheet.pdf",
       tag: "topology-cheat-sheet",
@@ -1247,8 +1232,6 @@ New to all this and not sure where to start with the firehose of features? [Book
     },
     content: `
 "Your topology is bad" is one of those notes that feels like a personal attack when you're starting out. But topology isn't about being tidy for its own sake — it's the hidden structure that decides whether your model will subdivide cleanly, bend without crumpling, catch light smoothly and unwrap without a fight. Get it right and everything downstream gets easier. Here's what good and bad actually look like, and how to stay on the right side of the line.
-
-![Two mesh patches side by side: a clean green grid of quads marked good, and a red patch full of triangles, an n-gon and a pole marked bad](/blog-images/topology.svg)
 
 > **Quick answer:** Good topology is mostly **quads**, with **edge loops that follow the form** and flow around areas that bend (joints, mouths, eyes), **even polygon density**, and **poles kept away from deforming or highly visible surfaces**. Bad topology is **triangles and n-gons where they cause shading or subdivision problems**, **poles in the wrong place**, **uneven stretched faces**, and **loops that spiral or dead-end**. The catch: "bad" is contextual — a static game prop can get away with things a character's face never could.
 
@@ -1336,11 +1319,8 @@ Want someone to look over your mesh and point out exactly where the flow goes wr
     title: "Blender Is Coming to Tablets: Where It Really Stands",
     description: "The Blender Foundation announced an official iPad and tablet version — a full 3D suite, not a lite app. The story so far, what's been shown, and the honest state of play.",
     date: "2026-11-26",
-    thumbnail: "/blog-images/blender-tablets.svg",
     content: `
 For years, "Blender on a tablet" meant a workaround — streaming your desktop, propping up a 2-in-1, or giving up. Then in **July 2025** the Blender Foundation said the thing artists had been asking for out loud: they're building an **official tablet version**, starting with the iPad. It's a genuinely big deal — and, as of now, a genuinely unfinished one. Here's the real story.
-
-![A tablet held at an angle showing a 3D modelling viewport with a stylus — Blender coming to tablets](/blog-images/blender-tablets.svg)
 
 > **Quick answer:** In **July 2025** the Blender Foundation announced an official tablet port, beginning with **iPad Pro and Apple Pencil**, built in a dedicated iOS branch of the code. The goal is the **full Blender experience**, not a stripped-down app. A prototype was **demoed at SIGGRAPH 2025**. Since then it's gone quiet: as of early 2026 **nothing has shipped**, the iPad release reportedly slipped, and the team has signalled it may focus on **Android first**. Exciting, real, and still a work in progress — no release date yet.
 
@@ -1430,11 +1410,8 @@ Official Blender on a tablet went from wishful thinking to a real, Foundation-ba
     title: "Blender Went Vulkan: Why That's a Big Deal",
     description: "Blender 5.3 made Vulkan the default graphics backend on Windows and Linux, retiring decades-old OpenGL. What Vulkan is, why the switch matters, and what it means for your viewport and your work.",
     date: "2026-11-25",
-    thumbnail: "/blog-images/vulkan-blender.svg",
     content: `
 Most Blender updates add buttons you can see. **Blender 5.3** flipped a switch you can't — and it might be the most important change in years. As of 5.3, Blender draws your viewport with **Vulkan** by default on Windows and Linux, retiring the decades-old **OpenGL** backend it had leaned on since the beginning. Here's what that means, why it's a big deal, and whether you need to do anything.
-
-![Many parallel coloured data streams flowing into a GPU chip — the modern, low-overhead Vulkan graphics backend](/blog-images/vulkan-blender.svg)
 
 > **Quick answer:** Vulkan is a modern, low-level graphics API — the successor to OpenGL — that lets Blender talk to your GPU with far less overhead and far more parallelism. **Blender 5.3 made it the default backend on Windows and Linux** (ARM builds and a few edge cases aside); macOS already uses Apple's **Metal**. You can still switch back to OpenGL under **Preferences ▸ System ▸ Backend**. It doesn't change how Cycles or EEVEE *render* — it modernises how the whole viewport is drawn, which unlocks smoother performance now and better features later.
 
@@ -1518,7 +1495,6 @@ Vulkan is the quiet, foundational kind of upgrade: no new button, but you're now
     title: "Trim Sheets in Blender: One Texture, a Whole Level",
     description: "Trim sheets are how environment artists texture an entire building, corridor or sci-fi wall from one small texture — and keep it sharp and memory-light. What they are, when to use them, and how to build and apply one in Blender.",
     date: "2026-11-24",
-    thumbnail: "/blog-images/trim-sheets.svg",
     leadMagnet: {
       file: "/game-ready-blender-asset-checklist.pdf",
       tag: "game-ready-checklist",
@@ -1528,8 +1504,6 @@ Vulkan is the quiet, foundational kind of upgrade: no new button, but you're now
     },
     content: `
 Look closely at almost any modern game environment — a sci-fi corridor, a factory wall, a stone fortress — and you'll find the same small texture doing the work of fifty. That's a **trim sheet**: one carefully built image that dresses an entire modular kit. It's the single highest-leverage texturing skill an environment or prop artist can learn, and Blender handles it beautifully once you know the moves. Here's what a trim sheet is, when to reach for one, and exactly how to build and apply one.
-
-![A trim sheet texture made of stacked horizontal strips, and an arrow showing those same strips reused across a modular 3D wall piece](/blog-images/trim-sheets.svg)
 
 > **Quick answer:** A trim sheet is a single texture built from **horizontal strips** — edges, panels, rivets, pipes, moldings, warning stripes — authored once as a PBR set and reused across tons of geometry by **sliding each piece's UVs onto the strip you want**. The strips tile left-to-right, so one 2K texture can dress a whole level with no end seams. In Blender: plan power-of-two strips, bake or author the sheet, then box-unwrap your meshes and line the UV shells up to the strips in the **UV Editor** (with the sheet loaded as the background image). Perfect for modular, hard-surface and architectural work — combine it with a tiling texture and a few decals for the rest.
 
@@ -1664,11 +1638,8 @@ If you want to go from "I get the idea" to actually shipping a trim sheet and a 
     title: "Gaussian Splatting in Blender 5.3: What It Is & How to Use It",
     description: "Blender 5.3 can import and render 3D Gaussian Splatting scenes — photoreal captures of real places, live in your viewport. What it is, why it matters for game art, and how to start.",
     date: "2026-11-19",
-    thumbnail: "/blog-images/gaussian-splatting.svg",
     content: `
 Point a phone at a real object, walk around it, wait a few minutes — and then spin that exact object inside Blender, every reflection and soft shadow intact, photoreal from any angle. That's **3D Gaussian Splatting**, and as of **Blender 5.3** it's built right in: you can import and render splat scenes in the viewport, no add-on required. Here's what it actually is, why it's a big deal for environment and game art, and how to get your first splat into Blender.
-
-![An abstract cloud of soft, overlapping coloured splats resolving into a glowing 3D form — the look of a Gaussian splatting scene](/blog-images/gaussian-splatting.svg)
 
 > **Quick answer:** 3D Gaussian Splatting represents a scene as millions of tiny coloured 3D blobs ("splats") reconstructed from photos or video — giving photoreal, real-time results from any viewpoint. In **Blender 5.3** you import a splat file (**.ply / .splat**) via **File ▸ Import**, and it renders live in Eevee and Cycles. It's a *look*, not editable mesh geometry — brilliant for photoreal backdrops and reference, not for game-ready props.
 
@@ -1783,11 +1754,8 @@ And if you want a hand wiring it into a real scene — lighting your own models 
     title: "Ucupaint: Layer-Based Texture Painting in Blender",
     description: "Blender's built-in texture paint is one image and a brush. Ucupaint is a free add-on that adds a full layer-based painting system \u2014 masks, adjustment layers, normals and baking. What it is, why it matters, and how to start.",
     date: "2026-11-14",
-    thumbnail: "/blog-images/blender-ucupaint.jpg",
     content: `
 Blender can model, sculpt, render and animate — but the moment you try to *texture paint* something, you hit a wall. The built-in tool is one image and a brush. No layers, no masks, no non-destructive adjustments. Make a mistake halfway through and you are painting over your own work with no way back. For years the answer was "export to Substance Painter." Not any more. **Ucupaint** is a free, open-source add-on that bolts a proper **layer-based painting system** onto Blender — think Photoshop or Substance layers, living right inside your material. Here's what it is, why it's a big deal, and how to start using it.
-
-![An illustration of Ucupaint in Blender: a rust-and-metal textured object on the left, and a layer panel on the right stacking a base metal layer, a rust layer with a mask, scratches and dust — each with its own visibility and opacity](/blog-images/blender-ucupaint.jpg)
 
 That rusty metal is one material — but it's built from a *stack* of layers, each one editable on its own, exactly like a 2D image editor. That stack is the whole point of Ucupaint.
 
@@ -1897,7 +1865,6 @@ Texture painting has long been Blender's weakest link, the one place artists sti
     title: "Grease Pencil in Blender: The Complete Guide",
     description: "Blender is also a free 2D animation studio. A complete beginner's guide to Grease Pencil v3: the five modes, strokes and fill materials, layers, frame-by-frame animation with onion skinning, and using 2D drawings in 3D scenes.",
     date: "2026-11-12",
-    thumbnail: "/blog-images/blender-grease-pencil.jpg",
     // Email gate (#get-the-guide) rendered by BlogPost: subscribing reveals
     // this PDF. Its own title/blurb so the box describes the GP guide, not the
     // beginner one. `tag` marks the signup source in MailerLite.
@@ -1910,8 +1877,6 @@ Texture painting has long been Blender's weakest link, the one place artists sti
     },
     content: `
 Most people meet Blender as a 3D program and never realise it's also one of the best free 2D animation tools in existence. That's **Grease Pencil** — a feature that lets you draw actual strokes *in 3D space*, animate them frame by frame like traditional hand-drawn animation, and mix flat 2D artwork into fully 3D scenes. It's what studios used for the Blender shorts *Hero* and *Sprite Fright*, and it's sitting in your copy of Blender right now. This is the complete beginner's guide: what it is, how it's organised, and how to go from a blank canvas to a finished, animated drawing.
-
-![An illustration of Grease Pencil animation: a hand-drawn ink character on a canvas with faded onion-skin ghost frames of it before (warm) and after (cool), plus a layers panel, stroke-and-fill materials and the Draw/Edit/Sculpt mode row](/blog-images/blender-grease-pencil.jpg)
 
 That ghosting is **onion skinning** — faded versions of the frames before and after the one you're drawing — and it's the heart of how 2D animation works in Blender. We'll build up to it.
 
@@ -1970,8 +1935,6 @@ Like a mesh object, a Grease Pencil object has **modes** — and switching betwe
 
 For plain drawing and animating you'll live in **Draw** and dip into **Edit** and **Sculpt**. The other two matter once you start rigging.
 
-![The five Grease Pencil modes side by side — Draw, Edit, Sculpt, Vertex Paint and Weight Paint — each with a small illustration of what it does](/blog-images/blender-grease-pencil-modes.jpg)
-
 ---
 
 ## 🖌️ Strokes, Fills and Materials
@@ -1983,15 +1946,11 @@ Here's the thing that confuses newcomers: in Grease Pencil, **colour comes from 
 
 So a single material could be "black line, no fill" for inking, or "no line, red fill" for a flat colour shape, or both at once. You build a small palette of materials — line, skin, shirt, shadow — and pick one before you draw, the way a 2D artist picks up a different pen or fills a region. To fill an enclosed shape, grab the **Fill tool** from the toolbar and click inside it.
 
-![The same shape drawn four ways to show Grease Pencil materials: stroke only, fill only, stroke and fill together, and a gradient fill](/blog-images/blender-grease-pencil-materials.jpg)
-
 ---
 
 ## 📚 Layers
 
 Grease Pencil layers work like layers in Photoshop or Procreate — stacked sheets you draw on, higher ones in front. They're essential for animation because you separate the parts that move from the parts that don't.
-
-![An exploded stack of Grease Pencil layers — Line/Sketch, Colour and Background sheets — combining into one composited frame of the character](/blog-images/blender-grease-pencil-layers.jpg)
 
 A typical setup: a **Background** layer that never changes, a **Colour** layer underneath, and a **Line/Sketch** layer on top. In v3 you can now group layers into folders to keep a complex character tidy. Each layer has its own opacity and its own onion-skin settings — and crucially, its own set of keyframes.
 
@@ -2025,8 +1984,6 @@ Because strokes are real 3D objects, Grease Pencil shines as a bridge between 2D
 - **Line art from your 3D models** — the **Line Art** modifier turns any 3D model into editable outline strokes, so you can make silhouettes, turnaround sheets and toon looks without drawing anything. [Here's the full guide to Line Art →](/blog/grease-pencil-line-art-modifier)
 
 You control how strokes sit in space with the **Stroke Placement** setting (on the 3D cursor, on the surface of objects, or on a flat plane facing the view), which decides where your 2D marks land in the 3D world.
-
-![A hand-drawn 2D character standing on a 3D floor in perspective, facing a camera and lit by a scene light, showing a Grease Pencil drawing living inside a 3D scene](/blog-images/blender-grease-pencil-2d-in-3d.jpg)
 
 ---
 
@@ -2062,11 +2019,8 @@ Grease Pencil turns Blender into a genuine 2D animation studio — one where you
     title: "How to Edit Video in Blender with the VSE",
     description: "Blender has a full built-in video editor. Learn the Video Sequence Editor from scratch: strips, channels, cutting and trimming, titles and audio, and the exact FFmpeg / MP4 / H.264 export settings.",
     date: "2026-11-12",
-    thumbnail: "/blog-images/blender-vse-editor.jpg",
     content: `
 Here's something most people learning Blender never find out: it ships with a complete video editor. Not a toy, not a "render your animation" button — an actual non-linear editor where you can cut clips, layer footage, add titles, mix audio and export a finished video. It's called the **Video Sequence Editor** (the VSE), it's been in Blender for years, and it's free, already installed, and good enough to cut together a tutorial, a YouTube video, or the shots from your own renders. Here's how it works, from opening it to exporting an MP4.
-
-![A labelled illustration of the Blender Video Sequence Editor: a preview window above a timeline with stacked strips of video, titles and audio on numbered channels, and a playhead](/blog-images/blender-vse-editor.jpg)
 
 That's the whole editor in one picture: a **preview** up top showing the current frame, and a **timeline** below where your clips live as coloured bars. Once that layout makes sense, the rest is just details.
 
@@ -2240,6 +2194,8 @@ It's the same job as the [fixes for a noisy render](/blog/blender-render-noisy-f
 Denoising a *final* frame is old news — Blender has done that for years. What DLSS really changes is the part in between: the hours of **look-dev**, where you turn a flat sculpt into a lit, shaded, camera-ready shot and make a hundred tiny judgment calls along the way.
 
 ![A stylised character being lit and shaded in Blender — the kind of look-dev pass where a clean, real-time viewport makes every call easier](/blog-images/dlss-lookdev-character.jpg)
+
+*Image: Blender Studio / blender.org (CC-BY).*
 
 *Rim light a touch too hot? Skin reading waxy instead of soft? An edge highlight that looks like plastic? Those are all look-dev decisions you make by eye — and a clean, real-time preview is the difference between* seeing *them and* guessing *through grain. That interactive loop — tweak, look, tweak again — is exactly the slice of the pipeline DLSS Ray Reconstruction speeds up, and it's where a shot actually goes from "fine" to "finished."*
 
@@ -2538,11 +2494,8 @@ It is the same lesson as every good procedural material: striking results come f
     title: "Godot vs Unity: An Honest Comparison (2026)",
     description: "Godot vs Unity after the Runtime Fee: price and trust, 2D vs 3D, consoles, jobs and the learning curve — and which engine your Blender art belongs in.",
     date: "2026-11-10",
-    thumbnail: "/blog-images/godot-vs-unity.jpg",
     content: `
 For a decade, Unity was the default — the engine you learned because everyone learned it. Then in 2023 it announced a "Runtime Fee" that would charge developers per install, the community revolted, and a huge number of people went looking at Godot for the first time. Unity [cancelled the fee in 2024](https://unity.com/blog/unity-is-canceling-the-runtime-fee), but the question never went away: Godot or Unity? If you make art in Blender and want to build games with it, here is the honest comparison — what actually changed, what each engine is good at, and where your Blender work lands in both.
-
-![Godot versus Unity — free and open-source versus free-under-a-threshold, compared for game artists in 2026](/blog-images/godot-vs-unity.jpg)
 
 The short version: **Godot is the lighter, friendlier, genuinely-free choice, especially for 2D and solo work. Unity is the mature, console-ready, job-market choice, especially for 3D and shipping to platforms.** Both are free to start. The rest is detail — and trust.
 
@@ -2646,11 +2599,8 @@ If you are torn, decide by your *next* project and your feelings about trust. Th
     title: "Godot vs Unreal: An Honest Comparison (2026)",
     description: "Godot vs Unreal, compared for artists: price and royalties, 2D vs AAA 3D, the learning curve, and which engine your Blender art should actually go into.",
     date: "2026-11-10",
-    thumbnail: "/blog-images/godot-vs-unreal.jpg",
     content: `
 You have been making art in Blender, and now you want it to *do* something — to walk around it, play it, ship it. That means a game engine, and the two names everyone argues about are Godot and Unreal. Most of the comparisons online are written by and for programmers. This one is written for the person with a folder full of Blender models who just wants to know which engine to pour them into. Here is the honest answer: price, 2D versus 3D, the learning curve, and where your Blender pipeline actually lands in each.
-
-![Godot versus Unreal Engine — free and open-source versus free-with-a-royalty, compared for 3D artists in 2026](/blog-images/godot-vs-unreal.jpg)
 
 The short version, before the detail: **Godot is the right call for 2D games, solo and indie projects, learning, and anything that needs to stay light. Unreal is the right call when your goal is high-fidelity 3D, photoreal visuals, or a job at a studio.** They are not really competing for the same game. Now the why.
 
@@ -3014,11 +2964,8 @@ The real mistake is spending months agonising over the choice instead of learnin
     title: "Blender for Maya Users: Look and Feel Like Maya",
     description: "Two free, open-source tools get Blender most of the way to Maya — a faithful theme for the look and a kit that rebuilds the whole workflow. Here's both.",
     date: "2026-11-06",
-    thumbnail: "/blog-images/blender-maya-theme.jpg",
     content: `
 You spent years in Maya. The blue-grey viewport, the hotbox under your thumb, the Channel Box down the right side, the way your hand tumbles the camera without a thought — all of it is wired into you. Then you open Blender and every colour is wrong, every panel is somewhere else, and nothing answers to the keys you know. The good news: two free, open-source projects close most of that gap. One makes Blender *look* like Maya. The other makes it *work* like Maya. Install both and the program in front of you lands startlingly close to home — while plain Blender stays one click away underneath. Here is each of them, how to set them up, and an honest account of what they can and cannot do.
-
-![The same Blender window in default dark and wearing the Maya theme — the theme handles the look; the keymap and the workflow kit handle everything the look can't](/blog-images/blender-maya-theme.jpg)
 
 Both windows above are the same Blender. The only difference is a theme, and that is the whole lesson of this post in one picture: a theme does the colour — the *look* — and nothing else. The *feel* — the hotbox, the Channel Box, how you select and navigate and name things — is a completely separate problem that a theme cannot touch. So we will fix both halves, in order.
 
@@ -6786,7 +6733,7 @@ That feedback gap is exactly why we do one-on-one mentoring: you build **your ow
     title: "How Long Does It Take to Learn Blender? Honest Timeline",
     description: "How long does it take to learn Blender? A senior artist's honest breakdown — what you can do in a week, a month, and a year. No hype, no shortcuts.",
     date: "2026-06-09",
-    thumbnail: "/blog-images/f2.jpg",
+    thumbnail: "/blog-images/blender-learning-timeline.jpg",
     content: `
 Everyone asks this before they start. The honest answer is: it depends on what you mean by "learn."
 
@@ -6911,7 +6858,6 @@ Working with someone experienced — even for a handful of sessions — can cut 
     title: "10 Blender Modeling Addons Every Beginner Should Know",
     description: "New to Blender? These 10 modeling addons will speed up your workflow from day one — including 7 that are completely free and already built into Blender.",
     date: "2026-06-18",
-    thumbnail: "/blog-images/looptools.jpg",
     content: `
 If you've just started learning Blender, you've probably noticed it already comes packed with tools. But one of the best things about Blender is its **addon ecosystem** — free and paid extensions that can save you hours and make your workflow feel dramatically smoother.
 
@@ -6937,8 +6883,6 @@ These are already inside Blender. Go to **Edit → Preferences → Add-ons**, se
 
 > 💡 **Tip:** Select a ring of vertices around a hole, hit **Circle**, and watch it snap into a perfect round opening instantly.
 
-![LoopTools addon in Blender](/blog-images/looptools.jpg)
-
 ---
 
 ### 2. Node Wrangler
@@ -6948,8 +6892,6 @@ These are already inside Blender. Go to **Edit → Preferences → Add-ons**, se
 The single most useful shortcut it adds: **Ctrl + Shift + Click** any node to instantly preview it in the viewport. Without Node Wrangler you'd need to manually connect every node to the Material Output just to see it.
 
 > 💡 **Tip:** Also adds **Ctrl + T** to auto-connect a texture with Mapping and Texture Coordinate nodes in one keystroke.
-
-![Node Wrangler in Blender](/blog-images/node-wrangler.jpg)
 
 ---
 
@@ -6961,8 +6903,6 @@ Booleans are how you add holes to panels, cut windows into walls, or merge shape
 
 > 💡 **Tip:** Select your cutter object + your target, press **Ctrl + Numpad Minus** for a live difference boolean.
 
-![Bool Tool in Blender](/blog-images/bool-tool.jpg)
-
 ---
 
 ### 4. Import Images as Planes
@@ -6973,8 +6913,6 @@ Modeling from reference photos is one of the best habits to build early. Without
 
 > 💡 **Tip:** Import front and side reference photos, then position them along the X and Y axes as modeling guides.
 
-![Import Images as Planes in Blender](/blog-images/images-as-planes.jpg)
-
 ---
 
 ### 5. Mesh: F2
@@ -6984,8 +6922,6 @@ Modeling from reference photos is one of the best habits to build early. Without
 It figures out the correct geometry automatically. This sounds like a small thing but once you use it, going back feels painful.
 
 > 💡 **Tip:** Works best when filling in topology row by row — hover near the last filled face and keep pressing F to continue the surface.
-
-![F2 addon in Blender](/blog-images/f2.jpg)
 
 ---
 
@@ -7001,8 +6937,6 @@ For beginners this is huge. Instead of spending an hour trying to make a wood ma
 
 > 💡 **Tip:** Filter by "Free" in the BlenderKit panel to access thousands of assets at no cost.
 
-![BlenderKit in Blender](/blog-images/blenderkit.jpg)
-
 ---
 
 ### 7. Poly Haven Asset Browser
@@ -7012,8 +6946,6 @@ For beginners this is huge. Instead of spending an hour trying to make a wood ma
 Everything on Poly Haven is **CC0 licensed** — meaning you can use it in commercial projects with no strings attached.
 
 > 💡 **Tip:** Their HDRIs alone are worth it — one-click lighting that makes renders look professional immediately.
-
-![Poly Haven Asset Browser in Blender](/blog-images/poly-haven.jpg)
 
 ---
 
@@ -7029,8 +6961,6 @@ Retopology is drawing clean geometry over a rough sculpt. RetopoFlow adds snap-t
 
 > 💡 **Best for:** Anyone planning to do character modeling or sculpting.
 
-![RetopoFlow in Blender](/blog-images/retopoflow.jpg)
-
 ---
 
 ### 9. HardOps + BoxCutter (~$40 bundle)
@@ -7041,8 +6971,6 @@ Together they make mechanical modeling — robots, vehicles, weapons, sci-fi pro
 
 > 💡 **Best for:** Anyone interested in hard surface, product design, or sci-fi modeling.
 
-![HardOps and BoxCutter in Blender](/blog-images/hardops-boxcutter.jpg)
-
 ---
 
 ### 10. Archipack (Free tier / Paid)
@@ -7050,8 +6978,6 @@ Together they make mechanical modeling — robots, vehicles, weapons, sci-fi pro
 **What it does:** Parametric tools for architectural modeling — walls, doors, windows, stairs, furniture. You set dimensions and it builds the geometry.
 
 > 💡 **Best for:** Anyone interested in environments, interior design, or archviz.
-
-![Archipack in Blender](/blog-images/archipack.jpg)
 
 ---
 
@@ -7074,7 +7000,7 @@ Don't install everything at once. Follow this order:
     title: "The Most Important Blender Keyboard Shortcuts for Beginners",
     description: "Stop clicking through menus. These Blender keyboard shortcuts will immediately speed up your workflow — learn them once, use them forever.",
     date: "2026-06-19",
-    thumbnail: "/blog-images/node-wrangler.jpg",
+    thumbnail: "/blog-images/blender-shortcuts-keys.jpg",
     content: `
 If there's one thing that separates a slow Blender workflow from a fast one, it's shortcuts. Blender is designed to be used with a keyboard — almost every action has one, and learning the essential ones early will make everything feel less clunky.
 
@@ -7226,7 +7152,7 @@ Bookmark this page — it works as a cheat sheet you can pull up whenever you fo
     title: "Best Free Blender Tutorials (2026): Which to Actually Watch",
     description: "Drowning in Blender tutorials? A senior artist's honest pick of the free courses and channels worth your time — and the order to watch them in.",
     date: "2026-06-19",
-    thumbnail: "/blog-images/blenderkit.jpg",
+    thumbnail: "/blog-images/free-tutorial-path.jpg",
     content: `
 Blender has one of the best free learning ecosystems of any creative software. The problem isn't finding tutorials — it's knowing which ones are actually worth your time.
 
