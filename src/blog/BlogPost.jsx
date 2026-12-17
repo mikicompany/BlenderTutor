@@ -115,6 +115,88 @@ const Subscribe = () => {
   )
 }
 
+// A compact mid-article signup for the posts that bring in the most search
+// traffic. Readers who reached the post from Google rarely scroll to the foot,
+// so the box sits after the opening sections. The welcome email delivers the
+// two PDF guides it promises. The `source` tag lets the numbers say which post
+// converts.
+const INLINE_SIGNUP = new Set([
+  "dlss-in-blender",
+  "ucupaint-texture-painting",
+  "blender-running-slow",
+  "whats-new-blender-5-3",
+  "connect-gpt-astra-to-blender",
+  "blender-render-noisy-fix",
+  "uv-unwrapping-blender-beginners",
+  "best-free-blender-tutorials",
+])
+
+const InlineSignup = ({ slug }) => {
+  const [email, setEmail] = useState("")
+  const [status, setStatus] = useState("idle") // idle | loading | success | error
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!isValidEmail(email)) {
+      setStatus("error")
+      return
+    }
+    setStatus("loading")
+    const result = await subscribeToNewsletter(email, { source: `inline-${slug}` })
+    setStatus(result.ok ? "success" : "error")
+  }
+
+  return (
+    <aside className="not-prose my-10 rounded-xl border border-orange-400/25 bg-orange-400/5 p-6">
+      <p className="text-orange-400 text-xs font-semibold tracking-widest uppercase mb-2">Free guides</p>
+      <h3 className="text-xl font-bold text-white mb-1">Get the Blender Beginner's Guide (PDF)</h3>
+      <p className="text-gray-400 text-sm mb-4">
+        Join the list and I'll email the Beginner's Guide and the Grease Pencil Starter Guide, plus the occasional
+        practical tip. No spam, unsubscribe any time.
+      </p>
+      {status === "success" ? (
+        <div className="bg-green-500/10 border border-green-500/25 rounded-lg px-4 py-3 text-green-400 text-sm">
+          You're in. Check your inbox for the guides.
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex gap-3 flex-wrap">
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => { setEmail(e.target.value); setStatus("idle") }}
+            placeholder="your@email.com"
+            aria-label="Your email address"
+            className={`flex-1 min-w-[200px] bg-black border rounded-lg px-4 py-2.5 text-white text-sm outline-none transition-colors
+              ${status === "error" ? "border-red-500" : "border-white/10 focus:border-orange-400"}`}
+          />
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="bg-orange-400 hover:bg-orange-300 disabled:opacity-60 text-black font-bold text-sm px-6 py-2.5 rounded-lg transition-colors whitespace-nowrap"
+          >
+            {status === "loading" ? "Sending..." : "Send me the guides"}
+          </button>
+        </form>
+      )}
+      {status === "error" && (
+        <p className="text-red-400 text-xs mt-2">Please enter a valid email address.</p>
+      )}
+    </aside>
+  )
+}
+
+// Where to put the box: after the second horizontal rule, which is the end of
+// the intro and first section in every post. Posts too short to have one get
+// no box.
+function splitForSignup(content) {
+  const re = /\n---\n/g
+  let m, n = 0
+  while ((m = re.exec(content))) {
+    if (++n === 2) return [content.slice(0, m.index), content.slice(m.index)]
+  }
+  return null
+}
+
 // A gated download: the reader gets the PDF in exchange for an email, which
 // joins the newsletter (double opt-in, same as the plain Subscribe box). The
 // in-article "download" links point at this box's id, so the one on the page
@@ -371,7 +453,19 @@ const BlogPost = () => {
         <p className="text-gray-400 text-sm mb-10">{post.date}</p>
         <VideoEmbeds videos={post.videos} fallbackTitle={post.title} />
         <div className="prose prose-invert prose-orange max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:text-orange-400 prose-blockquote:border-orange-400 prose-blockquote:bg-orange-400/5 prose-blockquote:rounded-r-lg prose-blockquote:py-1 prose-table:text-sm prose-td:border-white/10 prose-th:border-white/10 prose-hr:border-white/10">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{post.content}</ReactMarkdown>
+          {(() => {
+            const parts = INLINE_SIGNUP.has(post.slug) ? splitForSignup(post.content) : null
+            if (!parts) {
+              return <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{post.content}</ReactMarkdown>
+            }
+            return (
+              <>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{parts[0]}</ReactMarkdown>
+                <InlineSignup slug={post.slug} />
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={mdComponents}>{parts[1]}</ReactMarkdown>
+              </>
+            )
+          })()}
         </div>
         <BlogCTA />
         {/* The lead-magnet box doubles as the newsletter signup for posts
