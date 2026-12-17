@@ -88,6 +88,14 @@ const Glossary = () => (
                   <dt className="text-lg font-semibold">{t.term}</dt>
                   <dd className="mt-1 text-gray-300 leading-relaxed">
                     {t.definition}
+                    {t.tool && (
+                      <>
+                        {" "}
+                        <a href={t.tool.href} className="text-orange-400 hover:underline whitespace-nowrap">
+                          Free tool: {t.tool.name} →
+                        </a>
+                      </>
+                    )}
                     {t.guide && titleOf[t.guide] && (
                       <>
                         {" "}

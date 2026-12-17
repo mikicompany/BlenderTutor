@@ -428,6 +428,8 @@ The part most tutorials skip: getting it *out* clean. Engine-ready [export to Un
 The reason a finished scene beats a folder of loose assets is simple: it proves you can take something all the way. That's the whole point of the Portfolio Scene, not sixteen disconnected lessons, but one real project carried from blockout to a piece you're proud to submit, with the workflow to repeat it on your own.
 
 *Ready to build yours? [Start with a free intro call →](https://www.blendertutoring.com/#packages), bring an idea (or borrow one of ours) and we'll map your scene together. The full 16-session Portfolio Scene is [$679](https://www.blendertutoring.com/pay?item=scene).*
+
+**Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
 `,
   },
   {
@@ -1314,6 +1316,8 @@ Before you call a deforming/subdividing model done:
 Good topology is quads that flow with the form, even spacing, and poles kept out of trouble, and its reward is a model that subdivides, bends, shades and unwraps without a fight. Bad topology is tris, n-gons and poles sitting exactly where they'll cause pinching. But don't turn it into a religion: a static prop plays by looser rules than a character's face. Learn the rules, then learn where they stop applying, that judgment is what separates clean modelling from cargo-cult modelling.
 
 Want someone to look over your mesh and point out exactly where the flow goes wrong? [Book a free 15-minute call →](https://www.blendertutoring.com/#packages) and we'll go through it together.
+
+**Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
   },
   {
@@ -1868,6 +1872,8 @@ Texture painting has long been Blender's weakest link, the one place artists sti
 **Read next:** [How to Bake a Normal Map in Blender](/blog/blender-normal-map-baking). Ucupaint can paint and bake normals; here's the baking fundamentals that make the results behave.
 
 *Texturing is where a lot of beginners stall out. [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen, we'll set up a clean UV-to-texture workflow on your own model, Ucupaint included.*
+
+**Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
   },
   {
@@ -2868,6 +2874,8 @@ The intimidating part was never the modelling. It was not knowing the sequence. 
 **Read next:** [Blender Booleans Wreck Your Topology](/blog/blender-booleans-topology). The one hard-surface habit that quietly ruins models, and how to cut clean instead.
 
 *Want someone to look over your first hard-surface model before the bad habits set in? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach Blender one-to-one, and hard-surface workflow, booleans, bevels, edge control, is the kind of thing one focused session makes permanent.*
+
+**Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
   },
   {
@@ -2969,6 +2977,8 @@ The real mistake is spending months agonising over the choice instead of learnin
 **Read next:** [Blender for Maya Users: Look and Feel Like Maya](/blog/blender-for-maya-users). If you're coming from Maya, the free theme and workflow kit that make the switch feel like home.
 
 *Trying to decide, or already switching and want a human to shortcut the awkward first weeks? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach Blender one-to-one and work with Maya artists making the jump all the time, one session saves a lot of lonely trial and error.*
+
+**Free tool:** [Theme Maker](/blender-theme-maker/). Make a Blender theme that looks the way you want, live in your browser, then install the .xml.
 `,
   },
   {
@@ -3057,6 +3067,8 @@ The colour was never really the problem, and neither were the keys. But if a fam
 **Read next:** [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners). The handful of keys worth burning into your hands first, whichever keymap you land on.
 
 *Making the jump from Maya and want a human to smooth the first few weeks? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I work with artists switching from Maya constantly, a single session on the theme, the keymap, navigation and which Blender habits are actually worth keeping saves a lot of lonely fighting with the defaults.*
+
+**Free tool:** [Theme Maker](/blender-theme-maker/). Make a Blender theme that looks the way you want, live in your browser, then install the .xml.
 `,
   },
   {
@@ -3365,6 +3377,8 @@ So retopology is the moment a sculpt stops being a nice image and becomes an ass
 **Read next:** [Blender Normal Map Baking: Why Yours Comes Out Wrong](/blog/blender-normal-map-baking). The step straight after retopo, where the sculpt's detail gets projected back onto your clean mesh.
 
 *Staring at a sculpt and not sure where the loops should go? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring it. Edge flow is one of those things that takes ten minutes to grasp with someone drawing it on your own model, and a long time to guess at alone.*
+
+**Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
   },
 
@@ -4067,6 +4081,8 @@ Everything else is detail, and the detail is much easier to pick up once somethi
 *Stuck somewhere specific, or want the thirty days compressed? [Book a free intro call →](https://www.blendertutoring.com/#packages). An hour with someone watching your screen tends to clear up what a month of tutorials could not.*
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
+
+**Free tool:** [Theme Maker](/blender-theme-maker/). Make a Blender theme that looks the way you want, live in your browser, then install the .xml.
 `,
   },
 
@@ -5381,6 +5397,8 @@ That portfolio is less fun to make than five original hero renders. It is also t
 **Read next:** [What to Make After the Blender Donut](/blog/life-beyond-the-donut). If you are at the stage of picking your first real portfolio piece.
 
 *Want an honest review of what you have so far? [Book a free intro call →](https://www.blendertutoring.com/#packages), portfolio feedback is most of what mentoring actually is.*
+
+**Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
 `,
   },
 
@@ -6718,6 +6736,8 @@ That feedback gap is exactly why we do one-on-one mentoring: you build **your ow
 **Read next:** two walls most people hit right after the donut, [UV Unwrapping, Without the Panic](/blog/uv-unwrapping-blender-beginners) and [Cycles vs EEVEE](/blog/cycles-vs-eevee). And if you're wondering how long all this takes, [here's an honest breakdown](/blog/how-long-to-learn-blender).
 
 *Finished your donut and want a clear path to work you're proud of? [Book a free intro call →](https://blendertutoring.com/#packages)*
+
+**Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
     `
   },
   {
@@ -6844,6 +6864,8 @@ Working with someone experienced, even for a handful of sessions, can cut months
 **Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [Best Free Blender Tutorials (2026): Which to Actually Watch](/blog/best-free-blender-tutorials) · [What to Do After the Blender Donut: Escape Tutorial Hell](/blog/life-beyond-the-donut)
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
+
+**Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
     `
   },
   {
@@ -7140,6 +7162,8 @@ Bookmark this page, it works as a cheat sheet you can pull up whenever you forge
 **Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [10 Blender Modeling Addons Every Beginner Should Know](/blog/best-blender-modeling-addons-for-beginners)
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
+
+**Free tool:** [Theme Maker](/blender-theme-maker/). Make a Blender theme that looks the way you want, live in your browser, then install the .xml.
     `
   },
 
@@ -7274,6 +7298,8 @@ You can follow 50 tutorials perfectly and still be building bad habits, topology
 *Want feedback on your actual work instead of just following along? [Book a session →](https://blendertutoring.com/#packages)*
 
 **Keep reading:** [How Long Does It Take to Learn Blender? Honest Timeline](/blog/how-long-to-learn-blender)
+
+**Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
     `
   }
 ]
