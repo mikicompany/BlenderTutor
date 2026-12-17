@@ -216,3 +216,15 @@ export function trackPaymentClick({ item, method, name }) {
     page: window.location.pathname,
   })
 }
+
+// Generic dataLayer event for the lead-measurement events (newsletter_signup,
+// generate_lead, quiz_complete, ...). GA4 only counts a lead if the event is
+// marked as a key event in GA4 itself; this just makes sure it is sent.
+export function trackEvent(event, params = {}) {
+  try {
+    window.dataLayer = window.dataLayer || []
+    window.dataLayer.push({ event, ...params })
+  } catch {
+    // Tracking must never break the page.
+  }
+}

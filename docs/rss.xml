@@ -5,8 +5,15 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blender DLSS Not Showing or Working? A Fix Checklist</title>
+      <link>https://www.blendertutoring.com/blog/blender-dlss-not-working</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-dlss-not-working</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>DLSS missing or greyed out in Blender 5.3? Check version, RTX GPU, driver and OptiX in this short checklist, plus what to do if it still will not show.</description>
+    </item>
     <item>
       <title>Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing</title>
       <link>https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier</link>

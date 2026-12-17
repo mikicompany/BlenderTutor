@@ -30,3 +30,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # Tell Bing and other IndexNow search engines about the current URLs after
+  # each deploy. Failure here must never fail the deploy.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Ping IndexNow with the sitemap URLs
+        run: |
+          sleep 20
+          curl -fsS https://www.blendertutoring.com/sitemap.xml -o sitemap.xml
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | head -1000 > urls.txt
+          echo "URLs: $(wc -l < urls.txt)"
+          jq -n --arg host "www.blendertutoring.com" --arg key "8cffaacf23ad68ad7f4a234c0ecb9784" --arg loc "https://www.blendertutoring.com/8cffaacf23ad68ad7f4a234c0ecb9784.txt" --rawfile urls urls.txt '{host:$host,key:$key,keyLocation:$loc,urlList:($urls|split("\n")|map(select(length>0)))}' > payload.json
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" --data @payload.json

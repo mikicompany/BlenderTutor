@@ -145,6 +145,8 @@ const PackageQuiz = ({ onResult }) => {
     setResult(rec);
     if (onResult) onResult(rec.id);
     track("package_quiz_result", { ...next, recommended: rec.id });
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "quiz_complete", recommended: rec.id });
   };
 
   const back = () => setStep(Math.max(0, step - 1));

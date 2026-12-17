@@ -1,5 +1,95 @@
 export const posts = [
   {
+    slug: "blender-dlss-not-working",
+    title: "Blender DLSS Not Showing or Working? A Fix Checklist",
+    description: "DLSS missing or greyed out in Blender 5.3? Check version, RTX GPU, driver and OptiX in this short checklist, plus what to do if it still will not show.",
+    date: "2026-12-17",
+    content: `
+> **Quick answer:** If DLSS is missing in Blender, one of five things is usually wrong: you are not on **Blender 5.3 or newer**, you do not have an **NVIDIA RTX GPU**, your **driver is old**, **Cycles is not set to OptiX** with your NVIDIA GPU ticked, or Blender is running on the **wrong GPU** (common on laptops). Fix those in order and the **DLSS** option appears under **Render Properties ▸ Sampling ▸ Viewport ▸ Denoise**.
+
+DLSS in Blender is a viewport denoiser, and it only shows up when everything underneath it is lined up. If you read [the main guide to DLSS in Blender](/blog/dlss-in-blender) and your menu still has no DLSS entry, this is the checklist to work through. Take it top to bottom and stop when the option appears.
+
+---
+
+## The Five-Minute Checklist
+
+### 1. Check your Blender version
+
+DLSS arrived in **Blender 5.3**. Open **Help ▸ About Blender** (or look at the version on the splash screen). If it says 5.2 or older, there is no DLSS option to find, and the fix is to update. If you are weighing the update, [what is new in Blender 5.3](/blog/whats-new-blender-5-3) covers what else changes.
+
+### 2. Check that your GPU is an NVIDIA RTX card
+
+DLSS Ray Reconstruction needs an **NVIDIA RTX** GPU (the guide covers RTX 20-series and up). It does not exist for AMD, Intel or Apple Silicon. If you are on one of those, skip to the fallback section below, because no setting will add it.
+
+### 3. Update your NVIDIA driver
+
+An old driver is one of the quietest causes. Update to a current NVIDIA Studio or Game Ready driver, restart, and look again.
+
+### 4. Set Cycles to OptiX and tick your GPU
+
+DLSS runs on top of the OptiX backend, so this has to be set. Go to **Edit ▸ Preferences ▸ System ▸ Cycles Render Devices**, choose **OptiX**, and tick your NVIDIA GPU. If the GPU is not listed, Blender cannot see it, and that is a driver or hardware-selection problem, not a Blender one.
+
+### 5. Use Cycles, Rendered shading, and look in the right place
+
+The setting only applies to the viewport. Make sure the **render engine is Cycles**, switch a viewport to **Rendered** shading, then open **Render Properties ▸ Sampling ▸ Viewport ▸ Denoise** and pick **DLSS**. Menu wording can shift slightly between point releases, but it lives in the viewport sampling and denoise settings.
+
+---
+
+## On a Laptop? Check Which GPU Blender Is Using
+
+Laptops often have both integrated graphics and an NVIDIA GPU. If Blender is running on the integrated one, DLSS will be greyed out or missing even though the machine has an RTX card. Check that Blender is using the NVIDIA GPU in **Blender's preferences** and in your **system or NVIDIA control panel**, then restart Blender.
+
+---
+
+## Symptom Table
+
+| What you see | Most likely cause | What to do |
+| --- | --- | --- |
+| No DLSS option in the Denoise menu | Older than Blender 5.3, non-RTX GPU, or old driver | Check version, GPU and driver, in that order |
+| DLSS option greyed out | Cycles not on OptiX, or wrong GPU on a laptop | Set OptiX, tick the NVIDIA GPU, check the laptop GPU setting |
+| Option is there but nothing changes | Viewport is not in Rendered shading, or engine is not Cycles | Switch to Cycles and Rendered shading |
+| Viewport is clean but the final render is noisy | DLSS is viewport-only | Use OptiX or OpenImageDenoise for the final render |
+
+---
+
+## "It Works, but My Final Render Is Still Noisy"
+
+That is expected. DLSS is a **viewport denoiser for now**. It does not change your F12 render, which still uses OptiX or OpenImageDenoise. If your final frame is grainy, the fix is on the render side. [Why your Blender render is noisy, and how to fix it](/blog/blender-render-noisy-fix) walks through it.
+
+---
+
+## If You Cannot Use DLSS
+
+On AMD, Intel, a Mac, or CPU-only, DLSS is not available. **OpenImageDenoise** still gives you a clean viewport preview and works on any GPU or CPU, it just is not as instant. Good lighting, clean sampling and sensible scene settings matter more than which denoiser you pick.
+
+---
+
+## FAQ
+
+**Why is DLSS missing from my Blender denoise menu?**
+Usually one of three things: Blender is older than 5.3, the GPU is not an NVIDIA RTX card, or the NVIDIA driver is out of date. Cycles must also be set to OptiX.
+
+**Why is DLSS greyed out on my laptop?**
+Blender is probably running on the integrated GPU. Point it at the NVIDIA GPU in Blender's preferences and in the system or NVIDIA control panel.
+
+**Does DLSS work on AMD or Mac?**
+No. DLSS is NVIDIA RTX only. Use OpenImageDenoise for a cross-platform viewport denoiser.
+
+**Does DLSS make final renders faster?**
+No. It is a viewport feature, so your final render still uses OptiX or OpenImageDenoise.
+
+---
+
+## The Takeaway
+
+Work through version, GPU, driver, OptiX and viewport settings in that order and the missing option almost always turns up. If it does not, the cause is your hardware, and OpenImageDenoise is a solid fallback.
+
+**Read next:** [DLSS in Blender: What It Is and How to Enable It](/blog/dlss-in-blender), the full guide this checklist belongs to.
+
+*Stuck on a setting that will not appear, or not sure your hardware is pulling its weight? [Book a free intro call](https://www.blendertutoring.com/#packages) and share your screen, and we will find out what is blocking it.*
+`,
+  },
+  {
     slug: "grease-pencil-line-art-modifier",
     title: "Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing",
     description: "Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake.",
@@ -1773,6 +1863,9 @@ Blender can model, sculpt, render and animate, but the moment you try to *textur
 
 That rusty metal is one material, but it's built from a *stack* of layers, each one editable on its own, exactly like a 2D image editor. That stack is the whole point of Ucupaint.
 
+
+> **Quick answer:** Ucupaint is a free, open-source add-on that adds layer-based texture painting to Blender, with layers, masks and blend modes that feed straight into your material. It works in both Eevee and Cycles and installs like any other add-on.
+
 ---
 
 ## What Ucupaint Actually Is
@@ -2040,6 +2133,9 @@ Here's something most people learning Blender never find out: it ships with a co
 
 That's the whole editor in one picture: a **preview** up top showing the current frame, and a **timeline** below where your clips live as coloured bars. Once that layout makes sense, the rest is just details.
 
+
+> **Quick answer:** Blender ships with a full non-linear video editor, the Video Sequence Editor (VSE). You can cut clips, layer footage, add titles and audio, and export an MP4. Learn the preview and the timeline first, then the export settings.
+
 ---
 
 ## What the VSE Actually Is
@@ -2294,6 +2390,8 @@ And if you're not on NVIDIA? You're not missing the whole game, good lighting, c
 **Read next:** [Why Your Blender Render Is Noisy, and How to Fix It](/blog/blender-render-noisy-fix). Denoisers are half the story; this is the other half, for when your *final* render still comes out grainy.
 
 *Setting up Blender and not sure your hardware or settings are pulling their weight? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen, we'll get your viewport fast and your renders clean, whatever GPU you're on.*
+
+**Troubleshooting:** [DLSS missing or not working? Here is the checklist](/blog/blender-dlss-not-working).
 `,
   },
   {
@@ -2308,6 +2406,9 @@ Glass looks like it should be hard, it bends light, it reflects, it's see-throug
 ![Clear and tinted glass objects rendered in Blender, refracting colourful shapes behind them](/blog-images/blender-glass-material.jpg)
 
 Those spheres and the gem are one material with a couple of numbers changed, and the reason they look like glass is sitting *behind* them, which we'll get to.
+
+
+> **Quick answer:** For glass in Blender, set Transmission to 1.0, Roughness to 0.0 and IOR to about 1.45 on the Principled BSDF, and make sure there is something behind the glass to bend and reflect. Raise Roughness for frosted glass.
 
 ---
 
@@ -2716,6 +2817,9 @@ Low poly is the friendliest corner of 3D. The models are quick to make, they loo
 
 ![A low-poly scene modelled in Blender — flat-shaded, brightly coloured simple forms](/blog-images/blender-low-poly-modeling.jpg)
 
+
+> **Quick answer:** Low poly is both a deliberate faceted style and a technical polygon budget, which is why it is the fastest way to finish something and the foundation of game art. Model simple shapes, shade flat, and use bold flat colours.
+
 ---
 
 ## What "Low Poly" Actually Means
@@ -2990,6 +3094,9 @@ The real mistake is spending months agonising over the choice instead of learnin
 You spent years in Maya. The blue-grey viewport, the hotbox under your thumb, the Channel Box down the right side, the way your hand tumbles the camera without a thought, all of it is wired into you. Then you open Blender and every colour is wrong, every panel is somewhere else, and nothing answers to the keys you know. The good news: two free, open-source projects close most of that gap. One makes Blender *look* like Maya. The other makes it *work* like Maya. Install both and the program in front of you lands startlingly close to home, while plain Blender stays one click away underneath. Here is each of them, how to set them up, and an honest account of what they can and cannot do.
 
 Both windows above are the same Blender. The only difference is a theme, and that is the whole lesson of this post in one picture: a theme does the colour, the *look*, and nothing else. The *feel*, the hotbox, the Channel Box, how you select and navigate and name things, is a completely separate problem that a theme cannot touch. So we will fix both halves, in order.
+
+
+> **Quick answer:** Two free projects make Blender feel like Maya: a community Maya theme for the look, and a Maya workflow kit for the feel (hotbox, Channel Box, navigation). The theme only changes colour, and plain Blender stays one click away underneath.
 
 ---
 
@@ -4740,6 +4847,9 @@ Some of that will help. But "Blender is slow" describes at least three different
 
 So before you change a single setting, work out which kind of slow you have.
 
+
+> **Quick answer:** "Blender is slow" is really three problems: slow all the time, freezing then recovering, or slow in only one mode. Work out which you have first, because the usual fix (Subdivision Viewport at 1, Render at 2 or 3) only helps the first.
+
 ---
 
 ## Kind One: Slow All The Time
@@ -5645,6 +5755,9 @@ Samples are the brute-force answer, and usually the wrong first move. **Noise is
 
 Work out which one you have first.
 
+
+> **Quick answer:** Render noise comes in four kinds (even grain, fireflies, caustics and many-light noise), and each has a different fix. Denoise first for grain, clamp indirect light for fireflies, turn caustics off, and use the light tree for many lights. Raising samples is usually the wrong first move.
+
 ---
 
 ## Which Noise Do You Have?
@@ -5965,6 +6078,9 @@ Most "AI in Blender" posts show you a chat window producing a Python script, whi
 Connecting **GPT-6 Astra** to Blender through **MCP** is a different thing. The model gets to read your actual scene and run code against the session you already have open. It can see that your object is named Cube.003, that it sits at the wrong origin, and act on that, rather than guessing from your description.
 
 Worth saying up front: this is genuinely useful for a narrow set of jobs and close to useless for the rest. The setup is below, then an honest account of which is which.
+
+
+> **Quick answer:** Connecting GPT-6 Astra to Blender through MCP lets the model read and act on the scene you already have open, using a Blender MCP server and add-on. It is useful for a narrow set of jobs and close to useless for the rest; the setup and an honest account of which is which are below.
 
 ---
 
@@ -6458,6 +6574,9 @@ This is the wall. More beginners stall here than anywhere else in Blender, and i
 
 *Image: Blender Documentation Team / Blender Manual (docs.blender.org), CC BY-SA 4.0.*
 
+
+> **Quick answer:** UV unwrapping flattens your 3D surface into 2D so an image texture can sit on it correctly. Put seams where nobody will look, unwrap, then check the result for stretching; smeared textures almost always come from a bad or missing seam plan.
+
 ---
 
 ## What UVs Actually Are
@@ -6878,6 +6997,9 @@ If you've just started learning Blender, you've probably noticed it already come
 
 Here are the 10 modeling addons beginners get the most out of, what they do, and why they matter.
 
+
+> **Quick answer:** The ten beginner modelling add-ons split into free built-ins you only need to enable (starting with LoopTools and Node Wrangler), free downloads, and paid ones worth buying later. Enable the built-ins first under Edit ▸ Preferences ▸ Add-ons.
+
 ---
 
 ## The Free Built-ins — Enable These Today
@@ -7176,6 +7298,9 @@ Bookmark this page, it works as a cheat sheet you can pull up whenever you forge
 Blender has one of the best free learning ecosystems of any creative software. The problem isn't finding tutorials, it's knowing which ones are actually worth your time.
 
 Here's an honest breakdown of the best free resources, what they're good for, and what order to use them in.
+
+
+> **Quick answer:** Start with Blender Guru's Donut tutorial (about 8 to 10 hours). If it feels too fast, try Grant Abbitt, then pick Blender Secrets, Ryan King Art, Ducky 3D, Blender Bros or CG Cookie for a specific goal. The recommended order is further down.
 
 ---
 

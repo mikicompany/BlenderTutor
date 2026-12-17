@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <script>if(!(navigator.webdriver||/HeadlessChrome|bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent)))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -648,6 +648,7 @@ syncControls(); applyPreview();
     ev.preventDefault();
     var email=(e.value||'').trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ n.textContent='Please enter a valid email address.'; n.style.color='#ff8c6b'; return; }
+    window.dataLayer=window.dataLayer||[];dataLayer.push({event:'newsletter_signup',lead_source:location.pathname});dataLayer.push({event:'generate_lead',lead_source:location.pathname,lead_type:'newsletter'});
     f.innerHTML='<p style="margin:0;color:#7ddc9c;font-weight:600;font-size:15px;">✓ You’re in! Watch your inbox — you’ll get the free guides and new tools as they land.</p>';
     var b=new URLSearchParams(); b.set('fields[email]',email); b.set('ml-submit','1'); b.set('anticsrf','true');
     fetch(EP,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).catch(function(){});

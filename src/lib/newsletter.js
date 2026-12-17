@@ -9,6 +9,8 @@ const ACCOUNT_ID = '1653163'
 const FORM_ID = '203856672702071993'
 const ENDPOINT = `https://assets.mailerlite.com/jsonp/${ACCOUNT_ID}/forms/${FORM_ID}/subscribe`
 
+import { trackEvent } from './tracking'
+
 const DEFAULT_TIMEOUT = 8000
 
 /**
@@ -42,6 +44,9 @@ export function subscribeToNewsletter(email, options = {}) {
     .then((res) => res.json().catch(() => ({})))
     .then((data) => {
       if (data && data.success) {
+        const source = options.source || options.tags || 'newsletter'
+        trackEvent('newsletter_signup', { lead_source: source, page: window.location.pathname })
+        trackEvent('generate_lead', { lead_source: source, lead_type: 'newsletter' })
         return { ok: true, message: "You're in! Thanks for subscribing." }
       }
       // MailerLite returns { success:false, errors:{ fields:{ email:[...] } } }.

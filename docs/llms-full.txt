@@ -1,0 +1,458 @@
+# Blender Tutoring
+
+> One-on-one Blender tutoring for 3D modeling and game art, taught by Miki Butler, a senior environment artist. This site also publishes free Blender guides, free tools and a Blender glossary.
+
+## Services
+- [Book a free 15-minute call](https://www.blendertutoring.com/#packages): a no-pressure intro call to see whether tutoring is a fit.
+- [Packages and pricing](https://www.blendertutoring.com/#packages): single sessions up to a 16-session Portfolio Scene package.
+- [Start here](https://www.blendertutoring.com/start): where new students begin.
+
+## Free tools
+- [Blender Theme Maker](https://www.blendertutoring.com/blender-theme-maker/): design a Blender interface theme in the browser and export an installable .xml.
+- [Blender Sprint](https://www.blendertutoring.com/sprint/): a timed modelling practice timer with custom minutes and a Hard mode post-mortem.
+- [Lava](https://www.blendertutoring.com/lava/): a free Blender sculpting add-on with sculpt layers, a tool rack and quick masks.
+- [Blender glossary](https://www.blendertutoring.com/glossary): 120 plain-English definitions of Blender and 3D terms.
+- [All free tools and guides](https://www.blendertutoring.com/free)
+
+## Guides (newest first)
+### Blender DLSS Not Showing or Working? A Fix Checklist
+URL: https://www.blendertutoring.com/blog/blender-dlss-not-working
+Published: 2026-12-17
+DLSS missing or greyed out in Blender 5.3? Check version, RTX GPU, driver and OptiX in this short checklist, plus what to do if it still will not show.
+
+### Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing
+URL: https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier
+Published: 2026-12-15
+Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake.
+
+### Instance on Points: The Key Geometry Nodes Idea
+URL: https://www.blendertutoring.com/blog/geometry-nodes-instance-on-points
+Published: 2026-12-10
+Learn one Geometry Nodes node: Instance on Points. What it does, the three inputs that matter, and why scattering, arrays, hair and crowds are the same trick.
+
+### Geometry Nodes vs Modifiers: When to Use Each
+URL: https://www.blendertutoring.com/blog/geometry-nodes-vs-modifiers
+Published: 2026-12-10
+Geometry Nodes can do most of what classic modifiers do. So should you still use Array, Mirror, Bevel and Subdivision? When each is the right tool.
+
+### Geometry Nodes vs Python in Blender: Which to Learn First
+URL: https://www.blendertutoring.com/blog/geometry-nodes-vs-python
+Published: 2026-12-09
+Two ways to work procedurally in Blender: Geometry Nodes or bpy Python scripting. What each is best at, the learning curve, and which to learn first.
+
+### The 16-Session Portfolio Scene Plan, Week by Week
+URL: https://www.blendertutoring.com/blog/portfolio-scene-16-session-plan
+Published: 2026-12-09
+What a complete game-art environment takes, session by session — the exact path from blockout to a lit, engine-ready scene you can put in your portfolio.
+
+### Blender Rigging Basics: Armatures, Bones & Parenting
+URL: https://www.blendertutoring.com/blog/blender-rigging-basics
+Published: 2026-12-09
+Beginner's guide to rigging in Blender: add an armature, build a bone chain, parent your mesh with automatic weights, fix bad deformation and strike a pose.
+
+### The BlenderTutoring Video Tutorial Selection
+URL: https://www.blendertutoring.com/blog/blendertutoring-video-tutorial-selection
+Published: 2026-12-08
+A hand-picked selection of free BlenderTutoring video tutorials to watch — then work through the full playlist, and bring your questions to a 1-on-1.
+
+### Blender Python Scripting for Beginners
+URL: https://www.blendertutoring.com/blog/blender-python-scripting-beginners
+Published: 2026-12-08
+Every click in Blender runs a Python command. Find the console, write your first script, avoid the bpy.ops vs bpy.data trap and automate a real batch job.
+
+### Geometry Nodes for Beginners: Your First Procedural Setup
+URL: https://www.blendertutoring.com/blog/geometry-nodes-for-beginners
+Published: 2026-12-02
+Your first useful Geometry Nodes setup is four nodes. A click-by-click start: what it is, where it lives, and how to scatter an object across a surface.
+
+### Geometry Nodes Intermediate: Attributes & Fields
+URL: https://www.blendertutoring.com/blog/geometry-nodes-intermediate
+Published: 2026-12-02
+You can scatter, now control it. Drive density with a texture, vary instances with fields, pick from a collection, align to surfaces and reuse it all.
+
+### Geometry Nodes Advanced: Repeat Zones & Simulation
+URL: https://www.blendertutoring.com/blog/geometry-nodes-advanced
+Published: 2026-12-02
+The deep end of Geometry Nodes: Repeat Zones, Simulation Zones, attributes into shaders, keeping it fast, and packaging node groups into reusable tools.
+
+### Multi-User in Blender: Real-Time Collaboration, Explained
+URL: https://www.blendertutoring.com/blog/blender-multiuser-collaboration
+Published: 2026-12-01
+The free Multi-User add-on lets several artists edit one Blender scene live over a network. How the setup works, what syncs, and the networking gotchas.
+
+### Everything Good in Blender 5.3
+URL: https://www.blendertutoring.com/blog/whats-new-blender-5-3
+Published: 2026-11-28
+Blender 5.3 brings native Gaussian splats, a DLSS viewport denoiser, Vulkan by default and EEVEE toon shading. What's actually worth your time, with videos.
+
+### Good Topology vs Bad Topology in Blender
+URL: https://www.blendertutoring.com/blog/good-vs-bad-topology
+Published: 2026-11-27
+Topology decides whether a model subdivides, deforms, shades and unwraps cleanly. What good topology looks like, what bad costs, and the rules to follow.
+
+### Blender Is Coming to Tablets: Where It Really Stands
+URL: https://www.blendertutoring.com/blog/blender-on-tablets
+Published: 2026-11-26
+The Blender Foundation announced an official iPad and tablet version: a full 3D suite, not a lite app. The story so far and the honest state of play.
+
+### Blender Went Vulkan: Why That's a Big Deal
+URL: https://www.blendertutoring.com/blog/blender-vulkan-why-it-matters
+Published: 2026-11-25
+Blender 5.3 made Vulkan the default graphics backend on Windows and Linux. What Vulkan is, why the switch matters, and what it means for your viewport.
+
+### Trim Sheets in Blender: One Texture, a Whole Level
+URL: https://www.blendertutoring.com/blog/trim-sheets-in-blender
+Published: 2026-11-24
+Trim sheets let environment artists texture a whole wall or corridor from one small texture. What they are, when to use them, and how to build one in Blender.
+
+### Gaussian Splatting in Blender 5.3: What It Is, How to Use
+URL: https://www.blendertutoring.com/blog/gaussian-splatting-in-blender
+Published: 2026-11-19
+Blender 5.3 can import and render 3D Gaussian Splatting scenes, photoreal captures of real places, live in the viewport. What it is and how to start.
+
+### Ucupaint: Layer-Based Texture Painting in Blender
+URL: https://www.blendertutoring.com/blog/ucupaint-texture-painting
+Published: 2026-11-14
+Blender's texture paint is one image and a brush. Ucupaint is a free add-on adding layers, masks, adjustment layers, normals and baking. How to start.
+
+### Grease Pencil in Blender: The Complete Guide
+URL: https://www.blendertutoring.com/blog/grease-pencil-in-blender
+Published: 2026-11-12
+Blender is also a free 2D animation studio. Beginner's guide to Grease Pencil: modes, strokes and fills, layers, onion-skin animation and 2D in 3D scenes.
+
+### How to Edit Video in Blender with the VSE
+URL: https://www.blendertutoring.com/blog/video-editing-in-blender
+Published: 2026-11-12
+Blender has a full built-in video editor. Learn the Video Sequence Editor: strips, channels, cutting, titles and audio, plus FFmpeg / MP4 / H.264 export.
+
+### DLSS in Blender: What It Is & How to Enable It
+URL: https://www.blendertutoring.com/blog/dlss-in-blender
+Published: 2026-11-12
+As of Blender 5.3, Cycles can use NVIDIA DLSS Ray Reconstruction to turn a grainy preview into a clean viewport in real time. What it is and how to enable it.
+
+### How to Make Glass in Blender
+URL: https://www.blendertutoring.com/blog/how-to-make-glass-blender
+Published: 2026-11-11
+Realistic glass in Blender: the four Principled settings (transmission, roughness, IOR 1.45) and the one scene trick beginners miss — clear, tinted, frosted.
+
+### How to Make Water in Blender
+URL: https://www.blendertutoring.com/blog/how-to-make-water-blender
+Published: 2026-11-11
+Make realistic water in Blender — ocean waves with the Ocean modifier and a transmissive shader, plus calm-pool and stylised tricks. No textures needed.
+
+### Godot vs Unity: An Honest Comparison (2026)
+URL: https://www.blendertutoring.com/blog/godot-vs-unity
+Published: 2026-11-10
+Godot vs Unity after the Runtime Fee: price and trust, 2D vs 3D, consoles, jobs and the learning curve — and which engine your Blender art belongs in.
+
+### Godot vs Unreal: An Honest Comparison (2026)
+URL: https://www.blendertutoring.com/blog/godot-vs-unreal
+Published: 2026-11-10
+Godot vs Unreal, compared for artists: price and royalties, 2D vs AAA 3D, the learning curve, and which engine your Blender art should actually go into.
+
+### Low Poly Modeling in Blender: Where to Start
+URL: https://www.blendertutoring.com/blog/low-poly-modeling-blender
+Published: 2026-11-10
+Low poly is the fastest way to finish real projects in Blender — and how games are built. The workflow, why flat shading is everything, and how to colour it.
+
+### Hard Surface Modeling in Blender: Where to Begin
+URL: https://www.blendertutoring.com/blog/hard-surface-modeling-blender
+Published: 2026-11-10
+Hard surface modelling looks hard but it's a repeatable workflow, not a talent. The four stages, the five tools, and the mistakes that make models look amateur.
+
+### Blender vs Maya: An Honest Comparison (2026)
+URL: https://www.blendertutoring.com/blog/blender-vs-maya
+Published: 2026-11-10
+Blender vs Maya compared honestly: price, modelling, animation and industry use in 2026 — and which one you should actually learn.
+
+### Blender for Maya Users: Look and Feel Like Maya
+URL: https://www.blendertutoring.com/blog/blender-for-maya-users
+Published: 2026-11-06
+Two free, open-source tools get Blender most of the way to Maya — a faithful theme for the look and a kit that rebuilds the whole workflow. Here's both.
+
+### Blender Booleans Wreck Your Topology
+URL: https://www.blendertutoring.com/blog/blender-booleans-topology
+Published: 2026-11-04
+Boolean cuts look clean, then pinch and smear the moment you subdivide or bake. Here's the messy topology Blender booleans leave — and how to fix it.
+
+### Subdivision Surface in Blender: Stop It Melting Your Edges
+URL: https://www.blendertutoring.com/blog/blender-subdivision-support-loops
+Published: 2026-11-04
+Add a Subdivision Surface modifier and your crisp model turns to pudding? Here's why it melts, and how support loops, bevels and creases keep hard edges sharp.
+
+### Retopology in Blender: Turning a Sculpt Into a Usable Mesh
+URL: https://www.blendertutoring.com/blog/blender-retopology
+Published: 2026-11-04
+A sculpt looks finished but can't be rigged, UV'd or textured. Retopology rebuilds it as clean quads: what it is, when you need it, and how to do it.
+
+### Texel Density in Blender: Why Your Textures Look Uneven
+URL: https://www.blendertutoring.com/blog/texel-density-blender
+Published: 2026-11-04
+One asset crisp, the next blurry? That's texel density: texture pixels per unit of surface. What it is, the standard values and how to keep it even.
+
+### Blender to Unity: Export Without the Scale and Rotation Mess
+URL: https://www.blendertutoring.com/blog/blender-to-unity-export
+Published: 2026-11-03
+Models landing in Unity sideways or 100x too small? The Blender export and Unity import settings that bring assets in upright and correctly scaled.
+
+### Blender Normal Map Baking: Why Yours Comes Out Wrong
+URL: https://www.blendertutoring.com/blog/blender-normal-map-baking
+Published: 2026-11-03
+Baked a normal map that came out purple, streaky, or inverted? The five things that break a Blender bake — each with the symptom that gives it away.
+
+### Blender 5 Features: What Changed in 5.0, 5.1 and 5.2
+URL: https://www.blendertutoring.com/blog/blender-5-features
+Published: 2026-10-25
+ACES and HDR colour, Geometry Nodes bundles and closures, node-based hair and cloth, Cycles speedups: the whole 5.x line, sorted by what you will notice.
+
+### Blender for Beginners: The Order to Learn It In
+URL: https://www.blendertutoring.com/blog/blender-for-beginners
+Published: 2026-10-25
+A complete starting guide: which version to install, the keys that matter on day one, what to build after the donut, and a 30-day plan. Free PDF included.
+
+### Blender Texture Not Showing: Magenta, Grey or Nothing
+URL: https://www.blendertutoring.com/blog/blender-texture-not-showing
+Published: 2026-10-25
+Five different problems all look like a missing texture. Magenta means one thing, flat grey another, one solid colour a third. Read the symptom first.
+
+### Your AI-Generated Mesh Looks Fine. That Is the Problem.
+URL: https://www.blendertutoring.com/blog/ai-generated-mesh-topology-cost
+Published: 2026-10-24
+I rendered a generated mesh beside a clean one and could not tell them apart. The costs are real and none of them show up in the render.
+
+### Blender MCP in 2026: What the Setup Guides Leave Out
+URL: https://www.blendertutoring.com/blog/blender-mcp-what-setup-guides-leave-out
+Published: 2026-10-24
+The package was renamed, the version requirements contradict each other, and the code tool has no sandbox. What the walkthroughs leave out.
+
+### Blender Geometry Nodes: The Three Ideas That Make It Click
+URL: https://www.blendertutoring.com/blog/blender-geometry-nodes-explained
+Published: 2026-10-22
+Fields, domains and the spreadsheet — the three ideas tutorials skip while teaching recipes. Plus the socket shapes that changed in 2025.
+
+### Blender FBX Export: Fixing Wrong Scale and Rotation
+URL: https://www.blendertutoring.com/blog/blender-fbx-export-scale-rotation
+Published: 2026-10-22
+Your model lands a hundred times too big or lying on its side. Why every guide gives different settings, and the two-minute test that settles it.
+
+### Blender Running Slow? Viewport Lag, Freezes and Fixes
+URL: https://www.blendertutoring.com/blog/blender-running-slow
+Published: 2026-10-21
+Blender is slow describes three different problems with three different causes. Work out which one you have before you change a single setting.
+
+### Blender Shading Artifacts: Why Your Model Has Black Patches
+URL: https://www.blendertutoring.com/blog/blender-shading-artifacts
+Published: 2026-10-19
+Black faces, smudged curves, a grey band down a bevel — six causes that look alike, in the order worth checking. Plus what Blender 4.1 changed.
+
+### Weight Painting in Blender: Why Your Rig Deforms Badly
+URL: https://www.blendertutoring.com/blog/blender-rig-deforms-badly
+Published: 2026-10-19
+Most weight-painting pain is not a painting problem. The mesh, the scale and the normalisation to fix first — plus why the candy-wrapper needs a bone.
+
+### Why Your Blender Materials Look Like Plastic
+URL: https://www.blendertutoring.com/blog/blender-materials-look-like-plastic
+Published: 2026-10-18
+Four fixable causes, starting with a colour space checkbox that quietly ruins every data map — plus what changed in the Principled BSDF in Blender 4.0.
+
+### What a Game Art Portfolio Actually Needs in 2026
+URL: https://www.blendertutoring.com/blog/game-art-portfolio-what-studios-want
+Published: 2026-10-17
+Job postings describe the role in detail, for free. The gap between what they ask for and what most junior portfolios show — and how to close it.
+
+### Quads vs Triangles in Blender: What Actually Matters
+URL: https://www.blendertutoring.com/blog/quads-vs-triangles-blender
+Published: 2026-10-17
+Your engine triangulates everything on export, so the never-use-triangles rule misses the point. Where quads genuinely matter, and why n-gons are worse.
+
+### Why Your Blender Render Looks Flat
+URL: https://www.blendertutoring.com/blog/blender-render-looks-flat
+Published: 2026-10-17
+Flat renders are a lighting problem, not a modelling one. The greyscale test, the four usual causes, and a three-point setup that reliably works.
+
+### Why Your Blender Render Is Noisy — and How to Fix It
+URL: https://www.blendertutoring.com/blog/blender-render-noisy-fix
+Published: 2026-10-17
+Noise is four different problems, not one. How to tell grain from fireflies from caustics, what fixes each, and why raising the sample count comes last.
+
+### Should You Upgrade to Blender 5.2 LTS?
+URL: https://www.blendertutoring.com/blog/blender-5-2-lts-upgrade
+Published: 2026-10-17
+Your files are fine — your addons are the risk. What the 5.x Python changes broke, a ten-minute check before you move, and when to simply wait.
+
+### Text-to-3D in Blender: What AI Can and Can't Model Yet
+URL: https://www.blendertutoring.com/blog/text-to-3d-blender-ai
+Published: 2026-10-16
+An honest look at AI 3D generators in a real Blender pipeline — what they save you, where the topology falls apart, and the jobs they are actually good for.
+
+### Connecting GPT-6 Astra to Blender
+URL: https://www.blendertutoring.com/blog/connect-gpt-astra-to-blender
+Published: 2026-10-02
+Astra can drive Blender directly through MCP rather than handing you Python to paste. Here's the setup, a worked example, and where it stops being useful.
+
+### Mastering the Mirror Modifier in Blender
+URL: https://www.blendertutoring.com/blog/blender-mirror-modifier
+Published: 2026-10-01
+Model half, get the whole thing. How the Mirror Modifier works, the three settings that matter, and the mistakes that make it misbehave.
+
+### Blender and Unreal Engine: The Happy Couple
+URL: https://www.blendertutoring.com/blog/blender-and-unreal-the-happy-couple
+Published: 2026-08-18
+One authors, the other makes it real-time — and both are free. Why this pairing is the most powerful free setup in 3D, and the gotchas nobody warns you about.
+
+### Cycles vs EEVEE: Which Blender Render Engine Should You Use?
+URL: https://www.blendertutoring.com/blog/cycles-vs-eevee
+Published: 2026-08-15
+Blender ships with two render engines and never explains which to pick. Here's the honest answer, and when each one is the right call.
+
+### UV Unwrapping in Blender, Without the Panic
+URL: https://www.blendertutoring.com/blog/uv-unwrapping-blender-beginners
+Published: 2026-08-15
+UV unwrapping is where most Blender beginners get stuck. Here's what UVs actually are, why your texture looks stretched, and the workflow that fixes it.
+
+### What to Do After the Blender Donut: Escape Tutorial Hell
+URL: https://www.blendertutoring.com/blog/life-beyond-the-donut
+Published: 2026-07-24
+Finished the Blender donut and stuck on what's next? How to escape tutorial hell and start building work that's actually yours — with projects to try.
+
+### The Most Important Blender Keyboard Shortcuts for Beginners
+URL: https://www.blendertutoring.com/blog/blender-keyboard-shortcuts-beginners
+Published: 2026-06-19
+Stop clicking through menus. These Blender keyboard shortcuts will immediately speed up your workflow — learn them once, use them forever.
+
+### Best Free Blender Tutorials (2026): Which to Actually Watch
+URL: https://www.blendertutoring.com/blog/best-free-blender-tutorials
+Published: 2026-06-19
+Drowning in Blender tutorials? A senior artist's honest pick of the free courses and channels worth your time — and the order to watch them in.
+
+### 10 Blender Modeling Addons Every Beginner Should Know
+URL: https://www.blendertutoring.com/blog/best-blender-modeling-addons-for-beginners
+Published: 2026-06-18
+New to Blender? These 10 modeling addons will speed up your workflow from day one — including 7 that are completely free and already built into Blender.
+
+### How Long Does It Take to Learn Blender? Honest Timeline
+URL: https://www.blendertutoring.com/blog/how-long-to-learn-blender
+Published: 2026-06-09
+How long does it take to learn Blender? A senior artist's honest breakdown — what you can do in a week, a month, and a year. No hype, no shortcuts.
+
+## Glossary
+- Albedo / Base Color: The flat colour of a surface with no lighting or shadows baked in. In Blender's Principled BSDF it is the Base Color input.
+- Alpha channel: The part of an image that stores transparency. A texture with an alpha channel can have see-through areas, such as leaves or a decal.
+- Ambient occlusion: A soft darkening where surfaces are close together, like creases and corners. It adds depth and grounds objects, and can be baked into a texture.
+- Anti-aliasing: Smoothing the stair-step edges you see on diagonal lines and silhouettes. Renders do it by taking several samples per pixel.
+- Apply transforms: Making an object's current scale, rotation or location its new default (Ctrl+A). Applying scale before modifiers or exporting avoids stretched bevels and wrong sizes.
+- Armature: The skeleton object in Blender: a set of bones you pose to move a mesh. You parent the mesh to it, usually with automatic weights.
+- Array modifier: A modifier that repeats an object a set number of times with an offset, handy for fences, stairs and chains.
+- Attribute: A value stored on points, edges, faces or corners of a mesh, such as position, a colour or a random number. Geometry Nodes reads and writes them.
+- Bake: Calculating something once and saving it as an image or data so it does not have to be computed again. Normal maps and lighting are commonly baked.
+- Bevel: Rounding or chamfering a hard edge so it catches light. Real objects almost never have perfectly sharp edges, so bevels make hard-surface models read as real.
+- Bone weights: How strongly each bone pulls on each vertex. Bad weights are the usual reason a rigged character collapses or stretches at a joint.
+- Boolean: A modifier that adds, subtracts or intersects one shape with another. Fast for cutting holes, but it can leave messy topology that needs cleanup.
+- Bump map: A greyscale image that fakes small height changes by altering shading. It is simpler than a normal map and carries less information.
+- Cage: A slightly inflated copy of a low-poly mesh used when baking, so rays reach the high-poly surface evenly without missing detail.
+- Camera: The viewpoint a scene is rendered from. Focal length, framing and depth of field work like they do on a real camera.
+- Collection: A folder for objects in the Outliner. Collections help you organise a scene and show, hide or render groups of objects together.
+- Color management: How Blender turns the light values it calculates into the colours you see on screen. The view transform you pick changes contrast and highlight handling.
+- Compositing: Combining and adjusting rendered images after the render, using nodes, for effects like colour grading, glare and blur.
+- Constraint: A rule that controls an object or bone, such as making it follow another object, copy a rotation or point at a target.
+- Cycles: Blender's path-tracing render engine. It simulates light physically, which gives accurate glass, reflections and shadows but takes longer than EEVEE.
+- Decimate modifier: A modifier that reduces the triangle count of a mesh automatically. Useful for quick previews, but it does not give you clean edge flow.
+- Denoising: Cleaning the grain out of a noisy render after the fact. It lets you use fewer samples, but it cannot rescue a scene that is badly lit.
+- Depth of field: The blur in front of and behind the focus point, like a camera lens. It draws the eye to your subject.
+- Displacement: Using an image to actually move the surface geometry, not only fake the shading. It gives real silhouette and depth, but needs enough geometry.
+- Dope sheet: The Blender editor that shows keyframes on a timeline so you can select, move, copy and retime them.
+- Dyntopo: Dynamic topology: a sculpt mode that adds and removes triangles as you brush, so you can add detail anywhere. It creates triangle-heavy meshes that need retopology.
+- Edge flow: The direction your edge loops run across a model. Good flow follows the form and the way it will bend, and it is what makes shading and deformation clean.
+- Edge loop: A ring of connected edges that runs around a form, like the lines around an eye or a knuckle. Loops control shape, support subdivision and let a joint bend cleanly.
+- Edit mode: The mode where you change a mesh's vertices, edges and faces directly. Object mode moves the whole thing; Edit mode reshapes it.
+- EEVEE: Blender's real-time render engine. It is much faster than Cycles and uses approximations for light, which suits previews, animation and stylised work.
+- Emission: A material setting that makes a surface glow with its own light, used for lamps, screens and neon.
+- Extrude: Pulling selected vertices, edges or faces out to create new geometry attached to the original. It is the most-used modelling tool (E).
+- F-curve: The curve that shows how an animated value changes between keyframes. Editing its shape changes the easing and feel of the motion.
+- Face orientation: Which side of a face counts as the outside. Flipped faces show up as the wrong colour in the overlay and cause dark patches and bad normals.
+- FBX: A common file format for moving models and animation from Blender into game engines like Unity and Unreal. Scale and axis settings are where most export problems start.
+- Field: In Geometry Nodes, a value that can be different for every point, face or instance. Fields are what let one node setup produce varied results.
+- Fresnel: The effect where surfaces reflect more at glancing angles than head-on. It is why a lake looks like a mirror at a distance but clear when you look straight down.
+- Geometry Nodes: Blender's node-based system for building and changing geometry with rules instead of by hand. It is used for scattering, arrays, procedural models and more.
+- Gimbal lock: A rotation problem where two rotation axes line up and you lose a direction of movement. Using quaternion rotation avoids it.
+- Global illumination: Light that bounces between surfaces, so a red wall tints the floor next to it. Cycles calculates it by default; EEVEE approximates it.
+- glTF / GLB: A modern, compact 3D format for the web and games. GLB packs the mesh, materials and textures into a single file.
+- Grease Pencil: Blender's 2D drawing and animation toolset, with strokes that live inside the 3D scene. It can also draw lines from a 3D model with the Line Art modifier.
+- Greebles: Small surface details such as vents, bolts and panels that make hard-surface models look complex and technical.
+- Hard surface: Modelling for manufactured objects such as machines, weapons and props: crisp panels, bevelled edges and clean forms rather than organic shapes.
+- HDRI: A 360-degree high-dynamic-range image used as lighting and reflections for a scene. A quick way to get believable light without placing lamps.
+- High poly: A detailed mesh with a large polygon count, used for sculpts and baking. It is usually not used directly in a game.
+- Inset: Shrinking a face inward to create a new face inside it (I). It is the start of most panels, windows and recesses.
+- Instance: A copy of an object that shares the original's mesh data, so it costs very little memory. Geometry Nodes can create thousands of them.
+- Inverse kinematics (IK): Posing a chain of bones by moving its end, such as a hand, and letting the rest of the chain follow. Great for feet planted on the ground.
+- IOR: Index of refraction: how much a transparent material bends light. Water is about 1.33 and glass about 1.5.
+- Keyframe: A saved value at a specific frame. Blender fills in the motion between keyframes to make an animation.
+- Line Art: A Grease Pencil modifier that turns the edges of a 3D model into editable 2D strokes, useful for technical drawings and toon looks.
+- LOD: Level of detail: several versions of a model at different triangle counts, swapped by distance so far-away objects cost less.
+- Loop cut: Adding a new edge loop around a mesh (Ctrl+R). It is how you add detail, support edges and control for subdivision.
+- Low poly: A style or budget that keeps the triangle count small. For games it means models light enough to run in real time; as a style it means visible flat facets.
+- Matcap: A shading image that gives an object a lit look without any scene lighting. Sculptors use them to read forms clearly.
+- Material: The set of surface properties on an object: colour, roughness, metalness, transparency. In Blender it is built from shader nodes.
+- Merge by Distance: A cleanup tool that welds vertices sitting almost on top of each other, removing duplicate points that cause shading problems.
+- Mesh: A 3D shape made of vertices, edges and faces. Almost everything you model in Blender is a mesh.
+- Metallic: A material setting for how metal-like a surface is. In PBR it is mostly 0 or 1, rarely in between.
+- Mirror modifier: A modifier that reflects your edits across an axis so you only model half of a symmetrical object. Delete the seam faces and keep a centre line.
+- Modifier: A non-destructive operation that changes how a mesh looks without changing the mesh underneath, such as Mirror, Bevel or Subdivision Surface.
+- Modifier stack: The ordered list of modifiers on an object. Order matters: Bevel before Subdivision gives a different result than the reverse.
+- Motion blur: The streak of a moving object during a render exposure. It makes animation feel smoother and more natural.
+- Multi-User: A free Blender add-on that lets several people work in the same scene at the same time over a network.
+- N-gon: A face with more than four sides. Fine on flat areas that never deform, but risky on curved or animated surfaces.
+- Node Wrangler: A bundled Blender add-on that speeds up the Shader Editor, with shortcuts like Ctrl+Shift+Click to preview any node.
+- Non-manifold: A mesh with holes, loose edges or edges shared by more than two faces. It cannot exist as a real solid, and it breaks booleans and 3D printing.
+- Normal: The direction a surface faces. Normals drive shading, so wrong or flipped normals cause dark patches and odd highlights.
+- Normal map: An image that fakes small surface detail by storing normal directions per pixel. It lets a low-poly model look like a high-poly one.
+- Object mode: The default mode, where you select, move, rotate and scale whole objects instead of editing their parts.
+- Onion skinning: Showing faded ghosts of the frames before and after the current one, so you can judge motion while drawing frame-by-frame.
+- Origin: The pivot point of an object, shown as a small dot. Rotation, scaling and export all work relative to it.
+- Orthographic view: A view with no perspective, so parallel lines stay parallel. Used for modelling from the front, side and top.
+- Parenting: Linking one object to another so it follows it. A mesh is parented to an armature so it moves with the bones.
+- Path tracing: A rendering method that follows many random light paths per pixel. It is physically accurate and noisy until you add enough samples.
+- PBR: Physically based rendering: a way of describing materials (base colour, roughness, metalness) so they look right under any lighting.
+- Pivot point: The point an object or selection rotates and scales around. Changing it changes how transforms behave.
+- Pole: A vertex where more or fewer than four edges meet, usually three or five. Poles are fine in the right place and trouble on curved, deforming surfaces.
+- Poly count: The number of faces in a model. Games keep it low enough to run in real time; renders can afford far more.
+- Principled BSDF: Blender's all-purpose shader. One node with inputs for colour, roughness, metalness, transparency and more covers most realistic materials.
+- Procedural: Made from rules and maths instead of by hand or from images. Procedural textures and Geometry Nodes can be changed at any time without redoing work.
+- Proportional editing: Moving a selection while nearby geometry follows with a smooth falloff (O). It is a quick way to make soft, organic shapes.
+- Quad: A face with four sides. Quads subdivide predictably and deform well, which is why most production meshes are built from them.
+- Render samples: How many light samples Blender takes per pixel. More samples mean less noise and longer render times.
+- Repeat Zone: A Geometry Nodes feature that runs the same nodes several times in a row, feeding each result into the next.
+- Retopology: Rebuilding a heavy or messy mesh, such as a sculpt, as a clean low-poly mesh with good edge flow, so it can be rigged, unwrapped and used in a game.
+- Rigging: Building the skeleton and controls that let you pose and animate a model.
+- Roughness: How blurry a surface's reflections are. Zero is a mirror, one is fully matte. Varying it across a surface is a big part of making materials look real.
+- Scene: Everything in a Blender project that gets rendered together: objects, lights, camera and world settings.
+- Sculpting: Shaping a high-resolution mesh with brushes, like working clay. It is usually followed by retopology for anything that needs to animate or run in a game.
+- Shade Smooth / Flat: Whether a surface's shading is blended across faces or shown as flat facets. Smooth shading hides faceting without adding geometry.
+- Shader: A small program, built in Blender from nodes, that decides how a surface reacts to light.
+- Shape key: A saved alternate shape of a mesh that you can blend in with a slider. Used for facial expressions and corrective shapes.
+- Shrinkwrap modifier: A modifier that snaps a mesh onto the surface of another. It is often used when retopologising by hand.
+- Simulation Zone: A Geometry Nodes feature that carries data from one frame to the next, so things can grow, fall or accumulate over time.
+- Smoothing groups: In other 3D software, groups of faces that shade smoothly together. In Blender you get the same result with sharp edges and Auto Smooth or custom normals.
+- Snap: Making a move or transform lock onto grid points, vertices, edges or faces for precise placement (hold Ctrl).
+- Solidify modifier: A modifier that gives a flat surface thickness, turning a single sheet of faces into a solid shell.
+- Specular: The bright highlight where a surface reflects a light source. Its strength and shape tell the eye what the material is made of.
+- Subdivision Surface: A modifier that splits faces into smaller ones and smooths the result. Support loops near edges control how sharp the final shape stays.
+- Subsurface scattering: Light entering a surface and bouncing around inside before leaving, as in skin, wax and marble. It gives a soft, lifelike glow.
+- Texel density: How many texture pixels cover each unit of a model's surface. Keeping it consistent across assets stops one object looking sharper than the next.
+- Texture: An image applied to a surface to add colour or detail, or to drive another material setting like roughness.
+- Texture painting: Painting colour directly onto a model's texture in the 3D viewport. It needs a clean UV map first.
+- Topology: How the vertices, edges and faces of a mesh are laid out. It decides how the model subdivides, deforms, shades and unwraps.
+- Triangle: A face with three sides. Game engines turn every face into triangles in the end, so triangle count is the real cost of a model.
+- Trim sheet: One texture containing many reusable strips of detail, such as panels, pipes and trim, that many surfaces can share. Environment artists use it to texture a whole level cheaply.
+- UDIM: A way of using several UV tiles for one model, so a large or detailed asset can have multiple texture images at high resolution.
+- UV map: A flattened copy of a model's surface that tells Blender which part of a 2D texture goes where on the 3D mesh.
+- UV seam: An edge marked to be cut when unwrapping, like a seam on a sewn shirt. Placing seams in hidden spots keeps textures from showing breaks.
+- UV unwrapping: Cutting a 3D mesh along seams and flattening it so it can be textured with a 2D image.
+- Vertex: A single point in 3D space. Vertices connect into edges, and edges form faces to make a mesh.
+- Vertex group: A saved set of vertices with weights, used for things like bone influence, masks and modifier limits.
+- Viewport: The 3D window where you work. Slow viewports usually come from too much geometry, modifiers or heavy shading.
+- Volume: A material that fills a space instead of coating a surface, used for fog, smoke, clouds and fire.
+- Vulkan: A modern graphics backend that Blender is moving to, replacing the older OpenGL one, for a faster and more consistent viewport.
+- Weight painting: Painting how much each bone influences each part of a mesh. It is the main tool for fixing a character that bends badly.
+- Wireframe: A view of a model showing only its edges. It lets you check topology and see edge flow at a glance.
+- World: The environment around your scene: background colour, sky or HDRI, which also lights and reflects in your objects.

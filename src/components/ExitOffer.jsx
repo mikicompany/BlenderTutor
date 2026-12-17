@@ -9,7 +9,7 @@ import { subscribeToNewsletter, isValidEmail } from "../lib/newsletter"
 // transactional / utility routes.
 const SEEN_KEY = "bt_exit_offer_seen_v1"
 const GUIDE_URL = "/blender-beginners-guide.pdf"
-const SKIP_ROUTES = ["/pay", "/radar", "/terms", "/privacy"]
+const SKIP_ROUTES = ["/pay", "/thanks", "/radar", "/terms", "/privacy"]
 
 const alreadySeen = () => {
   try {

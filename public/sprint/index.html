@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <script>if(!(navigator.webdriver||/HeadlessChrome|bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent)))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -198,6 +198,7 @@ $('save').onclick=function(){
   var extra={};
   if(run.mode==='hard'){var t=[$('pm1').value,$('pm2').value,$('pm3').value];if(!t.join('').trim()){alert('Hard mode needs a post-mortem. Fill in at least one box.');return}
     extra.pm={worked:t[0],blocked:t[1],differently:t[2],checks:[].map.call(document.querySelectorAll('.pmc'),function(c){return c.checked})}}
+  window.dataLayer=window.dataLayer||[];dataLayer.push({event:'sprint_complete',mode:run.mode,minutes:run.mins});
   log(extra);clearRun();show('setup');upd()};
 function drawHist(){var h=load(HKEY,[]);$('hist').innerHTML=h.length?h.map(function(e){var d=new Date(e.at);return '<div class="h"><span><b>'+e.challenge.replace(/</g,'&lt;')+'</b><br><small>'+e.mode+' · '+e.mins+' min'+(e.abandoned?' · abandoned':'')+(e.pm?' · post-mortem saved':'')+'</small></span><small>'+d.toLocaleDateString([], {month:'short',day:'numeric'})+'</small></div>'}).join(''):'<p class="hint" style="margin:0">No sprints yet.</p>'}
 drawHist();

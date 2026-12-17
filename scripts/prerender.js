@@ -34,6 +34,7 @@ const ROUTES = [
   // answer 200 when someone opens it. It is kept out of the sitemap and
   // marked noindex instead of being left to 404.
   '/pay',
+  '/thanks',
 ]
 
 const MIME = {

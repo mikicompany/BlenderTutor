@@ -6,6 +6,7 @@ import BlogBackdrop from "../blog/BlogBackdrop"
 import BlogCTA from "../blog/BlogCTA"
 import { posts } from "../blog/posts"
 import { TERMS } from "./terms"
+import { trackEvent } from "../lib/tracking"
 
 const SITE = "https://www.blendertutoring.com"
 const idOf = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
@@ -91,7 +92,7 @@ const Glossary = () => (
                     {t.tool && (
                       <>
                         {" "}
-                        <a href={t.tool.href} className="text-orange-400 hover:underline whitespace-nowrap">
+                        <a href={t.tool.href} onClick={() => trackEvent("glossary_tool_click", { tool: t.tool.name, term: t.term })} className="text-orange-400 hover:underline whitespace-nowrap">
                           Free tool: {t.tool.name} →
                         </a>
                       </>

@@ -39,6 +39,7 @@ export default defineConfig({
         '/404',
         '/googlea46d0184849e086f',
         '/pay',
+        '/thanks',
         '/blog/blender-maya-theme',
         '/blog/maya-workflow-kit-blender',
         // Removed post; its URL now serves a redirect stub to /blog.

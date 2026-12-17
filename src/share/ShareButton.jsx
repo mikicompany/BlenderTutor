@@ -13,7 +13,7 @@ import {
 // and two share buttons on one screen is just clutter. And /pay is sent to
 // one person to settle an invoice — inviting them to pass it to a friend
 // makes no sense there.
-const HIDDEN_ON = ["/radar", "/pay"];
+const HIDDEN_ON = ["/radar", "/pay", "/thanks"];
 
 const ShareButton = () => {
   const { pathname } = useLocation();
