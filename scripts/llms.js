@@ -27,6 +27,7 @@ const head = `# Blender Tutoring
 - [Blender Sprint](${SITE}/sprint/): a timed modelling practice timer with custom minutes and a Hard mode post-mortem.
 - [Lava](${SITE}/lava/): a free Blender sculpting add-on with sculpt layers, a tool rack and quick masks.
 - [Blender glossary](${SITE}/glossary): ${TERMS.length} plain-English definitions of Blender and 3D terms.
+- [Blender troubleshooting](${SITE}/blender-troubleshooting): find the right fix guide by symptom, from shading artifacts to export errors.
 - [All free tools and guides](${SITE}/free)
 `
 

@@ -7,6 +7,7 @@ import BlogPost from './blog/BlogPost'
 import Radar from './radar/Radar'
 import Terms from './terms/Terms'
 import Glossary from './glossary/Glossary'
+import Troubleshooting from './troubleshooting/Troubleshooting'
 import Thanks from './thanks/Thanks'
 import Credits from './credits/Credits'
 import Privacy from './privacy/Privacy'
@@ -41,6 +42,7 @@ const App = () => {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/radar" element={<Radar />} />
           <Route path="/glossary" element={<Glossary />} />
+          <Route path="/blender-troubleshooting" element={<Troubleshooting />} />
           <Route path="/thanks" element={<Thanks />} />
           <Route path="/credits" element={<Credits />} />
           <Route path="/terms" element={<Terms />} />

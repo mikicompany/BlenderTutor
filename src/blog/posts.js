@@ -216,6 +216,8 @@ Normals are just directions, and shading is just how they blend. Mark the hard e
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
 
 *Shading still looks wrong and you cannot tell why? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will find the cause in your real file.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
   {
@@ -426,6 +428,8 @@ Work through version, GPU, driver, OptiX and viewport settings in that order and
 **Read next:** [DLSS in Blender: What It Is and How to Enable It](/blog/dlss-in-blender), the full guide this checklist belongs to.
 
 *Stuck on a setting that will not appear, or not sure your hardware is pulling its weight? [Book a free intro call](https://www.blendertutoring.com/#packages) and share your screen, and we will find out what is blocking it.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
   {
@@ -1747,6 +1751,8 @@ Good topology is quads that flow with the form, even spacing, and poles kept out
 Want someone to look over your mesh and point out exactly where the flow goes wrong? [Book a free 15-minute call →](https://www.blendertutoring.com/#packages) and we'll go through it together.
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
   {
@@ -3938,6 +3944,8 @@ So it is a discipline of consistency rather than quality. You are not making any
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners). Texel density is set on the UVs, so this is the layer directly underneath it.
 
 *Building a scene where the pieces do not quite sit together and you cannot say why? [Book a free intro call →](https://www.blendertutoring.com/#packages). Texel density is one of those things that is obvious the moment someone points at the checker on your screen, and invisible until they do.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -4047,6 +4055,8 @@ It is the same relationship Blender has with [Unreal Engine](/blog/blender-and-u
 **Read next:** [Blender Normal Map Baking: Why Yours Comes Out Wrong](/blog/blender-normal-map-baking). The textures that *do* cross to Unity are only as good as the bake that made them.
 
 *Setting up a Blender-to-Unity pipeline for a real project? [Book a free intro call →](https://www.blendertutoring.com/#packages). Getting the export and import settings right once, together, saves the week of "why is everything sideways" that most people spend learning it the hard way.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -4173,6 +4183,8 @@ Get it right and you have the core move of all game art: the detail of a sculpt,
 **Read next:** [Quads vs Triangles in Blender: What Actually Matters](/blog/quads-vs-triangles-blender). Because the low-poly you bake onto is only as good as its topology, and this is where that starts.
 
 *Baking a specific asset and it will not come clean? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring both meshes. Ninety per cent of bad bakes are one of the five above, and they are far faster to spot with someone looking at your ray distance and your node tree with you.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -4654,6 +4666,8 @@ Read the symptom first. The colour on the screen has already told you which of t
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners). If the answer turned out to be the UVs, this is the part that takes actual skill rather than a click.
 
 *Stuck on one that is not on this list? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Nearly every texture problem is findable in a couple of minutes once someone else is looking at the node tree with you.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -5170,6 +5184,8 @@ Understand that, and the next time an asset arrives sideways you will know which
 **Read next:** [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple). The wider picture of the pairing, and what else does not survive the trip.
 
 *Pipeline fighting you? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file. Export problems are usually a two-minute fix once somebody can see your settings.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -5309,6 +5325,8 @@ And note that none of this is about your final render being slow, [that is a dif
 **Read next:** [Cycles vs EEVEE: Which Blender Render Engine Should You Use?](/blog/cycles-vs-eevee). The engine choice drives what your viewport costs to draw in the first place.
 
 *If Blender is unusable on your machine and you cannot work out why, [book a free intro call →](https://www.blendertutoring.com/#packages) and open the file while we talk. It is usually visible in about a minute.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -5454,6 +5472,8 @@ Once you see the problem that way, the six fixes stop being a list to memorise a
 **Read next:** [Why Your Blender Materials Look Like Plastic](/blog/blender-materials-look-like-plastic). For when the shading is correct and the surface still does not convince.
 
 *Stuck on one that will not clear? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file. Shading bugs are usually a two-minute diagnosis with the mesh in front of us, and an afternoon alone.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -5611,6 +5631,8 @@ Which is why the fix is so often upstream of the brush. The rig is not refusing 
 **Read next:** [Quads vs Triangles in Blender: What Actually Matters](/blog/quads-vs-triangles-blender). The topology half of this, and why joints are the one place the rule is real.
 
 *Rig fighting you? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file, deformation problems are much faster to diagnose with the mesh in front of us.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -5730,6 +5752,8 @@ Uniform roughness, half-metallic plastic, albedo with shadows painted in: none o
 **Read next:** [Why Your Blender Render Looks Flat](/blog/blender-render-looks-flat). The other half of why a technically fine model still does not read as real.
 
 *Materials still not landing? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -6078,6 +6102,8 @@ If your portfolio pieces look flat, the model is probably not the problem. [Whic
 **Read next:** [Why Your Blender Render Is Noisy](/blog/blender-render-noisy-fix). The other thing that quietly ruins an otherwise finished image.
 
 *Want someone to look at your actual lighting setup? [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 
@@ -6190,6 +6216,8 @@ If you are still deciding whether to be in Cycles at all, [that is a different q
 **Read next:** [Cycles vs EEVEE: Which Should You Use?](/blog/cycles-vs-eevee). Half of all noise problems are solved by not using a path tracer for that shot in the first place.
 
 *Renders still grainy after all that? [Book a free intro call →](https://www.blendertutoring.com/#packages) and we will look at the actual scene.*
+
+**More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
   },
 

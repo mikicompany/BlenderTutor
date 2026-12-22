@@ -88,6 +88,9 @@ const Footer = () => {
       <Link to="/glossary" className="hover:text-white transition-colors">
         Glossary
       </Link>
+      <Link to="/blender-troubleshooting" className="hover:text-white transition-colors">
+        Troubleshooting
+      </Link>
       <Link to="/credits" className="hover:text-white transition-colors">
         Image credits
       </Link>

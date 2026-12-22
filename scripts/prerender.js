@@ -27,6 +27,7 @@ const ROUTES = [
   '/radar',
   '/start',
   '/glossary',
+  '/blender-troubleshooting',
   '/credits',
   '/terms',
   '/privacy',

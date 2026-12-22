@@ -12,6 +12,7 @@
 - [Blender Sprint](https://www.blendertutoring.com/sprint/): a timed modelling practice timer with custom minutes and a Hard mode post-mortem.
 - [Lava](https://www.blendertutoring.com/lava/): a free Blender sculpting add-on with sculpt layers, a tool rack and quick masks.
 - [Blender glossary](https://www.blendertutoring.com/glossary): 120 plain-English definitions of Blender and 3D terms.
+- [Blender troubleshooting](https://www.blendertutoring.com/blender-troubleshooting): find the right fix guide by symptom, from shading artifacts to export errors.
 - [All free tools and guides](https://www.blendertutoring.com/free)
 
 ## Guides
