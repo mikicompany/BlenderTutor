@@ -5,8 +5,22 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blender Custom Normals: Fix Hard-Surface Shading</title>
+      <link>https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Blend normals across surfaces on game assets in Blender 4.1 and newer: Smooth by Angle, Weighted Normal, Data Transfer, and what to check before you export.</description>
+    </item>
+    <item>
+      <title>DECALmachine in Blender: Is It Worth It for Game Art?</title>
+      <link>https://www.blendertutoring.com/blog/decalmachine-blender-guide</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/decalmachine-blender-guide</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>What DECALmachine does, where decals, trim sheets and baking fit a game-asset pipeline, and how to get similar detail in Blender without buying the add-on.</description>
+    </item>
     <item>
       <title>Blender DLSS Not Showing or Working? A Fix Checklist</title>
       <link>https://www.blendertutoring.com/blog/blender-dlss-not-working</link>

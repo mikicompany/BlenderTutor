@@ -1,5 +1,247 @@
 export const posts = [
   {
+    slug: "blender-custom-normals-weighted-normal",
+    title: "Blender Custom Normals: Fix Hard-Surface Shading",
+    description: "Blend normals across surfaces on game assets in Blender 4.1 and newer: Smooth by Angle, Weighted Normal, Data Transfer, and what to check before you export.",
+    date: "2026-12-22",
+    content: `
+> **Quick answer:** To fix ugly shading on a hard-surface game asset, shade it smooth, mark the hard edges with Smooth by Angle, bevel the edges that should catch light, then add a **Weighted Normal** modifier with **Keep Sharp** on so large faces stay flat and bevels shade cleanly. Use the **Data Transfer** modifier only when you need to copy custom normals from another mesh. In Blender 4.1 and newer there is no Auto Smooth checkbox, so do not look for one.
+
+Pinched, dirty-looking shading on a flat panel is one of the most common problems in hard-surface game art. The mesh looks fine in wireframe and wrong when lit. The cause is almost never the geometry. It is the **normals**: the directions Blender uses to decide how light bounces off each corner of each face.
+
+This guide is about blending those normals on purpose, so big flat faces stay flat, small bevels catch light cleanly, and the asset looks the same in your game engine as it does in Blender.
+
+---
+
+## What A Normal Is, In One Minute
+
+A normal is a direction a surface faces. Blender stores one per face corner, and the shading you see comes from blending those directions across the face. Shade Flat uses the face direction. Shade Smooth blends neighbouring directions, which is great on a sphere and terrible on a box, because the blend smears across the flat sides and hard edges.
+
+Custom normals are normals you have adjusted so the blend does what you want instead of what the default maths gives you. If the term is new, the [Blender glossary](/glossary) has a plain-English entry for it.
+
+---
+
+## What Changed In Blender 4.1
+
+If you learned this from an older tutorial, you will be looking for an **Auto Smooth** checkbox. In Blender 4.1 and newer it is gone. Two things replaced it:
+
+- **Custom normals work without any toggle.** A mesh uses them whenever they exist.
+- **Smooth by Angle** takes over the job of marking edges sharp above an angle. It is a modifier now, not a checkbox.
+
+The Weighted Normal modifier used to require Auto Smooth to be on. It no longer does in 4.1 and newer. If you open an old file and the shading looks wrong, check for a leftover Smooth by Angle modifier added during the upgrade, and clear or fix it.
+
+---
+
+## Step 1: Shade Smooth, Then Mark Your Hard Edges
+
+1. Select the object and **Shade Smooth**.
+2. Add a **Smooth by Angle** modifier and set the angle so your real hard edges stay sharp, usually somewhere around 30 degrees for hard-surface work.
+3. For edges the angle cannot catch, mark them sharp by hand in Edit Mode.
+
+At this point, flat faces with a bevel will still look slightly off, because the big face and the small bevel are being blended as equals. That is what the next step fixes.
+
+---
+
+## Step 2: Add A Bevel, Then A Weighted Normal Modifier
+
+A small bevel on an edge is what makes a game asset catch light. But the bevel is tiny compared to the face next to it, and the default blend treats them as equals.
+
+The **Weighted Normal** modifier fixes this by giving more weight to some faces than others. Its key options:
+
+- **Mode:** Face Area weights by face size, so large faces win. Corner Angle weights by the angle at each corner and is the default. Face Area and Angle combines both. For hard-surface assets, Face Area is the usual starting point.
+- **Weight:** how strongly the weighting is applied.
+- **Threshold:** values closer than this are treated as equal, which cleans up tiny differences.
+- **Keep Sharp:** keeps your sharp edges sharp, and respects the face strength you set.
+- **Face Influence:** uses face strength values, which you can set with the Set Strength tool or from a Bevel modifier.
+
+A reliable setup: Bevel modifier with a small width and a couple of segments, then Weighted Normal in Face Area mode with Keep Sharp on. Put Weighted Normal **after** the Bevel in the stack, because it has to see the bevelled geometry.
+
+---
+
+## Step 3: Copy Normals From Another Mesh (Data Transfer)
+
+Sometimes you want a stylized or very clean shading result that the geometry alone will not give you. A common trick is a simple proxy shape (a plain cylinder or box) whose smooth normals you copy onto your detailed mesh.
+
+1. Add a **Data Transfer** modifier to the detailed mesh and pick the proxy as the source.
+2. Turn on **Face Corner Data** and choose **Custom Normals**.
+3. Set the mapping to **Nearest Corner and Best Matching Face Normal**.
+4. Click **Generate Data Layers**, so the destination has somewhere to store the data.
+
+Two cautions. First, the mapping matters a lot, and the manual itself says you need to understand it to get good results, so test on a copy. Second, there are bug reports about custom normals being corrupted when a mesh is **triangulated after** a Data Transfer is applied, so check your shading again after triangulating and, if it breaks, triangulate first and transfer afterwards.
+
+---
+
+## Step 4: Check It Before You Export
+
+Custom normals only help if they survive the trip to the engine.
+
+- **Apply your modifiers** (or export with them applied) so the normals are baked into the mesh you export.
+- **Apply scale** before you start, or the shading and the weights will not behave. This is covered in [Blender Shading Artifacts](/blog/blender-shading-artifacts).
+- **In the engine, import the normals, do not recalculate them.** Unity's model importer and Unreal's FBX import both have an option for this. If it is set to calculate, your careful work is thrown away.
+- **Match your baker.** If you bake a normal map from a high-poly onto this mesh, the low-poly's normals and the engine's tangent space have to agree. See [Blender Normal Map Baking](/blog/blender-normal-map-baking).
+- **Look at it under a moving light.** A shading problem that hides in a static viewport shows up when the light moves.
+
+---
+
+## Common Mistakes
+
+- **Looking for the Auto Smooth checkbox.** It does not exist in 4.1 and newer.
+- **Weighted Normal before the Bevel.** It needs to come after.
+- **Skipping Generate Data Layers.** The modifier does not create the destination data itself, so nothing seems to happen.
+- **Triangulating after a transfer.** It can corrupt the normals.
+- **Exporting without checking the engine's normal import setting.** The engine recalculates and your fix disappears.
+- **Fixing the shading with extra geometry.** More loops rarely help. Fix the normals.
+
+---
+
+## FAQ
+
+**Where is Auto Smooth in Blender 4.1 and newer?**
+It was removed. Custom normals work on their own, and the Smooth by Angle modifier replaces what Auto Smooth did for marking sharp edges.
+
+**What does the Weighted Normal modifier do?**
+It changes how normals are blended so that larger faces, or faces you give extra strength, dominate. That keeps flat panels flat and bevels clean.
+
+**Do I need custom normals for game assets?**
+For hard-surface assets, usually yes. They are the difference between clean shading and dirty shading without adding geometry.
+
+**Why does my shading look different in Unity or Unreal?**
+Most often the engine is recalculating normals instead of importing yours, or the tangent space does not match the one your normal map was baked in.
+
+---
+
+## The Takeaway
+
+Normals are just directions, and shading is just how they blend. Mark the hard edges, bevel what should catch light, let Weighted Normal favour the big faces, and make sure the engine imports what you built. Do that and most hard-surface shading problems stop being a mystery.
+
+**Read next:** [Blender Shading Artifacts: Why Your Model Looks Dirty](/blog/blender-shading-artifacts), [Blender Normal Map Baking](/blog/blender-normal-map-baking), [How to Make a Trim Sheet in Blender](/blog/trim-sheets-in-blender)
+
+**Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
+
+*Shading still looks wrong and you cannot tell why? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will find the cause in your real file.*
+`,
+  },
+  {
+    slug: "decalmachine-blender-guide",
+    title: "DECALmachine in Blender: Is It Worth It for Game Art?",
+    description: "What DECALmachine does, where decals, trim sheets and baking fit a game-asset pipeline, and how to get similar detail in Blender without buying the add-on.",
+    date: "2026-12-22",
+    content: `
+> **Quick answer:** DECALmachine is a paid Blender add-on by MACHIN3 that places decals on your model with a raycast, supports Simple, Subset, Panel and Info decals, and can help bake decals and trim sheets for game engines. It is worth it if you build lots of hard-surface props. If you make a few assets a month, you can get most of the same result with plain decal meshes and a trim sheet.
+
+Decals are how a clean hard-surface model stops looking like plastic. Panel lines, hazard stripes, screws, serial numbers, scratches: none of it needs real geometry, and all of it sells the prop. DECALmachine is the add-on most people mention for this job, so here is what it actually does, where it fits in a game-art pipeline, and when you can skip it.
+
+---
+
+## What DECALmachine Is
+
+DECALmachine is a commercial Blender add-on made by MACHIN3, sold through the usual Blender add-on marketplaces. Check the product page for the current price and the exact Blender versions it supports. At the time of writing, the listings say it supports recent Blender releases starting at **4.3**, and older versions of the add-on target older Blender versions, so match the add-on version to your Blender before you buy.
+
+The core idea is simple. A decal is a small piece of geometry (usually a flat plane) with a texture on it, sitting on top of your model's surface. The add-on gives you a library of those, a fast way to drop them onto a surface, and tools to keep them tidy.
+
+---
+
+## What It Gives You
+
+- **Raycast placement.** You point at a surface and the decal lands on it, instead of you moving a plane around by hand.
+- **Flat and curved surfaces.** Decals can sit on flat faces or be projected onto curved ones.
+- **Four decal types.** Simple, Subset, Panel and Info. Simple decals are one image on a plane. Panel decals are the clever ones: they can cut a panel line into the surface underneath. The documentation explains what Subset and Info decals are for, so read that before you rely on them.
+- **Trim sheet support, atlasing and baking.** These are the parts that matter for games, because a game engine does not want fifty separate decal materials.
+
+Details of each type and the current set of shortcuts are in the official documentation. Treat that as the source of truth, because add-ons change between versions.
+
+---
+
+## Why Games Need A Different Plan Than Renders
+
+For a still render, decals are easy: put them on, render, done. For a game asset, you have three constraints:
+
+1. **Draw calls and materials.** Every extra material can cost you. Decals that each use their own texture add up fast.
+2. **Overdraw and sorting.** Transparent decal planes layered on a surface can flicker or sort badly in a real-time engine.
+3. **Texel density.** A decal that is crisp in Blender can turn to mush in the engine if it was never baked at the right resolution.
+
+That is why the useful part of DECALmachine for game artists is not the placing, it is the trim sheet, atlas and bake side. If you are new to those, read [How to Make a Trim Sheet in Blender](/blog/trim-sheets-in-blender) first, then [Blender Normal Map Baking](/blog/blender-normal-map-baking).
+
+---
+
+## A Sensible Game-Asset Workflow With Decals
+
+You can follow this with or without the add-on.
+
+1. **Block out and finish the base mesh.** Clean topology, correct scale applied, shading sorted. (If your shading looks wrong, fix that first: [Blender Shading Artifacts](/blog/blender-shading-artifacts).)
+2. **Plan which details are decals, which are trim, and which stay geometry.** Big shapes stay geometry. Repeating strips go on a trim sheet. Unique marks and damage become decals.
+3. **Place decals.** With the add-on, use its library. Without it, use flat planes that sit a hair above the surface.
+4. **Keep decals out of the way of each other.** Overlapping decals are where most bugs come from.
+5. **Bake or atlas.** Either bake the decal detail into the asset's normal and base color textures, or pack all your decals into one atlas so the whole asset uses one extra material at most.
+6. **Test in the engine.** Look at the asset from a distance and from close up.
+
+---
+
+## Doing It Without The Add-on
+
+You can get most of the way there with things already in Blender.
+
+- **Decal planes with a Shrinkwrap modifier.** Make a plane with your decal texture, add a Shrinkwrap modifier targeting the body, and use the offset to keep it just above the surface. This is how many people fake decals on curved parts.
+- **A trim sheet for all the repeating detail.** One texture, many strips, one material. This is usually the better answer for games anyway.
+- **Bake the result.** Once the detail looks right, bake it down so the engine only sees the base asset plus its textures.
+
+What you lose is speed. Placing, aligning, cutting panel lines and managing a library by hand is slow, and that time is what the add-on sells.
+
+---
+
+## So, Is It Worth It?
+
+Buy it if:
+
+- You make a lot of hard-surface props, vehicles or sci-fi pieces.
+- You value your time more than the price.
+- You are ready to learn the trim sheet and bake side, not just the placing.
+
+Skip it, for now, if:
+
+- You are still learning the basics of modeling and UVs. A decal add-on will not fix weak fundamentals.
+- Your assets are mostly organic or stylized and hand-painted.
+- You only need a handful of decals, and a trim sheet will do.
+
+---
+
+## Common Mistakes
+
+- **Decals floating too far off the surface.** They show a gap from the side. Keep the offset tiny.
+- **Alpha-blended decals everywhere.** In a game they can sort badly. Bake what you can.
+- **Decals that never get baked.** They look fine in Blender and fall apart in the engine.
+- **Skipping the texel density check.** Compare the decal's pixel size to the rest of the asset.
+
+---
+
+## FAQ
+
+**What is DECALmachine?**
+A paid Blender add-on by MACHIN3 for placing and managing decals, with support for trim sheets, atlasing and baking.
+
+**Does DECALmachine work with the latest Blender?**
+It supports recent releases, but each add-on version targets a range of Blender versions. Check the product page before buying.
+
+**Can I make decals in Blender for free?**
+Yes. Use flat decal planes with a Shrinkwrap modifier, or paint the detail on a trim sheet, and bake it down.
+
+**Are decals good for game assets?**
+Yes, if you bake or atlas them. Raw alpha-blended decal planes can cost performance and sort badly.
+
+---
+
+## The Takeaway
+
+Decals and trim sheets are what make a clean model read as a finished game asset. DECALmachine makes placing them fast. It does not replace knowing why you are placing them, or how to bake them for an engine.
+
+**Read next:** [How to Make a Trim Sheet in Blender](/blog/trim-sheets-in-blender), [Blender Normal Map Baking](/blog/blender-normal-map-baking), [Best Blender Modeling Add-ons for Beginners](/blog/best-blender-modeling-addons-for-beginners)
+
+**Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
+
+*Want a second pair of eyes on your decals and trim sheet before you bake? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will look at the real file.*
+`,
+  },
+  {
     slug: "blender-dlss-not-working",
     title: "Blender DLSS Not Showing or Working? A Fix Checklist",
     description: "DLSS missing or greyed out in Blender 5.3? Check version, RTX GPU, driver and OptiX in this short checklist, plus what to do if it still will not show.",

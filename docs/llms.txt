@@ -15,6 +15,8 @@
 - [All free tools and guides](https://www.blendertutoring.com/free)
 
 ## Guides
+- [Blender Custom Normals: Fix Hard-Surface Shading](https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal): Blend normals across surfaces on game assets in Blender 4.1 and newer: Smooth by Angle, Weighted Normal, Data Transfer, and what to check before you export.
+- [DECALmachine in Blender: Is It Worth It for Game Art?](https://www.blendertutoring.com/blog/decalmachine-blender-guide): What DECALmachine does, where decals, trim sheets and baking fit a game-asset pipeline, and how to get similar detail in Blender without buying the add-on.
 - [Blender DLSS Not Showing or Working? A Fix Checklist](https://www.blendertutoring.com/blog/blender-dlss-not-working): DLSS missing or greyed out in Blender 5.3? Check version, RTX GPU, driver and OptiX in this short checklist, plus what to do if it still will not show.
 - [Blender Line Art: Turn a 3D Model Into a Clean 2D Drawing](https://www.blendertutoring.com/blog/grease-pencil-line-art-modifier): Blender's Line Art modifier turns a 3D model into editable Grease Pencil strokes. Set it up, pick edge types, get toon, blueprint and sketch looks, then bake.
 - [Instance on Points: The Key Geometry Nodes Idea](https://www.blendertutoring.com/blog/geometry-nodes-instance-on-points): Learn one Geometry Nodes node: Instance on Points. What it does, the three inputs that matter, and why scattering, arrays, hair and crowds are the same trick.

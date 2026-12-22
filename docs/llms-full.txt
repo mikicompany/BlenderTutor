@@ -15,6 +15,16 @@
 - [All free tools and guides](https://www.blendertutoring.com/free)
 
 ## Guides (newest first)
+### Blender Custom Normals: Fix Hard-Surface Shading
+URL: https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal
+Published: 2026-12-22
+Blend normals across surfaces on game assets in Blender 4.1 and newer: Smooth by Angle, Weighted Normal, Data Transfer, and what to check before you export.
+
+### DECALmachine in Blender: Is It Worth It for Game Art?
+URL: https://www.blendertutoring.com/blog/decalmachine-blender-guide
+Published: 2026-12-22
+What DECALmachine does, where decals, trim sheets and baking fit a game-asset pipeline, and how to get similar detail in Blender without buying the add-on.
+
 ### Blender DLSS Not Showing or Working? A Fix Checklist
 URL: https://www.blendertutoring.com/blog/blender-dlss-not-working
 Published: 2026-12-17
