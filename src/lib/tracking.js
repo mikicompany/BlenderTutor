@@ -17,6 +17,22 @@
 
 const WEBHOOK = import.meta.env.VITE_BOOKING_WEBHOOK || ""
 
+// PostHog gets the same events as GA4 so the admin panel can show leads and
+// clicks next to traffic. Only the non-personal properties already sent to GA4
+// are passed (page, section, button label, item, amount): never an email or
+// a name. PostHog queues calls made before its script has loaded, and a bot or
+// automated browser is skipped so test crawls do not pollute the numbers.
+function phCapture(event, props) {
+  try {
+    if (navigator.webdriver) return
+    if (window.posthog && typeof window.posthog.capture === "function") {
+      window.posthog.capture(event, props || {})
+    }
+  } catch {
+    // Tracking must never break the page.
+  }
+}
+
 // Where on the page the click came from, so the numbers can say which button
 // is doing the work — the hero, the pricing cards, the footer — rather than
 // just giving one undifferentiated total.
@@ -162,6 +178,7 @@ export function trackBookingClick(anchor) {
   // container being slow, blocked, or not yet configured.
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event: "book_call_click", ...detail })
+  phCapture("book_call_click", detail)
 
   post({
     _subject: `Book a call clicked — ${detail.section}`,
@@ -189,6 +206,7 @@ export function trackPackagesCtaClick(anchor) {
 
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({ event: "packages_cta_click", ...detail })
+  phCapture("packages_cta_click", detail)
 }
 
 // Someone reaching for a payment button is the most consequential click on
@@ -204,6 +222,7 @@ export function trackPaymentClick({ item, method, name }) {
     value: item.amount,
     currency: "USD",
   })
+  phCapture("payment_click", { item: item.id, method, value: item.amount, currency: "USD" })
 
   post({
     _subject: `Payment started — ${item.name} ($${item.amount} USD)`,
@@ -224,6 +243,7 @@ export function trackEvent(event, params = {}) {
   try {
     window.dataLayer = window.dataLayer || []
     window.dataLayer.push({ event, ...params })
+    phCapture(event, params)
   } catch {
     // Tracking must never break the page.
   }
