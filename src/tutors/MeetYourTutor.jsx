@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BOOKING_URL, BOOKING_LABEL } from "../lib/links";
@@ -16,9 +16,11 @@ const tutors = [
     // two sites cannot drift into saying different things.
     name: "Miki Butler",
     role: "Senior Environment Artist · 18 years in games",
-    // The Miki mark from mikibutler.ca, resized to 160px for a 64px slot.
-    // Its own background is black, so it sits cleanly in the circular crop.
-    photo: "/tutors/miki-butler.jpg",
+    // logo: the Miki mark from mikibutler.ca, 160px. Its own background is
+    // black, so it sits cleanly in the circular crop.
+    photo: "/tutors/miki-portrait.jpg",
+    // The avatar crossfades between the portrait and the Miki mark.
+    logo: "/tutors/miki-butler.jpg",
     bio: "Senior Environment Artist in Vancouver, building game worlds for 18 years — shipped titles with Capcom, EA, Ubisoft, Offworld Industries and Next Level Games, across PC, PlayStation, Xbox, Nintendo and mobile. Also mentors at Think Tank Training Centre, guiding artists through portfolio development and production-ready game art.",
     teaches: [
       "Environment art",
@@ -40,6 +42,49 @@ const GRID_FOR = {
 };
 
 const initialOf = (name) => name.trim().charAt(0).toUpperCase();
+
+// Portrait and logo mark share one round slot and crossfade every few
+// seconds. Reduced-motion visitors get the portrait only, with no timer.
+const TutorAvatar = ({ photo, logo, name }) => {
+  const [showLogo, setShowLogo] = useState(false);
+  useEffect(() => {
+    if (!logo) return undefined;
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return undefined;
+    const id = setInterval(() => setShowLogo((v) => !v), 4500);
+    return () => clearInterval(id);
+  }, [logo]);
+  const base =
+    "absolute inset-0 w-full h-full rounded-full object-cover transition-opacity duration-1000";
+  return (
+    <div className="relative w-24 h-24 shrink-0 rounded-full border border-white/10 overflow-hidden bg-black">
+      <img
+        src={photo}
+        alt={name}
+        width="96"
+        height="96"
+        loading="lazy"
+        decoding="async"
+        className={`${base} ${showLogo ? "opacity-0" : "opacity-100"}`}
+      />
+      {logo && (
+        <img
+          src={logo}
+          alt=""
+          aria-hidden="true"
+          width="96"
+          height="96"
+          loading="lazy"
+          decoding="async"
+          className={`${base} ${showLogo ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
+    </div>
+  );
+};
 
 const MeetYourTutor = () => {
   return (
@@ -79,10 +124,10 @@ const MeetYourTutor = () => {
             >
               <div className="flex items-center gap-4 mb-5">
                 {tutor.photo ? (
-                  <img
-                    src={tutor.photo}
-                    alt={tutor.name}
-                    className="w-16 h-16 rounded-full object-cover border border-white/10"
+                  <TutorAvatar
+                    photo={tutor.photo}
+                    logo={tutor.logo}
+                    name={tutor.name}
                   />
                 ) : (
                   // Falls back to an initial rather than a broken image, so an
