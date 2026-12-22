@@ -88,41 +88,6 @@ const About = () => {
         {/* Two up at every width — stacked single-column, four cards ate four
             phone screens for one line of text each. */}
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          {/* Portrait: the person behind the 1-on-1 sessions. */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="col-span-2 flex items-center gap-4 sm:gap-5 p-3 sm:p-4 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md"
-          >
-            <picture className="shrink-0">
-              <source srcSet="/tutors/miki-portrait.webp" type="image/webp" />
-              <img
-                src="/tutors/miki-portrait.jpg"
-                alt="Miki Butler, Blender game-art tutor"
-                width="800"
-                height="800"
-                loading="lazy"
-                decoding="async"
-                className="w-28 h-28 sm:w-36 sm:h-36 rounded-xl object-cover"
-              />
-            </picture>
-            <div className="min-w-0">
-              <h3 className="text-lg sm:text-xl font-bold leading-snug">
-                Hi, I&apos;m Miki
-              </h3>
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mt-1">
-                I teach Blender for games, one-on-one, and I sit beside you on
-                your own project.
-              </p>
-              <a
-                href="/#packages"
-                className="inline-block mt-2 text-orange-400 hover:text-orange-300 text-xs sm:text-sm font-semibold"
-              >
-                Book a free 15-minute call →
-              </a>
-            </div>
-          </motion.div>
           {siteCards.map((item, i) => (
             <motion.div
               key={i}
