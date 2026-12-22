@@ -1,4 +1,101 @@
+import { shortcutsMarkdown, shortcutCount } from './shortcuts-data.js'
+
 export const posts = [
+  {
+    slug: "blender-shortcuts-cheat-sheet",
+    title: "Blender Shortcuts Cheat Sheet: 120 Hotkeys (Free PDF)",
+    description: "A printable Blender shortcuts cheat sheet for 4.x and 5.x: 120 hotkeys for navigation, selecting, modeling, sculpting, UVs and animation, grouped by task.",
+    date: "2026-12-23",
+    leadMagnet: {
+      file: "/blender-shortcuts-cheat-sheet.pdf",
+      tag: "shortcuts-cheat-sheet",
+      title: "Free: Blender Shortcuts Cheat Sheet (PDF)",
+      blurb:
+        `All ${shortcutCount()} shortcuts from this page on two printable A4 sheets, grouped by task, so you can pin it next to your monitor.`,
+    },
+    content: `
+> **Quick answer:** These are the ${shortcutCount()} Blender shortcuts worth knowing, grouped by what you are doing: navigating, selecting, moving things, modeling, sculpting, UVs and animation. They use the default keymap in Blender 4.x and 5.x. If you learn only ten, start with **Tab, G, R, S, Shift + A, E, I, Ctrl + R, Ctrl + B and F3**.
+
+Blender is built to be driven from the keyboard, and the people who look fast in it are mostly just people who stopped hunting through menus. This page is the reference version: no stories, just the keys, grouped by task so you can find the one you need in a few seconds. At the bottom there is a free two-page PDF you can print.
+
+If you are brand new and want the explanation behind the most important keys, read [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners) first, then come back here as your reference.
+
+---
+
+## Before You Start
+
+- **Default keymap.** Everything here assumes Blender's default settings with left-click select. If you switched to the Industry Compatible keymap, many keys are different.
+- **The mouse matters.** A shortcut acts on the editor under your cursor. If a key seems to do nothing, check that the pointer is over the 3D viewport (or the editor you mean).
+- **Mac.** Ctrl is mostly Cmd, and Alt is Option.
+- **No numpad?** Press the backtick key for the view menu, or turn on **Emulate Numpad** in Preferences, under Input.
+- **Make it yours.** You can change any key in Edit, then Preferences, then Keymap.
+
+---
+
+${shortcutsMarkdown()}
+
+---
+
+## The Ten To Learn First
+
+If the tables above look like a lot, ignore most of them for now. These ten cover most of a beginner's day:
+
+1. **Tab**: switch between Object Mode and Edit Mode.
+2. **G, R, S**: move, rotate and scale, then press X, Y or Z to lock to an axis.
+3. **Shift + A**: add something.
+4. **E**: extrude.
+5. **I**: inset.
+6. **Ctrl + R**: add a loop cut.
+7. **Ctrl + B**: bevel.
+8. **Alt + click**: select a whole edge loop.
+9. **Ctrl + A**: apply scale, rotation or location before you model or export.
+10. **F3**: search for any command by name, so you never need to memorize the rest.
+
+---
+
+## How To Actually Memorize Them
+
+Reading a list does not teach you anything. Using a key ten times does. A few things that work:
+
+- **Learn by task, not by alphabet.** Pick one group, such as Edit Mode, and use only those keys for a week.
+- **Say it out loud.** "Extrude, inset, bevel." It sounds silly and it helps.
+- **Use F3 as a safety net.** When you forget a key, search for the command. Blender shows the shortcut next to the result, which is how you learn it for next time.
+- **Practice on a clock.** A short timed session, building one small object using only the keyboard, beats an hour of random clicking. The free [Blender Sprint](/sprint/) timer is made for exactly that.
+
+---
+
+## FAQ
+
+**What are the most important Blender shortcuts?**
+Tab, G, R, S, Shift + A, E, I, Ctrl + R, Ctrl + B and F3 cover most beginner work. The full list above is grouped by task.
+
+**Why is a Blender shortcut not working?**
+Usually the mouse is over the wrong editor, you are in the wrong mode (Object or Edit), or you changed the keymap. Hover over the 3D viewport and check the mode in the top left.
+
+**How do I find a shortcut I forgot?**
+Press F3 and type the name of the command. The shortcut is shown next to it. You can also hover over most menu entries to see the key.
+
+**Do these work on a Mac?**
+Yes. Ctrl is mostly Cmd, and Alt is Option. Some keys, such as Numpad, need Emulate Numpad turned on.
+
+**Can I print this cheat sheet?**
+Yes. The free PDF below fits on two A4 sheets.
+
+---
+
+## The Takeaway
+
+You do not need all ${shortcutCount()} shortcuts. You need the ten that match what you are doing this week, plus F3 for the rest. Print the sheet, pin it next to your screen, and cross off the keys as they become habit.
+
+**Read next:** [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners), [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners), [Good Topology vs Bad Topology in Blender](/blog/good-vs-bad-topology)
+
+**Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
+
+**Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
+
+*Want someone to watch you work and point out the shortcuts you are missing? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will look at your real workflow.*
+`,
+  },
   {
     slug: "blender-custom-normals-weighted-normal",
     title: "Blender Custom Normals: Fix Hard-Surface Shading",
@@ -7385,6 +7482,8 @@ Don't install everything at once. Follow this order:
 If there's one thing that separates a slow Blender workflow from a fast one, it's shortcuts. Blender is designed to be used with a keyboard, almost every action has one, and learning the essential ones early will make everything feel less clunky.
 
 Here are the shortcuts that matter most when you're starting out.
+
+Want every shortcut on one page? The [Blender shortcuts cheat sheet](/blog/blender-shortcuts-cheat-sheet) lists ${shortcutCount()} of them by task, with a free printable PDF.
 
 ---
 

@@ -15,6 +15,7 @@
 - [All free tools and guides](https://www.blendertutoring.com/free)
 
 ## Guides
+- [Blender Shortcuts Cheat Sheet: 120 Hotkeys (Free PDF)](https://www.blendertutoring.com/blog/blender-shortcuts-cheat-sheet): A printable Blender shortcuts cheat sheet for 4.x and 5.x: 120 hotkeys for navigation, selecting, modeling, sculpting, UVs and animation, grouped by task.
 - [Blender Custom Normals: Fix Hard-Surface Shading](https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal): Blend normals across surfaces on game assets in Blender 4.1 and newer: Smooth by Angle, Weighted Normal, Data Transfer, and what to check before you export.
 - [DECALmachine in Blender: Is It Worth It for Game Art?](https://www.blendertutoring.com/blog/decalmachine-blender-guide): What DECALmachine does, where decals, trim sheets and baking fit a game-asset pipeline, and how to get similar detail in Blender without buying the add-on.
 - [Blender DLSS Not Showing or Working? A Fix Checklist](https://www.blendertutoring.com/blog/blender-dlss-not-working): DLSS missing or greyed out in Blender 5.3? Check version, RTX GPU, driver and OptiX in this short checklist, plus what to do if it still will not show.

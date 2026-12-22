@@ -5,8 +5,15 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Blender Shortcuts Cheat Sheet: 120 Hotkeys (Free PDF)</title>
+      <link>https://www.blendertutoring.com/blog/blender-shortcuts-cheat-sheet</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-shortcuts-cheat-sheet</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A printable Blender shortcuts cheat sheet for 4.x and 5.x: 120 hotkeys for navigation, selecting, modeling, sculpting, UVs and animation, grouped by task.</description>
+    </item>
     <item>
       <title>Blender Custom Normals: Fix Hard-Surface Shading</title>
       <link>https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal</link>
