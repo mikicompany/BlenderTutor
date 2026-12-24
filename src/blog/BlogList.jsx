@@ -28,7 +28,7 @@ const BlogList = () => {
       <Navbar />
       <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-white">
         <h1 className="text-4xl font-bold mb-3">Blog</h1>
-        <p className="mb-10 text-gray-400">New to the jargon? Try the <Link to="/glossary" className="text-orange-400 hover:underline">Blender glossary</Link>. Something broken? Start at <Link to="/blender-troubleshooting" className="text-orange-400 hover:underline">Blender troubleshooting</Link>.</p>
+        <p className="mb-10 text-gray-400">New to the jargon? Try the <Link to="/glossary" className="text-orange-400 hover:underline">Blender glossary</Link>. Something broken? Start at <Link to="/blender-troubleshooting" className="text-orange-400 hover:underline">Blender troubleshooting</Link>. Curious about AI? See <Link to="/blender-ai-tools" className="text-orange-400 hover:underline">Blender and AI tools</Link>.</p>
         {posts.map((post) => (
           <Link
             to={`/blog/${post.slug}`}

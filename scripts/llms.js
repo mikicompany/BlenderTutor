@@ -28,6 +28,7 @@ const head = `# Blender Tutoring
 - [Lava](${SITE}/lava/): a free Blender sculpting add-on with sculpt layers, a tool rack and quick masks.
 - [Blender glossary](${SITE}/glossary): ${TERMS.length} plain-English definitions of Blender and 3D terms.
 - [Blender troubleshooting](${SITE}/blender-troubleshooting): find the right fix guide by symptom, from shading artifacts to export errors.
+- [Blender and AI tools](${SITE}/blender-ai-tools): guides on connecting AI models to Blender, AI 3D generation and its limits, and scripting.
 - [All free tools and guides](${SITE}/free)
 `
 

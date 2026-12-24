@@ -28,6 +28,7 @@ const ROUTES = [
   '/start',
   '/glossary',
   '/blender-troubleshooting',
+  '/blender-ai-tools',
   '/credits',
   '/terms',
   '/privacy',

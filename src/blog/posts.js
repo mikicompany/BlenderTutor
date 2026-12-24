@@ -784,6 +784,8 @@ Geometry Nodes and Python aren't a competition, they're a visual tool for *build
 **Read next:** [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [Blender Python scripting for beginners](/blog/blender-python-scripting-beginners)
 
 *Not sure which one your project actually needs? [Book a free intro call →](https://www.blendertutoring.com/#packages), show me what you're trying to build or automate, and we'll pick the right tool and set it up live.*
+
+**More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
   },
   {
@@ -1151,6 +1153,8 @@ You don't learn Blender's Python by memorizing an API, you learn it by doing thi
 **Read next:** [Blender Geometry Nodes: The Three Ideas That Make It Click](/blog/blender-geometry-nodes-explained). The other half of "build it with rules, not by hand." · [Blender MCP in 2026](/blog/blender-mcp-what-setup-guides-leave-out), letting an AI drive this same Python layer.
 
 *Want to turn your most annoying repetitive task into a script that just works? [Book a free intro call →](https://www.blendertutoring.com/#packages), bring the task and your file, and we'll write (and explain) the script live.*
+
+**More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
   },
   {
@@ -4765,6 +4769,8 @@ Check the wireframe.
 **Read next:** [Quads vs Triangles in Blender: What Actually Matters](/blog/quads-vs-triangles-blender). The general rule this is a specific case of, including where triangles are completely fine.
 
 *Working out whether an asset is worth rebuilding? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring it. Deciding what to keep and what to redo is most of what the job actually is.*
+
+**More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
   },
 
@@ -4881,6 +4887,8 @@ So the useful habit is not memorising a setup. It is knowing which parts are loa
 **Read next:** [Connecting GPT-6 Astra to Blender](/blog/connect-gpt-astra-to-blender). The same bridge from the other end, with a worked example and where it stops being useful.
 
 *Setting this up for real work and want a second opinion on where to draw the line? [Book a free intro call →](https://www.blendertutoring.com/#packages), this is a reasonable thing to think about carefully rather than discover later.*
+
+**More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
   },
 
@@ -6431,6 +6439,8 @@ Learn to model properly. Then let the robot make your forty crates.
 **Read next:** [Connecting GPT-6 Astra to Blender](/blog/connect-gpt-astra-to-blender). The other half of AI in Blender, where the model drives your actual scene instead of handing you a mesh.
 
 *Knowing which shortcuts are safe takes someone who has shipped. [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+
+**More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
   },
 
@@ -6575,6 +6585,8 @@ If you are early enough that modelling itself is still hard, this is a distracti
 *Automating chores is easy. Knowing which chores matter takes someone who has shipped. [Book a free intro call →](https://blendertutoring.com/#packages)*
 
 **Keep reading:** [Text-to-3D in Blender: What AI Can and Can't Model Yet](/blog/text-to-3d-blender-ai) · [Blender Python Scripting for Beginners](/blog/blender-python-scripting-beginners)
+
+**More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
   },
   {

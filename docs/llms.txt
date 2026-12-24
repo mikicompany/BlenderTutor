@@ -13,6 +13,7 @@
 - [Lava](https://www.blendertutoring.com/lava/): a free Blender sculpting add-on with sculpt layers, a tool rack and quick masks.
 - [Blender glossary](https://www.blendertutoring.com/glossary): 120 plain-English definitions of Blender and 3D terms.
 - [Blender troubleshooting](https://www.blendertutoring.com/blender-troubleshooting): find the right fix guide by symptom, from shading artifacts to export errors.
+- [Blender and AI tools](https://www.blendertutoring.com/blender-ai-tools): guides on connecting AI models to Blender, AI 3D generation and its limits, and scripting.
 - [All free tools and guides](https://www.blendertutoring.com/free)
 
 ## Guides
