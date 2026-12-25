@@ -2,6 +2,496 @@ import { shortcutsMarkdown, shortcutCount } from './shortcuts-data.js'
 
 export const posts = [
   {
+    slug: "is-blender-good-for-game-development",
+    title: "Is Blender Good for Game Development? An Honest Answer",
+    description: "Yes, for most game art. What Blender does well, where studios still use Maya or Max, which skills to learn, and how to get assets into Unity, Unreal or Godot.",
+    date: "2026-12-25",
+    content: `
+> **Quick answer:** Yes. Blender is good for game development, and it is one of the most common free choices for game **art**: props, environments, characters, rigs, animation and textures. It exports to Unity, Unreal and Godot. It is not a game engine, so it will not run your game or write your code. Some larger studios still standardise on Maya or 3ds Max because their pipelines were built around them, but Blender is widely used professionally, especially on indie and smaller teams.
+
+"Is Blender good for game development?" is really two questions: can it make the assets, and will it get you hired or shipped. The honest answer to the first is yes. The second depends on what you want to do, so this guide covers both.
+
+---
+
+## What Blender Does In A Game Pipeline
+
+Blender is a content tool. It makes the things your engine loads.
+
+| Job | Can Blender do it? |
+|---|---|
+| Modelling props, environments, characters | Yes, and it is the main reason people use it |
+| UV unwrapping | Yes, with solid built-in tools |
+| Sculpting high-detail models | Yes, good for most work (see [Blender vs ZBrush](/blog/blender-vs-zbrush)) |
+| Retopology and baking normal maps | Yes, but you set it up yourself |
+| Texture painting | Yes, built in, or with add-ons like [Ucupaint](/blog/ucupaint-texture-painting) |
+| Rigging and animation | Yes |
+| Exporting to an engine | Yes, FBX and glTF |
+| Writing game logic | No. That is your engine's job |
+
+Blender once had a built-in game engine. It was removed in Blender 2.80, so older tutorials about the Blender Game Engine are out of date. Today the pairing is Blender for assets and an engine such as Godot, Unity or Unreal for the game. If you are still choosing an engine, see [Godot vs Unity](/blog/godot-vs-unity) and [Godot vs Unreal](/blog/godot-vs-unreal).
+
+---
+
+## Where Blender Is Weaker
+
+Being honest about the limits will save you time.
+
+- **Studio pipelines.** Large studios often have years of in-house tools built around Maya or 3ds Max. If a job listing names one of them, learn that one, and see [Blender vs Maya](/blog/blender-vs-maya) for how the skills transfer.
+- **Game-ready setup is manual.** Blender will not hand you a game-ready asset in one click. Retopology, UVs, texel density and baking are steps you do on purpose.
+- **Texturing.** Blender can paint textures, but many studios use dedicated texturing tools alongside it.
+
+None of these stop you shipping a game with Blender. They are worth knowing before you build a plan around it.
+
+---
+
+## The Skills That Matter For Game Art
+
+If your goal is game assets, learn in roughly this order:
+
+1. **Low-poly modelling.** Clean, efficient shapes. See [low-poly modelling in Blender](/blog/low-poly-modeling-blender).
+2. **Topology.** Meshes that deform and shade properly. See [good vs bad topology](/blog/good-vs-bad-topology).
+3. **UV unwrapping and texel density.** See [UV unwrapping for beginners](/blog/uv-unwrapping-blender-beginners) and [texel density](/blog/texel-density-blender).
+4. **Baking.** High-poly detail onto a low-poly model. See [normal map baking](/blog/blender-normal-map-baking).
+5. **Hard-surface techniques** if you make props, weapons or vehicles. See [hard-surface modelling](/blog/hard-surface-modeling-blender).
+6. **Export.** Scale, rotation and materials survive the trip into your engine. See [Blender to Unity export](/blog/blender-to-unity-export) and [FBX scale and rotation](/blog/blender-fbx-export-scale-rotation).
+
+If your goal is a portfolio that gets a call back, read [what studios want in a game art portfolio](/blog/game-art-portfolio-what-studios-want).
+
+---
+
+## Which Engine Works Best With Blender?
+
+All three major engines accept assets from Blender. FBX and glTF are the safe formats for Unity and Unreal. Godot has particularly good support for glTF, and can also import .blend files directly if Blender is installed and set up in the editor settings. Check your engine's current documentation for the exact steps, because import options change between versions.
+
+---
+
+## How Long Will It Take?
+
+A few weeks to model a simple prop. A few months of regular practice to produce a game-ready asset from start to finish. Longer for characters and animation. The full breakdown is in [how long it takes to learn Blender](/blog/how-long-to-learn-blender).
+
+---
+
+## FAQ
+
+**Is Blender used in professional game studios?**
+Yes, though it is more common at indie and mid-size studios. Some large studios still standardise on Maya or 3ds Max, so check the tools listed in the job posting.
+
+**Can Blender make games?**
+Not by itself. Its built-in game engine was removed in Blender 2.80. Use Blender for the art and an engine like Godot, Unity or Unreal for the game.
+
+**Do I need to learn Blender for game development?**
+Only if you make the art. Programmers and designers do not need it. If you do make art, you need some 3D tool, and Blender is the cheapest one to learn.
+
+**How long does it take to learn Blender for game dev?**
+Basic modelling takes weeks. A full game-ready asset workflow takes a few months of regular practice. Characters and animation take longer.
+
+---
+
+*Want a game-art learning plan built around your project and your engine? [Book a session →](https://blendertutoring.com/#packages)*
+`,
+  },
+  {
+    slug: "blender-boolean-not-working",
+    title: "Blender Boolean Not Working? 7 Fixes That Work",
+    description: "Boolean modifier cutting nothing or leaving holes? Fix the operation, solver, normals, scale and modifier order. Plus quick fixes for bevel and mirror.",
+    date: "2026-12-25",
+    content: `
+> **Quick answer:** When a Blender Boolean modifier does nothing or gives garbage, the cause is almost always one of these: the **operation** is wrong, the cutter is not a **closed mesh**, the **normals** are flipped, the **scale is not applied**, the modifier is in the wrong **order**, or you are on the **Fast** solver. Switch to **Exact**, tick **Self Intersection** and **Hole Tolerant**, press **Shift+N** to fix normals, and apply scale with **Ctrl+A**.
+
+A Boolean modifier is simple when it works and baffling when it does not. Nothing cuts, the result is full of holes, or the whole object vanishes. Work through the fixes below in order. They go from the most common to the least.
+
+---
+
+## 1. Check The Operation And The Setup
+
+Put the Boolean modifier on the object you want to **cut**, not on the cutter. Then check:
+
+- **Operation:** **Difference** subtracts the cutter from your object. **Union** merges the two. **Intersect** keeps only the overlap. Picking Union when you meant Difference is the most common mistake.
+- **Operand Type:** **Object** uses one cutter. **Collection** uses every object in a collection.
+- **The cutter field:** make sure an object is actually chosen.
+- **The viewport toggle:** the monitor icon in the modifier header must be on, or you will not see the result.
+
+The cutter can be hidden with **H** and the modifier still works. Setting its **Display As** to **Wire** or **Bounds** is a tidy way to keep it visible without it blocking your view.
+
+---
+
+## 2. Make Sure The Cutter Is A Closed Mesh
+
+A Boolean needs to know what is inside a shape and what is outside. A mesh with holes breaks that.
+
+1. Select the cutter and enter **Edit Mode**.
+2. Choose **Select > Select All by Trait > Non Manifold**.
+3. If anything is selected, you have holes or loose edges. Fix them with **Mesh > Clean Up > Fill Holes**, or by hand.
+
+Planes and open shapes will not work as cutters. Give them thickness with the Solidify modifier, or build a closed shape.
+
+---
+
+## 3. Recalculate The Normals
+
+If the faces point the wrong way, Blender can think the inside is the outside.
+
+1. In Edit Mode, select everything with **A**.
+2. Press **Shift+N** to recalculate normals outward.
+3. To check, turn on **Overlays > Face Orientation**. Blue is outside and red is inside. You want blue on the outside of every closed shape.
+
+Do this on both objects, not just the cutter.
+
+---
+
+## 4. Apply Scale
+
+An object with non-uniform scale, for example 2 by 1 by 1, can produce odd results. Select both objects and press **Ctrl+A** then **Scale**. It is a good habit before any modifier work, and it is also a common fix when other tools misbehave.
+
+---
+
+## 5. Try The Exact Solver And Its Options
+
+Under **Solver**, you can choose **Exact** or **Fast**.
+
+- **Exact** is slower and more reliable. It handles overlapping and coplanar faces much better.
+- **Fast** is quicker but fails more often when faces overlap or sit on the same plane.
+
+Open **Solver Options** on Exact and try:
+
+- **Self Intersection:** helps when the cutter overlaps itself or when you use several overlapping cutters in a collection.
+- **Hole Tolerant:** helps when a mesh has small holes or other problems you cannot easily fix. It can be slower.
+
+If you are on Fast, the **Overlap Threshold** can matter, but switching to Exact is the simpler first step.
+
+---
+
+## 6. Check Modifier Order
+
+Modifiers run top to bottom. A good general order is **Mirror, then Boolean, then Bevel, then Subdivision**. If Subdivision sits above the Boolean, the cutter is applied to the smoothed shape and the result looks wrong and runs slowly. Drag the Boolean above it.
+
+For the relationship between Booleans and clean geometry, see [Blender Booleans and topology](/blog/blender-booleans-topology).
+
+---
+
+## 7. Avoid Faces On The Same Plane
+
+If the cutter's face sits exactly on a face of the object, results can flicker or fail. Move the cutter a tiny amount so it clearly passes through the surface rather than touching it.
+
+---
+
+## While You Are Here: Bevel, Mirror And Symmetry
+
+The same family of search turns up three more problems.
+
+**Bevel not working.** The modifier's **Limit Method** is often set to **Angle**, so edges below the angle are left alone. Try **None** or **Weight**. Also check that the **Amount** is not tiny, and apply scale first. In Edit Mode, **Ctrl+B** needs edges selected, and the scroll wheel changes the segment count.
+
+**Mirror not working in Edit Mode.** Turn on the modifier's **Edit Mode** display toggle, and check that the mesh is centred on the origin. See the [Mirror modifier guide](/blog/blender-mirror-modifier).
+
+**Symmetry not working.** The symmetry buttons live in the viewport header. The mesh must actually be symmetrical and centred on its origin for the mirrored edit to line up.
+
+---
+
+## FAQ
+
+**Why does my Boolean make the whole object disappear?**
+Usually the operation is Intersect, or the cutter is not a closed mesh with correct normals. Check the operation first, then fix normals and holes.
+
+**Why is my Boolean so slow?**
+The Exact solver is slower on dense meshes. Reduce the cutter's polygon count, or apply the Boolean once you are happy with it.
+
+**Should I apply the Boolean modifier?**
+Apply it when you are done and want to edit the resulting geometry. Keep it live while you are still moving the cutter around.
+
+**Is the Boolean modifier good for clean topology?**
+It is fast but it creates triangles and n-gons. Fine for hard-surface and game props, less ideal if the mesh must deform. See [good vs bad topology](/blog/good-vs-bad-topology).
+
+---
+
+*Stuck on a specific model? Send it over and we will fix it together. [Book a session →](https://blendertutoring.com/#packages)*
+`,
+  },
+  {
+    slug: "blender-extensions-vs-addons",
+    title: "Blender Extensions vs Add-ons: What Changed in 4.2",
+    description: "Extensions and legacy add-ons explained: where to find them, how to install each, what happened to Loop Tools, and which to use. Plain-English guide.",
+    date: "2026-12-25",
+    content: `
+> **Quick answer:** From Blender 4.2 onward there are two ways to add features. **Extensions** come from Blender's official online platform and install from **Preferences > Get Extensions**. **Legacy add-ons** are the older Python files you install from disk. Both still work. For free tools, use Extensions first. Use a legacy add-on when what you want is not on the platform, for example something you bought elsewhere.
+
+If you are following an older tutorial that says "go to Preferences > Add-ons and search for it", it may no longer match what you see. Blender 4.2 changed how add-ons are found and installed. This guide explains the difference in plain terms.
+
+---
+
+## What Is An Extension?
+
+An extension is an add-on or a theme that is distributed through Blender's official extensions platform. You can browse it inside Blender under **Edit > Preferences > Get Extensions**.
+
+What makes extensions different:
+
+- **Installed in Blender.** Search, click Install, done. No downloading a zip.
+- **Updates in Blender.** Extensions can show update notices inside Blender.
+- **Reviewed.** Listings on the platform are checked before they appear.
+- **Open licence.** Extensions on the platform must use a licence compatible with Blender's.
+- **Declared permissions.** An extension states what it needs, such as network access or file access, and Blender shows this.
+- **A manifest.** Each extension includes a **blender_manifest.toml** file that describes it.
+
+Several tools that used to ship inside Blender, such as **Loop Tools** and **Node Wrangler**, moved to the extensions platform, so you now install them from there.
+
+---
+
+## What Is A Legacy Add-on?
+
+A legacy add-on is the older kind: a Python file or a zip you install from disk. Most paid add-ons and many older free ones still arrive this way. They continue to work.
+
+---
+
+## Side By Side
+
+| | Extensions | Legacy add-ons |
+|---|---|---|
+| Where you get them | Inside Blender, from the official platform | A file you download elsewhere |
+| Updates | In Blender | You re-download manually |
+| Review | Checked before listing | None guaranteed |
+| Permissions | Declared up front | Not declared |
+| Works offline | Only after install | Yes |
+
+Details differ a little between Blender versions, so read the release notes for the one you use.
+
+---
+
+## How To Install An Extension
+
+1. Open **Edit > Preferences > Get Extensions**.
+2. If Blender asks, allow online access. It lives under **System > Network**.
+3. Search for the extension and click **Install**.
+
+You do not need to enable a checkbox afterwards. Installed extensions appear in the same list and can be switched off there.
+
+## How To Install From A File
+
+1. Open **Edit > Preferences**.
+2. Click the small dropdown arrow in the top right.
+3. Choose **Install from Disk** and pick the zip.
+
+Use this for extensions you downloaded and for legacy add-ons. The exact wording can vary slightly between versions.
+
+---
+
+## Is It Safe?
+
+Treat both kinds as code that runs on your computer. Extensions from the platform are reviewed and declare their permissions, which is a real advantage. A random zip from the internet has neither. Install from sources you trust, and be most careful with legacy add-ons from unknown places.
+
+---
+
+## What To Do If An Add-on Disappeared After Upgrading
+
+- Check **Get Extensions**. Many popular tools moved there.
+- Re-install your paid add-ons from disk. They may need re-enabling after a major upgrade.
+- Check the add-on's page to see whether it supports your Blender version.
+
+For good starting tools, see [best Blender add-ons for beginners](/blog/best-blender-modeling-addons-for-beginners).
+
+---
+
+## FAQ
+
+**Are Blender add-ons gone?**
+No. Legacy add-ons still work. Extensions are a new, preferred way to distribute and install them.
+
+**Where do I find Loop Tools now?**
+Look in Preferences under Get Extensions. It moved there from the built-in add-ons list.
+
+**Do extensions cost money?**
+Extensions on the official platform are free. Paid add-ons are sold elsewhere and usually install from disk.
+
+**Do I need to be online to use extensions?**
+Only to browse, install and update them. Once installed, they work offline.
+
+---
+
+*Not sure which tools are worth your time? We can build you a short list around your projects. [Book a session →](https://blendertutoring.com/#packages)*
+`,
+  },
+  {
+    slug: "blender-vs-zbrush",
+    title: "Blender vs ZBrush: Which Is Better for Sculpting?",
+    description: "Blender is enough for most sculpting and free; ZBrush leads on very dense character work. Compare features, pipeline, price, and which to learn first.",
+    date: "2026-12-25",
+    content: `
+> **Quick answer:** For most people, **Blender is enough for sculpting**, it is free, and it also does modelling, UVs, rigging, animation and rendering in the same program. **ZBrush** is the specialist: it has long been the industry favourite for very dense sculpts and detailed characters. **Nomad Sculpt** is the sculpting app for tablets. If you are a beginner choosing one program to learn, pick Blender.
+
+"Blender vs ZBrush" is not really a fight, because they do different jobs. ZBrush is a sculpting application. Blender is a complete 3D package that includes sculpting. The right choice depends on what you make.
+
+---
+
+## The Short Comparison
+
+| | Blender | ZBrush |
+|---|---|---|
+| Price | Free and open source | Paid |
+| Main job | Everything: model, sculpt, UV, rig, animate, render | Sculpting and detail |
+| Heavy sculpts | Good, with limits on very dense meshes | Built for very high polygon counts |
+| Retopology and UVs | Built in, plus add-ons | Built-in tools, many people still finish elsewhere |
+| Rigging and animation | Yes | Limited |
+| Rendering | Cycles and Eevee | Basic, most people render elsewhere |
+| Learning curve | Big program, many menus | Unusual interface that takes time |
+
+---
+
+## What Blender Does Well
+
+Blender's sculpt mode has the brushes, masks and tools most work needs. Useful features include **Dyntopo** for adding detail as you go, **Multires** for sculpting at several resolution levels, **Voxel Remesh** for evening out topology and **Face Sets** for organising parts. The real advantage is that you never leave the program. Sculpt, retopologise, unwrap, bake and render in one place.
+
+For game assets this matters. A typical pipeline is sculpt high, retopologise low, bake the detail. See [Blender retopology](/blog/blender-retopology) and [normal map baking](/blog/blender-normal-map-baking). You can do all of it in Blender without moving files between programs.
+
+---
+
+## Where ZBrush Still Leads
+
+- **Very dense meshes.** ZBrush is generally regarded as handling extremely heavy sculpts more smoothly. Test any program on your own hardware.
+- **Character and creature detail.** Skin, pores, wrinkles and fine surface detail are traditionally done there.
+- **Industry habit.** Many character artists learned it first, so job listings and tutorials often assume it.
+
+None of this means you cannot reach professional results in Blender. It means ZBrush is worth considering if character sculpting is your main career goal.
+
+---
+
+## Where Does Nomad Sculpt Fit?
+
+Nomad Sculpt is a sculpting app for tablets and phones. It is a good way to sketch forms away from your desk, and it can export meshes to Blender. If a tablet is your main device, see [Blender on tablets](/blog/blender-on-tablets) too.
+
+---
+
+## Which Should You Learn?
+
+- **Beginner, wants one program:** Blender.
+- **Game artist on a budget:** Blender.
+- **Character artist aiming at film or AAA studios:** learn Blender first, then consider ZBrush when you know what you need.
+- **Sketching on an iPad:** Nomad Sculpt, alongside Blender.
+
+You can also mix them. Sculpt in ZBrush, export, and retopologise and bake in Blender. Many artists do exactly that.
+
+---
+
+## FAQ
+
+**Is Blender good enough for sculpting?**
+Yes, for most projects. Very dense, film-level sculpts are where dedicated tools pull ahead.
+
+**Can I use Blender and ZBrush together?**
+Yes. Export the sculpt as OBJ or FBX and continue in Blender for retopology, UVs and baking.
+
+**Is ZBrush worth paying for?**
+If you sculpt characters professionally, many people think so. If you are learning, start free with Blender and revisit later.
+
+**Which is easier to learn?**
+Blender has a more conventional interface, though it is a large program. ZBrush's interface is unusual and takes time to get used to.
+
+---
+
+*Want a sculpting-to-game-asset workflow set up for your own project? [Book a session →](https://blendertutoring.com/#packages)*
+`,
+  },
+  {
+    slug: "join-merge-combine-objects-blender",
+    title: "How to Join and Merge Objects in Blender (Ctrl+J, M)",
+    description: "Join, merge, combine and group objects in Blender: Ctrl+J, Merge by Distance, Boolean Union, parenting and collections. Fixes for when join does nothing.",
+    date: "2026-12-25",
+    content: `
+> **Quick answer:** To **join** objects in Blender, select them in Object Mode, make the one you want to keep the active (last-clicked) object and press **Ctrl+J**. To **merge** vertices, go into Edit Mode, select them and press **M**. To combine overlapping shapes cleanly, use a **Boolean Union**. To group objects without merging them, parent them to an Empty or put them in a collection.
+
+"Combine" means different things in Blender, and each meaning has its own tool. This guide separates them so you pick the right one.
+
+---
+
+## Join Objects (Ctrl+J)
+
+Joining turns several objects into one object.
+
+1. In **Object Mode**, select the objects.
+2. Click the one you want to be the **active** object last. It shows a lighter outline.
+3. Press **Ctrl+J**, or use **Object > Join**.
+
+What to know:
+
+- The joined object takes the **active object's origin**.
+- Materials from all objects end up on the new object.
+- Modifiers on the other objects are not carried over, so **apply any you want to keep first**.
+- Joining does **not** weld the surfaces together. Overlapping parts are still separate pieces of geometry inside one object.
+
+Join works between objects of the same type, such as mesh to mesh. If it does nothing, check that you are in Object Mode and that the objects are the same type.
+
+---
+
+## Merge Vertices (M)
+
+Merging welds vertices together inside one object.
+
+1. Enter **Edit Mode** with **Tab**.
+2. Select the vertices.
+3. Press **M** and choose an option:
+   - **At Center:** moves them to their average position.
+   - **At Cursor:** moves them to the 3D cursor.
+   - **Collapse:** merges each connected group to its own centre.
+   - **By Distance:** merges vertices that are closer than a threshold. This used to be called Remove Doubles.
+
+**By Distance** is the one you will use most. After you join two meshes that touch, select everything and run Merge by Distance to weld the seam.
+
+To connect two gaps with new faces rather than merging, select the two edge loops and use **Edge > Bridge Edge Loops**. For tidy results, see [good vs bad topology](/blog/good-vs-bad-topology).
+
+---
+
+## Combine Overlapping Shapes (Boolean Union)
+
+If two shapes overlap and you want one clean surface, with the hidden parts inside removed, use a **Boolean** modifier with the **Union** operation. It is not the same as joining. If it misbehaves, see [Boolean not working](/blog/blender-boolean-not-working). For when Booleans are a good idea, see [Booleans and topology](/blog/blender-booleans-topology).
+
+---
+
+## Group Objects Without Joining
+
+Sometimes you want things to move together and still be separate.
+
+- **Parenting:** select the children, then the parent last, and press **Ctrl+P > Object**. Moving the parent moves the children.
+- **Empty as a handle:** add an **Empty** (Add > Empty), then parent your objects to it.
+- **Collections:** select objects and press **M** in Object Mode to move them to a new collection. Collections organise the Outliner and let you hide or disable groups together.
+
+Parenting and collections keep each object editable on its own.
+
+---
+
+## Split A Joined Object Apart
+
+To go the other way, select the faces in Edit Mode and press **P**. You can separate by **Selection**, **By Material** or **By Loose Parts**.
+
+---
+
+## Quick Troubleshooting
+
+- **Ctrl+J does nothing:** you are in Edit Mode, nothing is selected, or the objects are different types.
+- **Wrong origin after joining:** the active object's origin was used. Set the origin where you want it, or join with the right object active.
+- **Seams or odd shading after joining:** run **Merge by Distance** and recalculate normals with **Shift+N**.
+- **Modifier effects vanished:** apply modifiers before joining.
+
+For the keys used here, see the [Blender shortcuts cheat sheet](/blog/blender-shortcuts-cheat-sheet).
+
+---
+
+## FAQ
+
+**What is the difference between join and merge in Blender?**
+Join combines separate objects into one object. Merge welds vertices together within a single object.
+
+**How do I combine two objects without losing either?**
+Parent them to an Empty or put them in a collection. Nothing is merged and each stays editable.
+
+**How do I weld two meshes together?**
+Join them with Ctrl+J, then in Edit Mode select the seam and use M > By Distance, or Bridge Edge Loops.
+
+**Why can't I join my objects?**
+Join needs Object Mode, a selection with an active object, and objects of the same type.
+
+---
+
+*Stuck on a modelling problem? Bring your file to a session and we will work through it. [Book a session →](https://blendertutoring.com/#packages)*
+`,
+  },
+  {
     slug: "blender-shortcuts-cheat-sheet",
     title: "Blender Shortcuts Cheat Sheet: 120 Hotkeys (Free PDF)",
     description: "A printable Blender shortcuts cheat sheet for 4.x and 5.x: 120 hotkeys for navigation, selecting, modeling, sculpting, UVs and animation, grouped by task.",

@@ -5,8 +5,43 @@
     <link>https://www.blendertutoring.com/blog</link>
     <description>Practical Blender guides for beginners and game artists.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://www.blendertutoring.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Is Blender Good for Game Development? An Honest Answer</title>
+      <link>https://www.blendertutoring.com/blog/is-blender-good-for-game-development</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/is-blender-good-for-game-development</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Yes, for most game art. What Blender does well, where studios still use Maya or Max, which skills to learn, and how to get assets into Unity, Unreal or Godot.</description>
+    </item>
+    <item>
+      <title>Blender Boolean Not Working? 7 Fixes That Work</title>
+      <link>https://www.blendertutoring.com/blog/blender-boolean-not-working</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-boolean-not-working</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Boolean modifier cutting nothing or leaving holes? Fix the operation, solver, normals, scale and modifier order. Plus quick fixes for bevel and mirror.</description>
+    </item>
+    <item>
+      <title>Blender Extensions vs Add-ons: What Changed in 4.2</title>
+      <link>https://www.blendertutoring.com/blog/blender-extensions-vs-addons</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-extensions-vs-addons</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Extensions and legacy add-ons explained: where to find them, how to install each, what happened to Loop Tools, and which to use. Plain-English guide.</description>
+    </item>
+    <item>
+      <title>Blender vs ZBrush: Which Is Better for Sculpting?</title>
+      <link>https://www.blendertutoring.com/blog/blender-vs-zbrush</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/blender-vs-zbrush</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Blender is enough for most sculpting and free; ZBrush leads on very dense character work. Compare features, pipeline, price, and which to learn first.</description>
+    </item>
+    <item>
+      <title>How to Join and Merge Objects in Blender (Ctrl+J, M)</title>
+      <link>https://www.blendertutoring.com/blog/join-merge-combine-objects-blender</link>
+      <guid isPermaLink="true">https://www.blendertutoring.com/blog/join-merge-combine-objects-blender</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Join, merge, combine and group objects in Blender: Ctrl+J, Merge by Distance, Boolean Union, parenting and collections. Fixes for when join does nothing.</description>
+    </item>
     <item>
       <title>Blender Shortcuts Cheat Sheet: 120 Hotkeys (Free PDF)</title>
       <link>https://www.blendertutoring.com/blog/blender-shortcuts-cheat-sheet</link>

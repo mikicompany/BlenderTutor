@@ -17,6 +17,11 @@
 - [All free tools and guides](https://www.blendertutoring.com/free)
 
 ## Guides
+- [Is Blender Good for Game Development? An Honest Answer](https://www.blendertutoring.com/blog/is-blender-good-for-game-development): Yes, for most game art. What Blender does well, where studios still use Maya or Max, which skills to learn, and how to get assets into Unity, Unreal or Godot.
+- [Blender Boolean Not Working? 7 Fixes That Work](https://www.blendertutoring.com/blog/blender-boolean-not-working): Boolean modifier cutting nothing or leaving holes? Fix the operation, solver, normals, scale and modifier order. Plus quick fixes for bevel and mirror.
+- [Blender Extensions vs Add-ons: What Changed in 4.2](https://www.blendertutoring.com/blog/blender-extensions-vs-addons): Extensions and legacy add-ons explained: where to find them, how to install each, what happened to Loop Tools, and which to use. Plain-English guide.
+- [Blender vs ZBrush: Which Is Better for Sculpting?](https://www.blendertutoring.com/blog/blender-vs-zbrush): Blender is enough for most sculpting and free; ZBrush leads on very dense character work. Compare features, pipeline, price, and which to learn first.
+- [How to Join and Merge Objects in Blender (Ctrl+J, M)](https://www.blendertutoring.com/blog/join-merge-combine-objects-blender): Join, merge, combine and group objects in Blender: Ctrl+J, Merge by Distance, Boolean Union, parenting and collections. Fixes for when join does nothing.
 - [Blender Shortcuts Cheat Sheet: 120 Hotkeys (Free PDF)](https://www.blendertutoring.com/blog/blender-shortcuts-cheat-sheet): A printable Blender shortcuts cheat sheet for 4.x and 5.x: 120 hotkeys for navigation, selecting, modeling, sculpting, UVs and animation, grouped by task.
 - [Blender Custom Normals: Fix Hard-Surface Shading](https://www.blendertutoring.com/blog/blender-custom-normals-weighted-normal): Blend normals across surfaces on game assets in Blender 4.1 and newer: Smooth by Angle, Weighted Normal, Data Transfer, and what to check before you export.
 - [DECALmachine in Blender: Is It Worth It for Game Art?](https://www.blendertutoring.com/blog/decalmachine-blender-guide): What DECALmachine does, where decals, trim sheets and baking fit a game-asset pipeline, and how to get similar detail in Blender without buying the add-on.
