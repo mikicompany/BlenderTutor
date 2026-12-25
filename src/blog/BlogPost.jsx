@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { posts } from "./posts"
 import { relatedPosts } from "./related"
+import { faqJsonLd } from "./faq"
 import Navbar from "../navbar/Navbar"
 import Footer from "../footer/Footer"
 import BlogCTA from "./BlogCTA"
@@ -424,6 +425,8 @@ const BlogPost = () => {
     "publisher": { "@type": "Organization", "name": "Blender Tutoring", "url": "https://www.blendertutoring.com" }
   }
 
+  const faqLd = faqJsonLd(post.content)
+
   return (
     <div className="relative w-full min-h-screen bg-black">
       <Helmet>
@@ -442,6 +445,7 @@ const BlogPost = () => {
         <meta name="twitter:description" content={post.description} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbs)}</script>
+        {faqLd && <script type="application/ld+json">{JSON.stringify(faqLd)}</script>}
       </Helmet>
       <BlogBackdrop />
       <Navbar />
