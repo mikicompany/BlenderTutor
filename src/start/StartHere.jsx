@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 import Navbar from "../navbar/Navbar"
 import Footer from "../footer/Footer"
 import { posts } from "../blog/posts"
-import { BOOKING_URL, BOOKING_LABEL } from "../lib/links"
+import { BOOKING_URL, BOOKING_LABEL, BOOKING_NOTE } from "../lib/links"
 import FreeCallIncludes from "../booking/FreeCallIncludes"
 
 // Pillar / hub page: organises the blog into a single learning path. It links
@@ -208,6 +208,7 @@ const StartHere = () => {
           >
             {BOOKING_LABEL} <ArrowRight size={18} />
           </a>
+          <p className="mt-3 max-w-md text-gray-300 text-xs leading-relaxed">{BOOKING_NOTE}</p>
         </div>
       </main>
 

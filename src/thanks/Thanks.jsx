@@ -33,6 +33,13 @@ const Thanks = () => {
       <main className="max-w-2xl mx-auto px-6 py-28">
         <p className="text-orange-400 text-xs font-semibold tracking-widest uppercase mb-3">Booked</p>
         <h1 className="text-4xl font-bold mb-4">You're booked. Here is what to bring.</h1>
+        <div className="mb-8 rounded-2xl border border-orange-400/50 bg-orange-400/[0.08] p-5">
+          <p className="text-orange-400 text-[11px] font-semibold tracking-widest uppercase mb-1.5">One more step</p>
+          <p className="font-semibold mb-1">Open your email and confirm your call</p>
+          <p className="text-sm text-gray-300 leading-relaxed">
+            Calendly has just emailed you a confirmation link. If you don't confirm, the call is cancelled. Check your spam folder if you can't see it.
+          </p>
+        </div>
         <p className="text-gray-300 leading-relaxed mb-8">
           You will get a calendar invite and an email from Calendly. To make the 15 minutes count:
         </p>

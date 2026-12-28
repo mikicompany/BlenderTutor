@@ -14,7 +14,7 @@ import Testimonials from "../testimonials/Testimonials";
 import FAQ from "../faq/FAQ";
 import Footer from "../footer/Footer";
 import FreeCallIncludes from "../booking/FreeCallIncludes";
-import { BOOKING_URL } from "../lib/links";
+import { BOOKING_URL, BOOKING_NOTE } from "../lib/links";
 
 // Shared by the hero buttons so the fixed navbar does not cover the heading
 // of whichever section is scrolled to.
@@ -309,6 +309,12 @@ const Home = () => {
               className="text-gray-300 text-xs mt-5"
             >
               15 minutes · No cost · No commitment
+            </motion.p>
+            <motion.p
+              variants={fadeInUp}
+              className="text-gray-300 text-xs mt-2 mx-auto max-w-md leading-relaxed"
+            >
+              {BOOKING_NOTE}
             </motion.p>
           </motion.div>
         </section>

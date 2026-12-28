@@ -1,6 +1,6 @@
 import React from "react";
 import { Check, ArrowRight } from "lucide-react";
-import { BOOKING_URL } from "../lib/links";
+import { BOOKING_URL, BOOKING_NOTE } from "../lib/links";
 
 // What the free 15-minute call actually includes, stated next to the booking
 // button rather than only inside the collapsed FAQ. The question visitors have
@@ -82,6 +82,9 @@ const FreeCallIncludes = ({ variant = "card" }) => {
         >
           Book a free 15-minute call <ArrowRight size={18} />
         </a>
+        <p className="mt-3 text-center text-gray-300 text-xs leading-relaxed">
+          {BOOKING_NOTE}
+        </p>
       </div>
     </section>
   );
