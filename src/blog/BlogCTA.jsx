@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
-import { BOOKING_URL, BOOKING_NOTE } from "../lib/links";
+import { BOOKING_URL } from "../lib/links";
 import FreeCallIncludes from "../booking/FreeCallIncludes";
 
 // A strong, consistent booking call-to-action at the foot of every article.
@@ -31,7 +31,6 @@ const BlogCTA = () => (
       Book a free call <ArrowRight size={18} />
     </a>
     <p className="mt-4 text-gray-500 text-xs">15 minutes · No cost · No commitment</p>
-    <p className="mt-2 mx-auto max-w-sm text-gray-300 text-xs leading-relaxed">{BOOKING_NOTE}</p>
   </aside>
 );
 

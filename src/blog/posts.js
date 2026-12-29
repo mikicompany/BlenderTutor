@@ -87,7 +87,7 @@ Basic modelling takes weeks. A full game-ready asset workflow takes a few months
 
 ---
 
-*Want a game-art learning plan built around your project and your engine? [Book a session →](https://blendertutoring.com/#packages)*
+*Want a game-art learning plan built around your project and your engine? [Book a session →](https://calendly.com/blendertutoring-info/30min)*
 `,
   },
   {
@@ -203,7 +203,7 @@ It is fast but it creates triangles and n-gons. Fine for hard-surface and game p
 
 ---
 
-*Stuck on a specific model? Send it over and we will fix it together. [Book a session →](https://blendertutoring.com/#packages)*
+*Stuck on a specific model? Send it over and we will fix it together. [Book a session →](https://calendly.com/blendertutoring-info/30min)*
 `,
   },
   {
@@ -305,7 +305,7 @@ Only to browse, install and update them. Once installed, they work offline.
 
 ---
 
-*Not sure which tools are worth your time? We can build you a short list around your projects. [Book a session →](https://blendertutoring.com/#packages)*
+*Not sure which tools are worth your time? We can build you a short list around your projects. [Book a session →](https://calendly.com/blendertutoring-info/30min)*
 `,
   },
   {
@@ -385,7 +385,7 @@ Blender has a more conventional interface, though it is a large program. ZBrush'
 
 ---
 
-*Want a sculpting-to-game-asset workflow set up for your own project? [Book a session →](https://blendertutoring.com/#packages)*
+*Want a sculpting-to-game-asset workflow set up for your own project? [Book a session →](https://calendly.com/blendertutoring-info/30min)*
 `,
   },
   {
@@ -488,7 +488,7 @@ Join needs Object Mode, a selection with an active object, and objects of the sa
 
 ---
 
-*Stuck on a modelling problem? Bring your file to a session and we will work through it. [Book a session →](https://blendertutoring.com/#packages)*
+*Stuck on a modelling problem? Bring your file to a session and we will work through it. [Book a session →](https://calendly.com/blendertutoring-info/30min)*
 `,
   },
   {
@@ -583,7 +583,7 @@ You do not need all ${shortcutCount()} shortcuts. You need the ten that match wh
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
 
-*Want someone to watch you work and point out the shortcuts you are missing? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will look at your real workflow.*
+*Want someone to watch you work and point out the shortcuts you are missing? [Book a free intro call](https://calendly.com/blendertutoring-info/30min), share your screen, and we will look at your real workflow.*
 `,
   },
   {
@@ -705,7 +705,7 @@ Normals are just directions, and shading is just how they blend. Mark the hard e
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
 
-*Shading still looks wrong and you cannot tell why? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will find the cause in your real file.*
+*Shading still looks wrong and you cannot tell why? [Book a free intro call](https://calendly.com/blendertutoring-info/30min), share your screen, and we will find the cause in your real file.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -827,7 +827,7 @@ Decals and trim sheets are what make a clean model read as a finished game asset
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
 
-*Want a second pair of eyes on your decals and trim sheet before you bake? [Book a free intro call](https://www.blendertutoring.com/#packages), share your screen, and we will look at the real file.*
+*Want a second pair of eyes on your decals and trim sheet before you bake? [Book a free intro call](https://calendly.com/blendertutoring-info/30min), share your screen, and we will look at the real file.*
 `,
   },
   {
@@ -917,7 +917,7 @@ Work through version, GPU, driver, OptiX and viewport settings in that order and
 
 **Read next:** [DLSS in Blender: What It Is and How to Enable It](/blog/dlss-in-blender), the full guide this checklist belongs to.
 
-*Stuck on a setting that will not appear, or not sure your hardware is pulling its weight? [Book a free intro call](https://www.blendertutoring.com/#packages) and share your screen, and we will find out what is blocking it.*
+*Stuck on a setting that will not appear, or not sure your hardware is pulling its weight? [Book a free intro call](https://calendly.com/blendertutoring-info/30min) and share your screen, and we will find out what is blocking it.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -1055,7 +1055,7 @@ New to Grease Pencil in general? Start with the [complete Grease Pencil guide](/
 
 ---
 
-*Line Art not behaving on your own prop, or want a turnaround sheet that looks great in your portfolio? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Most Line Art problems are one setting, and it's a five-minute fix with someone watching.*
+*Line Art not behaving on your own prop, or want a turnaround sheet that looks great in your portfolio? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Most Line Art problems are one setting, and it's a five-minute fix with someone watching.*
 `,
   },
   {
@@ -1123,7 +1123,7 @@ New to all of this? Start with the map: **[the three ideas that make Geometry No
 
 ---
 
-*Scatter looking fake and not sure which of the three inputs is the problem? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen, this is a five-minute fix with someone watching, and a long afternoon alone.*
+*Scatter looking fake and not sure which of the three inputs is the problem? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen, this is a five-minute fix with someone watching, and a long afternoon alone.*
 `,
   },
   {
@@ -1191,7 +1191,7 @@ If nodes are still new, read **[the three ideas that make Geometry Nodes click](
 
 ---
 
-*Not sure whether your problem is a one-click modifier or a nodes job? [Book a free intro call →](https://www.blendertutoring.com/#packages), describe what you're trying to build and I'll tell you the shortest path to it.*
+*Not sure whether your problem is a one-click modifier or a nodes job? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), describe what you're trying to build and I'll tell you the shortest path to it.*
 `,
   },
   {
@@ -1273,7 +1273,7 @@ Geometry Nodes and Python aren't a competition, they're a visual tool for *build
 
 **Read next:** [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [Blender Python scripting for beginners](/blog/blender-python-scripting-beginners)
 
-*Not sure which one your project actually needs? [Book a free intro call →](https://www.blendertutoring.com/#packages), show me what you're trying to build or automate, and we'll pick the right tool and set it up live.*
+*Not sure which one your project actually needs? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), show me what you're trying to build or automate, and we'll pick the right tool and set it up live.*
 
 **More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
@@ -1352,7 +1352,7 @@ The part most tutorials skip: getting it *out* clean. Engine-ready [export to Un
 
 The reason a finished scene beats a folder of loose assets is simple: it proves you can take something all the way. That's the whole point of the Portfolio Scene, not sixteen disconnected lessons, but one real project carried from blockout to a piece you're proud to submit, with the workflow to repeat it on your own.
 
-*Ready to build yours? [Start with a free intro call →](https://www.blendertutoring.com/#packages), bring an idea (or borrow one of ours) and we'll map your scene together. The full 16-session Portfolio Scene is [$679](https://www.blendertutoring.com/pay?item=scene).*
+*Ready to build yours? [Start with a free intro call →](https://calendly.com/blendertutoring-info/30min), bring an idea (or borrow one of ours) and we'll map your scene together. The full 16-session Portfolio Scene is [$679](https://www.blendertutoring.com/pay?item=scene).*
 
 **Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
 `,
@@ -1440,7 +1440,7 @@ Rigging is four moves, add an armature, build bones, parent with automatic weigh
 
 **Read next:** [Weight Painting in Blender: Why Your Rig Deforms Badly](/blog/blender-rig-deforms-badly) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners)
 
-*Rig fighting you, bones that won't bind, or a character that melts when you pose it? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Rigging is one of those things that clicks fast with someone watching the exact spot it goes wrong.*
+*Rig fighting you, bones that won't bind, or a character that melts when you pose it? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Rigging is one of those things that clicks fast with someone watching the exact spot it goes wrong.*
 `,
   },
   {
@@ -1471,7 +1471,7 @@ If you're not sure where to start, the [order to learn Blender in](/blog/blender
 
 ---
 
-*Want feedback on what you're building, or a clear path past tutorial hell? [Book a free intro call →](https://www.blendertutoring.com/#packages), bring your project and we'll work on it together, live. One focused session beats a dozen more tutorials.*
+*Want feedback on what you're building, or a clear path past tutorial hell? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), bring your project and we'll work on it together, live. One focused session beats a dozen more tutorials.*
 `,
   },
   {
@@ -1528,7 +1528,7 @@ for i in range(10):
 
 Run it and a row of cubes appears. That's the whole magic: **\`import bpy\`** gives you Blender, and a normal Python \`for\` loop does in one go what would be 10 manual clicks. Change \`range(10)\` to \`range(100)\` and you've built something no one wants to place by hand.
 
-> **Stuck on an error you can't read, or not sure how to turn your repetitive task into a script?** That's a perfect thing to bring to a 1-on-1, we'll write it together on your actual file. [Book a free call →](https://www.blendertutoring.com/#packages)
+> **Stuck on an error you can't read, or not sure how to turn your repetitive task into a script?** That's a perfect thing to bring to a 1-on-1, we'll write it together on your actual file. [Book a free call →](https://calendly.com/blendertutoring-info/30min)
 
 ---
 
@@ -1642,7 +1642,7 @@ You don't learn Blender's Python by memorizing an API, you learn it by doing thi
 
 **Read next:** [Blender Geometry Nodes: The Three Ideas That Make It Click](/blog/blender-geometry-nodes-explained). The other half of "build it with rules, not by hand." · [Blender MCP in 2026](/blog/blender-mcp-what-setup-guides-leave-out), letting an AI drive this same Python layer.
 
-*Want to turn your most annoying repetitive task into a script that just works? [Book a free intro call →](https://www.blendertutoring.com/#packages), bring the task and your file, and we'll write (and explain) the script live.*
+*Want to turn your most annoying repetitive task into a script that just works? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), bring the task and your file, and we'll write (and explain) the script live.*
 
 **More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
@@ -1745,7 +1745,7 @@ Four nodes, and you've made something you could never place by hand, that update
 
 **Read next:** [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [How long does it take to learn Blender?](/blog/how-long-to-learn-blender)
 
-*Staring at a node tree that won't do what you want? [Book a free intro call →](https://www.blendertutoring.com/#packages), we'll build a setup together in your own file, live, and the mental model will finally stick.*
+*Staring at a node tree that won't do what you want? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), we'll build a setup together in your own file, live, and the mental model will finally stick.*
 `,
   },
   {
@@ -1842,7 +1842,7 @@ Scattering is the "hello world." *Control*, density masks, per-instance fields, 
 
 **Read next:** [Geometry Nodes for beginners](/blog/geometry-nodes-for-beginners) · [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained)
 
-*Want someone to look at your node tree and show you the two nodes you're missing? [Book a free intro call →](https://www.blendertutoring.com/#packages), we'll untangle it live in your own scene.*
+*Want someone to look at your node tree and show you the two nodes you're missing? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), we'll untangle it live in your own scene.*
 `,
   },
   {
@@ -1949,7 +1949,7 @@ Loop it (Repeat), let it evolve (Simulation), let your shader read it (named att
 
 **Read next:** [Geometry Nodes, intermediate](/blog/geometry-nodes-intermediate) · [The three ideas that make Geometry Nodes click](/blog/blender-geometry-nodes-explained) · [What a game-art portfolio actually needs](/blog/game-art-portfolio-what-studios-want)
 
-*Trying to build a procedural tool and hitting a wall? [Book a free intro call →](https://www.blendertutoring.com/#packages), bring your node tree and we'll get it working, and fast, together.*
+*Trying to build a procedural tool and hitting a wall? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), bring your node tree and we'll get it working, and fast, together.*
 `,
   },
   {
@@ -1985,7 +1985,7 @@ The single most useful thing about Multi-User, if you're learning, is this: a tu
 - **Pair modeling.** Two artists split a scene, one blocks out, one details, without emailing .blend files back and forth.
 - **Reviews in context.** An art lead drops in, nudges a camera, flags a problem, leaves.
 
-It turns "here's a video, good luck" into "watch, then you try, right here." That's also exactly how a [good 1-on-1 session](https://www.blendertutoring.com/#packages) works, more on that below.
+It turns "here's a video, good luck" into "watch, then you try, right here." That's also exactly how a [good 1-on-1 session](https://calendly.com/blendertutoring-info/30min) works, more on that below.
 
 ---
 
@@ -2016,7 +2016,7 @@ The replication engine covers the core of a scene, but it isn't 100% of Blender.
 
 So treat it as **collaborative modeling, layout and look-dev:** which is most of the work, and don't expect a full physics sim to replicate frame-perfectly. When in doubt, the [official docs](https://slumber.gitlab.io/multi-user/) list current support, and the add-on is actively developed.
 
-> **Want to try collaborating in your own scene without wrestling a router?** On a [free intro call](https://www.blendertutoring.com/#packages) we can screen-share or jump into a Multi-User session together. I'll show you the exact setup and we'll fix something real in your file, live.
+> **Want to try collaborating in your own scene without wrestling a router?** On a [free intro call](https://calendly.com/blendertutoring-info/30min) we can screen-share or jump into a Multi-User session together. I'll show you the exact setup and we'll fix something real in your file, live.
 
 ---
 
@@ -2056,7 +2056,7 @@ Multi-User turns Blender from a single-player tool into a shared workshop. The a
 
 **Read next:** [Everything Good in Blender 5.3](/blog/whats-new-blender-5-3). The release that made the viewport faster and prettier, which makes live collaboration feel even better.
 
-*Stuck getting Multi-User to connect, or want someone to walk your scene with you in real time? [Book a free intro call →](https://www.blendertutoring.com/#packages), we'll get you set up and fix something real together, live in your file.*
+*Stuck getting Multi-User to connect, or want someone to walk your scene with you in real time? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), we'll get you set up and fix something real together, live in your file.*
 
 **Keep reading:** [What a Game Art Portfolio Actually Needs in 2026](/blog/game-art-portfolio-what-studios-want) · [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple)
 `,
@@ -2146,7 +2146,7 @@ And the official word lives on the [Blender 5.3 release page](https://www.blende
 
 For most people: **yes.** It's free, the viewport improvements alone are worth it, and nothing here breaks your normal workflow. If you rely on specific add-ons, give them a day to catch up with the Vulkan and API changes before switching your production machine, but for learning and personal projects, grab it and go play with splats.
 
-New to all this and not sure where to start with the firehose of features? [Book a free 15-minute call →](https://www.blendertutoring.com/#packages) and I'll help you figure out which parts of 5.3 actually matter for what *you* want to make.
+New to all this and not sure where to start with the firehose of features? [Book a free 15-minute call →](https://calendly.com/blendertutoring-info/30min) and I'll help you figure out which parts of 5.3 actually matter for what *you* want to make.
 `,
   },
   {
@@ -2242,7 +2242,7 @@ Before you call a deforming/subdividing model done:
 
 Good topology is quads that flow with the form, even spacing, and poles kept out of trouble, and its reward is a model that subdivides, bends, shades and unwraps without a fight. Bad topology is tris, n-gons and poles sitting exactly where they'll cause pinching. But don't turn it into a religion: a static prop plays by looser rules than a character's face. Learn the rules, then learn where they stop applying, that judgment is what separates clean modelling from cargo-cult modelling.
 
-Want someone to look over your mesh and point out exactly where the flow goes wrong? [Book a free 15-minute call →](https://www.blendertutoring.com/#packages) and we'll go through it together.
+Want someone to look over your mesh and point out exactly where the flow goes wrong? [Book a free 15-minute call →](https://calendly.com/blendertutoring-info/30min) and we'll go through it together.
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 
@@ -2307,7 +2307,7 @@ A full 3D suite running natively on a tablet is still rare air. Pulling it off w
 
 And the honest caveats: **thermals and sustained performance**, how heavy a scene a tablet can really handle, battery life, and whether a touch-first UI can match a keyboard-and-mouse power user. These are the hard problems the team is working through, and why it isn't out yet.
 
-[Book a free 15-minute call →](https://www.blendertutoring.com/#packages) if you want help picking hardware that'll actually run Blender well today.
+[Book a free 15-minute call →](https://calendly.com/blendertutoring-info/30min) if you want help picking hardware that'll actually run Blender well today.
 
 ---
 
@@ -2396,7 +2396,7 @@ Be a little patient with the hype, results depend on your GPU, driver and scene.
 
 Honest caveat: the migration took longer than planned, early experimental builds were rougher and sometimes *slower*, and extremely heavy meshes were a weak spot for a while. By 5.3 it's solid enough to be the default, but on older hardware or flaky drivers, keep the OpenGL fallback in your back pocket.
 
-[Book a free 15-minute call →](https://www.blendertutoring.com/#packages) if your viewport feels sluggish and you want a second pair of eyes on your setup.
+[Book a free 15-minute call →](https://calendly.com/blendertutoring-info/30min) if your viewport feels sluggish and you want a second pair of eyes on your setup.
 
 ---
 
@@ -2485,7 +2485,7 @@ A sheet that's a joy to use shares a few traits:
 
 Spend your effort here. A well-planned sheet pays itself back across every asset that uses it.
 
-**Stuck planning your first sheet?** [Book a free 15-minute call →](https://www.blendertutoring.com/#packages), bring a wall or prop and we'll map out the strips together.
+**Stuck planning your first sheet?** [Book a free 15-minute call →](https://calendly.com/blendertutoring-info/30min), bring a wall or prop and we'll map out the strips together.
 
 ---
 
@@ -2605,7 +2605,7 @@ For a game or environment artist, this opens up things that used to cost hours:
 
 The honest caveat up front: a splat is a **look**, not geometry you can rig, retopologise or collide against. Treat it as a photoreal layer in your scene, not a replacement for clean modelling, which, incidentally, is still the skill that makes everything else work. Splats are only one of the headline additions this release; see [everything new in Blender 5.3](/blog/whats-new-blender-5-3).
 
-> **Not sure where splats fit in your pipeline, or stuck getting a capture to import clean?** That's exactly the kind of thing a quick 1-on-1 sorts in minutes instead of an afternoon of trial and error. Bring your scene and we'll work it out live. [Book a free call →](https://www.blendertutoring.com/#packages)
+> **Not sure where splats fit in your pipeline, or stuck getting a capture to import clean?** That's exactly the kind of thing a quick 1-on-1 sorts in minutes instead of an afternoon of trial and error. Bring your scene and we'll work it out live. [Book a free call →](https://calendly.com/blendertutoring-info/30min)
 
 ---
 
@@ -2685,7 +2685,7 @@ Capture a steady video or lots of overlapping photos, then train it with a captu
 
 Gaussian splatting is the first time "capture a real place and render it live, photoreal" is a native, one-import job in Blender. It won't replace clean modelling, a splat is a gorgeous *look*, not geometry you can build on, but as a way to drop real-world realism behind your work, nothing else is close. If you're on **Blender 5.3**, grab a free splat scene, import it, and orbit it once. You'll immediately see where it fits in your own projects.
 
-And if you want a hand wiring it into a real scene, lighting your own models to sit believably inside a captured environment is the genuinely tricky part, that's exactly what a [free call](https://www.blendertutoring.com/#packages) is for.
+And if you want a hand wiring it into a real scene, lighting your own models to sit believably inside a captured environment is the genuinely tricky part, that's exactly what a [free call](https://calendly.com/blendertutoring-info/30min) is for.
 
 ---
 
@@ -2727,7 +2727,7 @@ With Ucupaint, each part of the look is its own layer:
 
 Want less rust? Drop that layer's opacity. Move the scratches somewhere else? Repaint just the scratch mask. Nothing you do to one layer touches the others. This is **non-destructive** texturing, and it's the single biggest reason to use the add-on, it turns texturing from a nerve-wracking one-shot into something you can actually iterate on.
 
-> **Stuck on your own model's textures?** Bring your .blend to a free 15-minute screen-share and we'll set up a clean UV-to-texture workflow live, no pitch, no commitment. [Book a free call →](https://www.blendertutoring.com/#packages)
+> **Stuck on your own model's textures?** Bring your .blend to a free 15-minute screen-share and we'll set up a clean UV-to-texture workflow live, no pitch, no commitment. [Book a free call →](https://calendly.com/blendertutoring-info/30min)
 
 ---
 
@@ -2803,7 +2803,7 @@ Texture painting has long been Blender's weakest link, the one place artists sti
 
 **Read next:** [How to Bake a Normal Map in Blender](/blog/blender-normal-map-baking). Ucupaint can paint and bake normals; here's the baking fundamentals that make the results behave.
 
-*Texturing is where a lot of beginners stall out. [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen, we'll set up a clean UV-to-texture workflow on your own model, Ucupaint included.*
+*Texturing is where a lot of beginners stall out. [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen, we'll set up a clean UV-to-texture workflow on your own model, Ucupaint included.*
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
@@ -2959,7 +2959,7 @@ Grease Pencil turns Blender into a genuine 2D animation studio, one where your d
 
 **Read next:** [How to Edit Video in Blender with the VSE](/blog/video-editing-in-blender). Once you've animated your drawings, here's how to cut them together and export a finished video, all inside Blender.
 
-*Want to learn 2D animation in Blender properly, with someone watching your screen? [Book a free intro call →](https://www.blendertutoring.com/#packages) and we'll map out a plan that fits what you want to make.*
+*Want to learn 2D animation in Blender properly, with someone watching your screen? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and we'll map out a plan that fits what you want to make.*
 `,
   },
   {
@@ -3090,7 +3090,7 @@ Blender's Video Sequence Editor won't replace a dedicated pro NLE for a feature 
 
 **Read next:** [Cycles vs EEVEE: Which Blender Render Engine Should You Use?](/blog/cycles-vs-eevee). Before you edit an animation, you have to render it; here's how to pick the engine that gets you there fastest.
 
-*Rendering shots and not sure how to stitch them into something watchable? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen, we'll walk through your edit and export settings together, start to finish.*
+*Rendering shots and not sure how to stitch them into something watchable? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen, we'll walk through your edit and export settings together, start to finish.*
 
 **Keep reading:** [The BlenderTutoring Video Tutorial Selection](/blog/blendertutoring-video-tutorial-selection) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners)
 `,
@@ -3138,7 +3138,7 @@ DLSS Ray Reconstruction gives you a **clean, responsive, near-final preview in r
 
 It's the same job as the [fixes for a noisy render](/blog/blender-render-noisy-fix), but applied continuously and interactively instead of after the fact.
 
-> **Setting up Cycles, your GPU, or a denoiser and it won't behave?** That's the kind of thing a quick 1-on-1 untangles in minutes instead of an afternoon of forum threads, bring your scene and we'll sort it live. [Book a free call →](https://www.blendertutoring.com/#packages)
+> **Setting up Cycles, your GPU, or a denoiser and it won't behave?** That's the kind of thing a quick 1-on-1 untangles in minutes instead of an afternoon of forum threads, bring your scene and we'll sort it live. [Book a free call →](https://calendly.com/blendertutoring-info/30min)
 
 ---
 
@@ -3228,7 +3228,7 @@ And if you're not on NVIDIA? You're not missing the whole game, good lighting, c
 
 **Read next:** [Why Your Blender Render Is Noisy, and How to Fix It](/blog/blender-render-noisy-fix). Denoisers are half the story; this is the other half, for when your *final* render still comes out grainy.
 
-*Setting up Blender and not sure your hardware or settings are pulling their weight? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen, we'll get your viewport fast and your renders clean, whatever GPU you're on.*
+*Setting up Blender and not sure your hardware or settings are pulling their weight? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen, we'll get your viewport fast and your renders clean, whatever GPU you're on.*
 
 **Troubleshooting:** [DLSS missing or not working? Here is the checklist](/blog/blender-dlss-not-working).
 `,
@@ -3342,7 +3342,7 @@ Give it something beautiful to refract, and the material almost makes itself.
 
 **Read next:** [How to Make Water in Blender](/blog/how-to-make-water-blender). The same transmit-and-reflect idea, applied to oceans and still water, with the Ocean modifier for the waves.
 
-*Want to build glass (or water, or a gem) live and actually understand why each slider does what it does? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Materials and lighting click fast with someone walking you through the logic once.*
+*Want to build glass (or water, or a gem) live and actually understand why each slider does what it does? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Materials and lighting click fast with someone walking you through the logic once.*
 `,
   },
   {
@@ -3444,7 +3444,7 @@ It is the same lesson as every good procedural material: striking results come f
 
 **Read next:** [Why Your Blender Render Is Noisy, and How to Fix It](/blog/blender-render-noisy-fix). Transmissive water and caustics are exactly where grain shows up, and this is how to clear it.
 
-*Want to build an ocean (or a calm pool) live and actually understand the nodes? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Materials and lighting click fast with someone walking you through the logic once, water is a great place to start.*
+*Want to build an ocean (or a calm pool) live and actually understand the nodes? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Materials and lighting click fast with someone walking you through the logic once, water is a great place to start.*
 `,
   },
   {
@@ -3549,7 +3549,7 @@ If you are torn, decide by your *next* project and your feelings about trust. Th
 
 **Read next:** [Blender to Unity: Export Without the Scale and Rotation Mess](/blog/blender-to-unity-export). The settings that make your Blender models drop into an engine upright and correctly sized, every time.
 
-*Making game art in Blender and want it engine-ready for Godot or Unity? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach the Blender side of the pipeline, clean meshes, bakes and exports that just work, whichever engine you land on.*
+*Making game art in Blender and want it engine-ready for Godot or Unity? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach the Blender side of the pipeline, clean meshes, bakes and exports that just work, whichever engine you land on.*
 `,
   },
   {
@@ -3642,7 +3642,7 @@ The engine was never going to make your game good. Your art and your ideas do th
 
 **Read next:** [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple). Why the Blender-to-Unreal pipeline is the most powerful all-free setup in 3D, and the gotchas nobody warns you about.
 
-*Making game art in Blender and not sure it is engine-ready? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach the Blender side of the game pipeline, clean meshes, bakes and exports that drop into Godot or Unreal without a fight.*
+*Making game art in Blender and not sure it is engine-ready? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach the Blender side of the game pipeline, clean meshes, bakes and exports that drop into Godot or Unreal without a fight.*
 `,
   },
   {
@@ -3728,7 +3728,7 @@ Simple on purpose is not a limitation. It is the fastest road to actually being 
 
 **Read next:** [What to Do After the Blender Donut](/blog/life-beyond-the-donut). More ways to escape tutorial hell and start building work that is genuinely yours.
 
-*Want a nudge in the right direction, or feedback on your first low-poly scene? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach Blender one-to-one, and a beginner with a clear, finishable project moves faster than almost anything else.*
+*Want a nudge in the right direction, or feedback on your first low-poly scene? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach Blender one-to-one, and a beginner with a clear, finishable project moves faster than almost anything else.*
 `,
   },
   {
@@ -3816,7 +3816,7 @@ The intimidating part was never the modelling. It was not knowing the sequence. 
 
 **Read next:** [Blender Booleans Wreck Your Topology](/blog/blender-booleans-topology). The one hard-surface habit that quietly ruins models, and how to cut clean instead.
 
-*Want someone to look over your first hard-surface model before the bad habits set in? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach Blender one-to-one, and hard-surface workflow, booleans, bevels, edge control, is the kind of thing one focused session makes permanent.*
+*Want someone to look over your first hard-surface model before the bad habits set in? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach Blender one-to-one, and hard-surface workflow, booleans, bevels, edge control, is the kind of thing one focused session makes permanent.*
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
@@ -3919,7 +3919,7 @@ The real mistake is spending months agonising over the choice instead of learnin
 
 **Read next:** [Blender for Maya Users: Look and Feel Like Maya](/blog/blender-for-maya-users). If you're coming from Maya, the free theme and workflow kit that make the switch feel like home.
 
-*Trying to decide, or already switching and want a human to shortcut the awkward first weeks? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I teach Blender one-to-one and work with Maya artists making the jump all the time, one session saves a lot of lonely trial and error.*
+*Trying to decide, or already switching and want a human to shortcut the awkward first weeks? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach Blender one-to-one and work with Maya artists making the jump all the time, one session saves a lot of lonely trial and error.*
 
 **Free tool:** [Theme Maker](/blender-theme-maker/). Make a Blender theme that looks the way you want, live in your browser, then install the .xml.
 `,
@@ -4012,7 +4012,7 @@ The colour was never really the problem, and neither were the keys. But if a fam
 
 **Read next:** [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners). The handful of keys worth burning into your hands first, whichever keymap you land on.
 
-*Making the jump from Maya and want a human to smooth the first few weeks? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. I work with artists switching from Maya constantly, a single session on the theme, the keymap, navigation and which Blender habits are actually worth keeping saves a lot of lonely fighting with the defaults.*
+*Making the jump from Maya and want a human to smooth the first few weeks? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I work with artists switching from Maya constantly, a single session on the theme, the keymap, navigation and which Blender habits are actually worth keeping saves a lot of lonely fighting with the defaults.*
 
 **Free tool:** [Theme Maker](/blender-theme-maker/). Make a Blender theme that looks the way you want, live in your browser, then install the .xml.
 `,
@@ -4110,7 +4110,7 @@ So the mental model is simple. A boolean is not a finished surface; it is a *ver
 
 **Read next:** [Retopology in Blender: Turning a Sculpt Into a Usable Mesh](/blog/blender-retopology). The clean-topology step that turns a fast boolean blockout into a mesh that bakes and deforms without a fight.
 
-*Fighting pinched, blotchy booleans and not sure whether to clean them or start over? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Boolean cleanup and edge flow are exactly the kind of thing that takes one session to make permanent sense of, and weeks to piece together from forum threads.*
+*Fighting pinched, blotchy booleans and not sure whether to clean them or start over? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Boolean cleanup and edge flow are exactly the kind of thing that takes one session to make permanent sense of, and weeks to piece together from forum threads.*
 `,
   },
   {
@@ -4204,7 +4204,7 @@ Once that clicks, the melting cube stops being frustrating and becomes obvious, 
 
 **Read next:** [Retopology in Blender: Turning a Sculpt Into a Usable Mesh](/blog/blender-retopology). The step after a subdivided high-poly, where it becomes a mesh an engine can run.
 
-*Hard-surface modelling and your edges keep melting or pinching? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Support loops and edge flow are the kind of thing that takes one session to make permanent sense of, and a long time to piece together from forum threads.*
+*Hard-surface modelling and your edges keep melting or pinching? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Support loops and edge flow are the kind of thing that takes one session to make permanent sense of, and a long time to piece together from forum threads.*
 `,
   },
 
@@ -4322,7 +4322,7 @@ So retopology is the moment a sculpt stops being a nice image and becomes an ass
 
 **Read next:** [Blender Normal Map Baking: Why Yours Comes Out Wrong](/blog/blender-normal-map-baking). The step straight after retopo, where the sculpt's detail gets projected back onto your clean mesh.
 
-*Staring at a sculpt and not sure where the loops should go? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring it. Edge flow is one of those things that takes ten minutes to grasp with someone drawing it on your own model, and a long time to guess at alone.*
+*Staring at a sculpt and not sure where the loops should go? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring it. Edge flow is one of those things that takes ten minutes to grasp with someone drawing it on your own model, and a long time to guess at alone.*
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
 `,
@@ -4437,7 +4437,7 @@ So it is a discipline of consistency rather than quality. You are not making any
 
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners). Texel density is set on the UVs, so this is the layer directly underneath it.
 
-*Building a scene where the pieces do not quite sit together and you cannot say why? [Book a free intro call →](https://www.blendertutoring.com/#packages). Texel density is one of those things that is obvious the moment someone points at the checker on your screen, and invisible until they do.*
+*Building a scene where the pieces do not quite sit together and you cannot say why? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min). Texel density is one of those things that is obvious the moment someone points at the checker on your screen, and invisible until they do.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -4548,7 +4548,7 @@ It is the same relationship Blender has with [Unreal Engine](/blog/blender-and-u
 
 **Read next:** [Blender Normal Map Baking: Why Yours Comes Out Wrong](/blog/blender-normal-map-baking). The textures that *do* cross to Unity are only as good as the bake that made them.
 
-*Setting up a Blender-to-Unity pipeline for a real project? [Book a free intro call →](https://www.blendertutoring.com/#packages). Getting the export and import settings right once, together, saves the week of "why is everything sideways" that most people spend learning it the hard way.*
+*Setting up a Blender-to-Unity pipeline for a real project? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min). Getting the export and import settings right once, together, saves the week of "why is everything sideways" that most people spend learning it the hard way.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -4676,7 +4676,7 @@ Get it right and you have the core move of all game art: the detail of a sculpt,
 
 **Read next:** [Quads vs Triangles in Blender: What Actually Matters](/blog/quads-vs-triangles-blender). Because the low-poly you bake onto is only as good as its topology, and this is where that starts.
 
-*Baking a specific asset and it will not come clean? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring both meshes. Ninety per cent of bad bakes are one of the five above, and they are far faster to spot with someone looking at your ray distance and your node tree with you.*
+*Baking a specific asset and it will not come clean? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring both meshes. Ninety per cent of bad bakes are one of the five above, and they are far faster to spot with someone looking at your ray distance and your node tree with you.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -4834,7 +4834,7 @@ Most "what's new" coverage is written for generalists. Narrowing it to this site
 
 **Read next:** [Should You Upgrade to Blender 5.2 LTS?](/blog/blender-5-2-lts-upgrade). The other half of this question. Your files are fine; your addons are the risk.
 
-*Want a hand getting a 5.x feature into your actual workflow rather than reading about it? [Book a free intro call →](https://www.blendertutoring.com/#packages). Geometry Nodes closures in particular are much faster to learn with someone walking you through a real setup.*
+*Want a hand getting a 5.x feature into your actual workflow rather than reading about it? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min). Geometry Nodes closures in particular are much faster to learn with someone walking you through a real setup.*
 `,
   },
 
@@ -5030,7 +5030,7 @@ Everything else is detail, and the detail is much easier to pick up once somethi
 
 **Read next:** [How Long Does It Take to Learn Blender From Scratch?](/blog/how-long-to-learn-blender). The realistic timeline for the months after these thirty days, with what "good" looks like at each stage.
 
-*Stuck somewhere specific, or want the thirty days compressed? [Book a free intro call →](https://www.blendertutoring.com/#packages). An hour with someone watching your screen tends to clear up what a month of tutorials could not.*
+*Stuck somewhere specific, or want the thirty days compressed? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min). An hour with someone watching your screen tends to clear up what a month of tutorials could not.*
 
 **Stuck on a term?** The [Blender glossary](/glossary) explains the jargon in plain English.
 
@@ -5159,7 +5159,7 @@ Read the symptom first. The colour on the screen has already told you which of t
 
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners). If the answer turned out to be the UVs, this is the part that takes actual skill rather than a click.
 
-*Stuck on one that is not on this list? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. Nearly every texture problem is findable in a couple of minutes once someone else is looking at the node tree with you.*
+*Stuck on one that is not on this list? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Nearly every texture problem is findable in a couple of minutes once someone else is looking at the node tree with you.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -5258,7 +5258,7 @@ Check the wireframe.
 
 **Read next:** [Quads vs Triangles in Blender: What Actually Matters](/blog/quads-vs-triangles-blender). The general rule this is a specific case of, including where triangles are completely fine.
 
-*Working out whether an asset is worth rebuilding? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring it. Deciding what to keep and what to redo is most of what the job actually is.*
+*Working out whether an asset is worth rebuilding? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring it. Deciding what to keep and what to redo is most of what the job actually is.*
 
 **More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
@@ -5376,7 +5376,7 @@ So the useful habit is not memorising a setup. It is knowing which parts are loa
 
 **Read next:** [Connecting GPT-6 Astra to Blender](/blog/connect-gpt-astra-to-blender). The same bridge from the other end, with a worked example and where it stops being useful.
 
-*Setting this up for real work and want a second opinion on where to draw the line? [Book a free intro call →](https://www.blendertutoring.com/#packages), this is a reasonable thing to think about carefully rather than discover later.*
+*Setting this up for real work and want a second opinion on where to draw the line? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), this is a reasonable thing to think about carefully rather than discover later.*
 
 **More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
@@ -5543,7 +5543,7 @@ Two ideas it helps to have straight before part 1: **[Geometry Nodes vs Modifier
 
 **Read next:** [What to Make After the Blender Donut Tutorial](/blog/life-beyond-the-donut). The same problem in a different place, and the same fix.
 
-*Geometry nodes refusing to click? [Book a free intro call →](https://www.blendertutoring.com/#packages) and share your screen. This is one of the topics where half an hour with someone watching saves a month of guessing.*
+*Geometry nodes refusing to click? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. This is one of the topics where half an hour with someone watching saves a month of guessing.*
 `,
   },
 
@@ -5681,7 +5681,7 @@ Understand that, and the next time an asset arrives sideways you will know which
 
 **Read next:** [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple). The wider picture of the pairing, and what else does not survive the trip.
 
-*Pipeline fighting you? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file. Export problems are usually a two-minute fix once somebody can see your settings.*
+*Pipeline fighting you? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring the file. Export problems are usually a two-minute fix once somebody can see your settings.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -5822,7 +5822,7 @@ And note that none of this is about your final render being slow, [that is a dif
 
 **Read next:** [Cycles vs EEVEE: Which Blender Render Engine Should You Use?](/blog/cycles-vs-eevee). The engine choice drives what your viewport costs to draw in the first place.
 
-*If Blender is unusable on your machine and you cannot work out why, [book a free intro call →](https://www.blendertutoring.com/#packages) and open the file while we talk. It is usually visible in about a minute.*
+*If Blender is unusable on your machine and you cannot work out why, [book a free intro call →](https://calendly.com/blendertutoring-info/30min) and open the file while we talk. It is usually visible in about a minute.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -5969,7 +5969,7 @@ Once you see the problem that way, the six fixes stop being a list to memorise a
 
 **Read next:** [Why Your Blender Materials Look Like Plastic](/blog/blender-materials-look-like-plastic). For when the shading is correct and the surface still does not convince.
 
-*Stuck on one that will not clear? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file. Shading bugs are usually a two-minute diagnosis with the mesh in front of us, and an afternoon alone.*
+*Stuck on one that will not clear? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring the file. Shading bugs are usually a two-minute diagnosis with the mesh in front of us, and an afternoon alone.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -6128,7 +6128,7 @@ Which is why the fix is so often upstream of the brush. The rig is not refusing 
 
 **Read next:** [Quads vs Triangles in Blender: What Actually Matters](/blog/quads-vs-triangles-blender). The topology half of this, and why joints are the one place the rule is real.
 
-*Rig fighting you? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file, deformation problems are much faster to diagnose with the mesh in front of us.*
+*Rig fighting you? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring the file, deformation problems are much faster to diagnose with the mesh in front of us.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -6249,7 +6249,7 @@ Uniform roughness, half-metallic plastic, albedo with shadows painted in: none o
 
 **Read next:** [Why Your Blender Render Looks Flat](/blog/blender-render-looks-flat). The other half of why a technically fine model still does not read as real.
 
-*Materials still not landing? [Book a free intro call →](https://www.blendertutoring.com/#packages) and bring the file.*
+*Materials still not landing? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring the file.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -6367,7 +6367,7 @@ That portfolio is less fun to make than five original hero renders. It is also t
 
 **Read next:** [What to Make After the Blender Donut](/blog/life-beyond-the-donut). If you are at the stage of picking your first real portfolio piece.
 
-*Want an honest review of what you have so far? [Book a free intro call →](https://www.blendertutoring.com/#packages), portfolio feedback is most of what mentoring actually is.*
+*Want an honest review of what you have so far? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), portfolio feedback is most of what mentoring actually is.*
 
 **Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
 `,
@@ -6478,7 +6478,7 @@ Topology is not a tidiness contest. It is a set of decisions about what the mesh
 
 **Read next:** [Good Topology vs Bad Topology in Blender](/blog/good-vs-bad-topology). The bigger picture around this rule: edge flow, poles, density, and when bad topology is genuinely fine (grab the free [topology cheat sheet](/blog/good-vs-bad-topology#get-the-guide) while you're there).
 
-*Not sure whether your topology will survive rigging? [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+*Not sure whether your topology will survive rigging? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [Retopology in Blender: Turning a Sculpt Into a Usable Mesh](/blog/blender-retopology)
 `,
@@ -6599,7 +6599,7 @@ If your portfolio pieces look flat, the model is probably not the problem. [Whic
 
 **Read next:** [Why Your Blender Render Is Noisy](/blog/blender-render-noisy-fix). The other thing that quietly ruins an otherwise finished image.
 
-*Want someone to look at your actual lighting setup? [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+*Want someone to look at your actual lighting setup? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -6713,7 +6713,7 @@ If you are still deciding whether to be in Cycles at all, [that is a different q
 
 **Read next:** [Cycles vs EEVEE: Which Should You Use?](/blog/cycles-vs-eevee). Half of all noise problems are solved by not using a path tracer for that shot in the first place.
 
-*Renders still grainy after all that? [Book a free intro call →](https://www.blendertutoring.com/#packages) and we will look at the actual scene.*
+*Renders still grainy after all that? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and we will look at the actual scene.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
 `,
@@ -6814,7 +6814,7 @@ What will actually slow you down is not the version number. [It is the gap betwe
 
 **Read next:** [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple). If you are upgrading because of pipeline work, this is the other half of it.
 
-*Still deciding what to learn first? [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+*Still deciding what to learn first? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 `,
   },
 
@@ -6928,7 +6928,7 @@ Learn to model properly. Then let the robot make your forty crates.
 
 **Read next:** [Connecting GPT-6 Astra to Blender](/blog/connect-gpt-astra-to-blender). The other half of AI in Blender, where the model drives your actual scene instead of handing you a mesh.
 
-*Knowing which shortcuts are safe takes someone who has shipped. [Book a free intro call →](https://www.blendertutoring.com/#packages)*
+*Knowing which shortcuts are safe takes someone who has shipped. [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 
 **More on AI and Blender:** [Blender and AI tools hub](/blender-ai-tools)
 `,
@@ -7072,7 +7072,7 @@ If you are early enough that modelling itself is still hard, this is a distracti
 
 **Read next:** [Blender and Unreal Engine: The Happy Couple](/blog/blender-and-unreal-the-happy-couple). Once a file is clean and consistently named, getting it into an engine stops being painful.
 
-*Automating chores is easy. Knowing which chores matter takes someone who has shipped. [Book a free intro call →](https://blendertutoring.com/#packages)*
+*Automating chores is easy. Knowing which chores matter takes someone who has shipped. [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [Text-to-3D in Blender: What AI Can and Can't Model Yet](/blog/text-to-3d-blender-ai) · [Blender Python Scripting for Beginners](/blog/blender-python-scripting-beginners)
 
@@ -7331,7 +7331,7 @@ But knowing that Unreal is waiting changes how you learn Blender. You start cari
 
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners). The skill that matters most once your models start leaving Blender.
 
-*Want to build toward a real-time portfolio piece rather than another tutorial file? [Book a free intro call →](https://blendertutoring.com/#packages)*
+*Want to build toward a real-time portfolio piece rather than another tutorial file? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [Blender FBX Export: Fixing Wrong Scale and Rotation](/blog/blender-fbx-export-scale-rotation) · [Blender to Unity: Export Without the Scale and Rotation Mess](/blog/blender-to-unity-export)
     `
@@ -7425,7 +7425,7 @@ That's the kind of thing that's genuinely hard to diagnose from a tutorial, beca
 
 **Read next:** [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners). Because a great render of a badly textured model is still a badly textured model.
 
-*Rendering something and can't tell why it looks off? [Book a free intro call →](https://blendertutoring.com/#packages)*
+*Rendering something and can't tell why it looks off? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
     `
   },
   {
@@ -7616,7 +7616,7 @@ That's a five-minute conversation and a months-long frustration, depending on wh
 
 **Read next:** [Trim Sheets in Blender](/blog/trim-sheets-in-blender). Once unwrapping clicks, this is the technique that lets one texture dress a whole environment, and [Cycles vs EEVEE](/blog/cycles-vs-eevee), where the render engine decides how your textures actually look.
 
-*Stuck on your own model rather than a tutorial's? [Book a free intro call →](https://blendertutoring.com/#packages)*
+*Stuck on your own model rather than a tutorial's? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
     `
   },
   {
@@ -7723,7 +7723,7 @@ That feedback gap is exactly why we do one-on-one mentoring: you build **your ow
 
 **Read next:** two walls most people hit right after the donut, [UV Unwrapping, Without the Panic](/blog/uv-unwrapping-blender-beginners) and [Cycles vs EEVEE](/blog/cycles-vs-eevee). And if you're wondering how long all this takes, [here's an honest breakdown](/blog/how-long-to-learn-blender).
 
-*Finished your donut and want a clear path to work you're proud of? [Book a free intro call →](https://blendertutoring.com/#packages)*
+*Finished your donut and want a clear path to work you're proud of? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
 
 **Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
     `
@@ -7847,7 +7847,7 @@ Working with someone experienced, even for a handful of sessions, can cut months
 
 ---
 
-*That's exactly what I offer at BlenderTutoring. If you want to learn faster with someone guiding you through it, [book a session →](https://blendertutoring.com/#packages)*
+*That's exactly what I offer at BlenderTutoring. If you want to learn faster with someone guiding you through it, [book a session →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [Best Free Blender Tutorials (2026): Which to Actually Watch](/blog/best-free-blender-tutorials) · [What to Do After the Blender Donut: Escape Tutorial Hell](/blog/life-beyond-the-donut)
 
@@ -7997,7 +7997,7 @@ Don't install everything at once. Follow this order:
 
 ---
 
-*Want to learn Blender faster with someone guiding you through it? [Book a 1-on-1 session →](https://blendertutoring.com/#packages)*
+*Want to learn Blender faster with someone guiding you through it? [Book a 1-on-1 session →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [The Most Important Blender Keyboard Shortcuts for Beginners](/blog/blender-keyboard-shortcuts-beginners) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [Retopology in Blender: Turning a Sculpt Into a Usable Mesh](/blog/blender-retopology)
     `
@@ -8150,7 +8150,7 @@ Bookmark this page, it works as a cheat sheet you can pull up whenever you forge
 
 ---
 
-*Learning Blender and want to move faster? [Book a 1-on-1 tutoring session →](https://blendertutoring.com/#packages)*
+*Learning Blender and want to move faster? [Book a 1-on-1 tutoring session →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners) · [10 Blender Modeling Addons Every Beginner Should Know](/blog/best-blender-modeling-addons-for-beginners)
 
@@ -8291,7 +8291,7 @@ You can follow 50 tutorials perfectly and still be building bad habits, topology
 
 **Read next:** [What to Make After the Blender Donut Tutorial](/blog/life-beyond-the-donut). What to do once the tutorials stop being enough.
 
-*Want feedback on your actual work instead of just following along? [Book a session →](https://blendertutoring.com/#packages)*
+*Want feedback on your actual work instead of just following along? [Book a session →](https://calendly.com/blendertutoring-info/30min)*
 
 **Keep reading:** [How Long Does It Take to Learn Blender? Honest Timeline](/blog/how-long-to-learn-blender)
 

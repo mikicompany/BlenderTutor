@@ -12,9 +12,3 @@ export const BOOKING_URL = "https://calendly.com/blendertutoring-info/30min"
 // Shared by every booking button so the wording stays consistent — and says
 // "free", which is the part that makes people click.
 export const BOOKING_LABEL = "Book a free call"
-
-// Shown next to every booking button and on /thanks. Calendly emails a confirm
-// link after booking; an unconfirmed call is cancelled. One string, so the
-// wording cannot drift between pages.
-export const BOOKING_NOTE =
-  "Check your email after booking and click Calendly's confirm link. Unconfirmed calls are cancelled."

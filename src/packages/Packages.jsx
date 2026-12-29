@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Target, Gift } from "lucide-react"; // npm install lucide-react
-import { BOOKING_URL, BOOKING_NOTE } from "../lib/links";
+import { BOOKING_URL } from "../lib/links";
 import { CURRENCIES, loadRates, formatConverted } from "../lib/currency";
 import PackageQuiz from "./PackageQuiz";
 
@@ -255,10 +255,6 @@ const Packages = () => {
             );
           })}
         </div>
-
-        <p className="mt-6 text-center text-gray-300 text-xs leading-relaxed">
-          {BOOKING_NOTE}
-        </p>
 
         {/* Referral — the one discount worth running for a 1:1 service: it
             rewards an existing student for bringing a new one, so it is paid

@@ -23,6 +23,15 @@ import { IMG_FORMATS } from "./image-formats"
 // 70–80% smaller than the JPEG), wrap it in a <picture> so modern browsers
 // fetch the small version and older ones fall back to the original <img>.
 const mdComponents = {
+  // Booking links inside articles go straight to Calendly. Open them in a new
+  // tab so the reader does not lose the article; the delegated click listener
+  // in booking/useBookingTracking.js still counts them.
+  a({ node, href = "", children, ...props }) {
+    if (/^https?:\/\/calendly\.com\//.test(href)) {
+      return <a href={href} target="_blank" rel="noreferrer" {...props}>{children}</a>
+    }
+    return <a href={href} {...props}>{children}</a>
+  },
   // Wide tables scroll inside their own box instead of pushing the whole page
   // sideways on a phone.
   table({ node, ...props }) {

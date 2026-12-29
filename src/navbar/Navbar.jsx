@@ -74,7 +74,7 @@ const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="fixed top-0 left-0 w-full z-[60] bg-[#0f1011]/80 backdrop-blur-md flex justify-between px-6 md:px-20 py-4 items-center h-[60px] border-b border-white/5"
+        className="fixed top-0 left-0 w-full z-[60] bg-[#0f1011]/80 backdrop-blur-md flex justify-between px-4 sm:px-6 md:px-20 py-4 items-center h-[60px] border-b border-white/5"
       >
         {/* A div, not an h1: this is the site logo and appears on every
             page, so as a heading it competed with each page's real h1 and
@@ -86,10 +86,10 @@ const Navbar = () => {
               alt="Blender Logo"
               className="w-6 h-6"
             />
-            <span className="flex items-baseline" style={{ fontSize: "20px" }}>
+            <span className="flex items-baseline whitespace-nowrap text-base min-[400px]:text-xl">
               <span
                 className="mr-[1px]"
-                style={{ fontFamily: "'space grotesk', serif", fontWeight: 700, fontSize: "20px", color: "#F37D16" }}
+                style={{ fontFamily: "'space grotesk', serif", fontWeight: 700, color: "#F37D16" }}
               >
                 B
               </span>
@@ -126,14 +126,14 @@ const Navbar = () => {
           )}
         </div>
 
-        <div className="lg:hidden flex items-center gap-4 relative z-[70]">
+        <div className="lg:hidden flex items-center gap-2 sm:gap-4 relative z-[70]">
           {/* Was a bare <button> with no link, so tapping it did nothing. */}
           {!hideBookingCta && (
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noreferrer"
-              className="cta-sheen px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer text-black md:flex hidden items-center"
+              className="cta-sheen px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer text-black flex items-center whitespace-nowrap"
               style={{ backgroundColor: "#F37D16" }}
             >
               Free call
