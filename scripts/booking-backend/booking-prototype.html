@@ -1,0 +1,472 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;font-size:14px}</style></head><body>
+<title>Booking system prototype</title>
+<meta name="claude:search" content="Clickable prototype of a self-hosted booking system for a free 15-minute call. Pick a time as a visitor, confirm from a fake inbox, then manage bookings and set the weekly schedule as the owner. Includes a time-travel control to see unconfirmed bookings expire. Similar to Calendly or Cal.com, using demo data only.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky demo bar on top (clock + time travel), three tabs below: Visitor, Inbox, Admin. Dark-first, orange accent from the real site. */
+:root{--bg:#f6f5f3;--panel:#ffffff;--panel2:#efedea;--line:#d9d6d1;--fg:#17171a;--muted:#5d5d66;--accent:#d9640a;--on-accent:#ffffff;--good:#17803d;--warn:#8a6500;--bad:#b42318;--chip-bg:#ece9e4;--font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090a;--panel:#131315;--panel2:#1b1b1e;--line:#2c2c31;--fg:#f4f4f5;--muted:#a1a1aa;--accent:#f37d16;--on-accent:#0b0b0c;--good:#4ade80;--warn:#facc15;--bad:#f87171;--chip-bg:#232327;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09090a;--panel:#131315;--panel2:#1b1b1e;--line:#2c2c31;--fg:#f4f4f5;--muted:#a1a1aa;--accent:#f37d16;--on-accent:#0b0b0c;--good:#4ade80;--warn:#facc15;--bad:#f87171;--chip-bg:#232327;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;padding-block:16px 60px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:20px}h3{font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.banner{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.banner b{color:var(--accent)}
+.clock{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.clock .now{font-variant-numeric:tabular-nums;font-weight:700;margin-right:auto;min-width:0}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:12px}
+.mini:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font-weight:700;color:var(--muted);display:flex;gap:6px;align-items:center}
+.tab[aria-selected=true]{color:var(--fg);border-color:var(--accent)}
+.badge{background:var(--accent);color:var(--on-accent);border-radius:99px;font-size:11px;padding:1px 7px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.stack>*,.split>*{min-width:0}.card{min-width:0;overflow-wrap:anywhere}.chips{min-width:0;max-width:100%}
+.muted{color:var(--muted)}.small{font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--fg);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:4px;scroll-snap-type:x proximity}
+.day{flex:0 0 auto;min-width:62px;text-align:center;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 6px;font-size:12px;color:var(--muted)}
+.day b{display:block;font-size:18px;color:var(--fg)}
+.day[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.slot{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:11px 0;font-weight:700;font-variant-numeric:tabular-nums}
+.slot:hover{border-color:var(--accent)}
+.slot[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+label.f{display:block;font-size:12px;color:var(--muted)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--fg)}
+.nextav{display:grid;gap:2px;width:100%;text-align:left;background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid var(--accent);border-radius:14px;padding:14px 16px;color:var(--fg)}
+.nextav b{font-size:19px}.nextav .go{color:var(--accent);font-weight:700;font-size:14px}
+.orline{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--muted);font-size:12px}.orline::before,.orline::after{content:"";flex:1;border-top:1px solid var(--line)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mini.nav{min-width:44px;min-height:40px;font-size:16px}.mini:disabled{opacity:.35;cursor:not-allowed}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mgrid .h{font-size:11px;color:var(--muted);text-align:center}
+.mday{min-height:58px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:2px}
+.mday small{font-size:10px;font-weight:500}.mday em{font-style:normal;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.mday[aria-pressed=true] em{color:var(--on-accent)}
+.mday.avail{background:var(--panel2);border-color:var(--line);color:var(--fg)}
+.mday.avail small{color:var(--accent)}
+.mday.avail:hover{border-color:var(--accent)}
+.mday:disabled{opacity:.4;cursor:default}
+.mday.today{box-shadow:inset 0 0 0 2px var(--muted)}
+.mday[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mday[aria-pressed=true] small{color:var(--on-accent)}
+.part{margin-top:12px}.part .eyebrow{margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:6px 10px;font-size:12px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:700}
+.sum{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.bar2{background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:8px 12px;display:flex;gap:6px;align-items:center;overflow-wrap:anywhere}
+.browser .bar2{border:0;border-bottom:1px solid var(--line);border-radius:0}
+.sitepg .sn{background:#0f1011;color:#fff;padding:14px 18px;font-weight:700}.sitepg .sn b{color:#f37d16}
+.sitepg .sb{padding:22px 18px;display:grid;gap:12px}
+.calbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.cl{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:12px;text-decoration:none}
+.cl:hover{border-color:var(--accent)}
+.paper .cl{border:1px solid #ccc;background:#fff;color:#111;margin:0}
+.paper .calbs{margin:12px 0}
+label.f textarea{display:block;width:100%;margin-top:5px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--fg);resize:vertical;min-height:72px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:12px;padding:12px 14px;font-size:14px}
+.err{color:var(--bad);font-size:13px}
+.split{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
+.mail{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.mail[aria-current=true]{border-color:var(--accent)}
+.mail .s{font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.paper{background:#fff;color:#111;border-radius:10px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.paper .h{background:#0f1011;color:#fff;padding:14px 20px;font-weight:700}.paper .h b{color:#f37d16}
+.paper .p{padding:20px;font-size:15px}
+.paper .b{display:inline-block;background:#f37d16;color:#000;font-weight:700;padding:12px 20px;border-radius:8px;border:0;font-size:15px;margin:10px 0}
+.paper .l{color:#666;font-size:12px;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+.row{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
+.status{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px}
+.s-unconfirmed{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.s-confirmed{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.s-cancelled,.s-expired{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.day-row{display:grid;grid-template-columns:minmax(120px,140px) minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.day-row:first-child{border-top:0}
+.win{display:flex;gap:6px;align-items:center;margin:0 0 6px;flex-wrap:wrap}
+.win input[type=time]{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px;color:var(--fg)}
+.pv{display:grid;grid-template-columns:minmax(80px,100px) minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.pv .t{display:flex;flex-wrap:wrap;gap:4px}
+.pv .t span{background:var(--chip-bg);border-radius:6px;padding:1px 7px;font-variant-numeric:tabular-nums;font-size:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:340px}
+.cal button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:7px 0;font-size:12px}
+.cal button[aria-pressed=true]{background:var(--bad);color:#fff;border-color:var(--bad)}
+.cal button:disabled{opacity:.3}
+.cal .h{font-size:11px;color:var(--muted);text-align:center}
+table.map{width:100%;border-collapse:collapse;font-size:13px}
+table.map td,table.map th{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+code{background:var(--chip-bg);border-radius:5px;padding:1px 5px;font-size:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div class="wrap">
+ <div class="bar">
+  <div class="banner"><span><b>Prototype.</b> Demo data in your browser only. No real emails or calendars are used.</span><button class="mini" id="reset">Reset demo</button></div>
+  <div class="clock"><span class="now" id="clock"></span><span class="small muted">Time travel</span>
+   <button class="mini" data-tt="30">+30 min</button><button class="mini" data-tt="60">+1 h</button><button class="mini" data-tt="120">+2 h</button><button class="mini" data-tt="1440">+1 day</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="visitor">1 · Visitor</button><button class="tab" role="tab" data-tab="inbox">2 · Inbox <span class="badge" id="ibadge" hidden>0</span></button><button class="tab" role="tab" data-tab="admin">3 · Admin</button></div>
+ </div>
+ <main id="view" style="padding-top:16px"></main>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='bk-proto-v1';
+var DOWS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var VTZ=['auto','Europe/Dublin','Europe/Madrid','America/New_York','Asia/Tokyo','Australia/Sydney'];
+function defSettings(){var W=[['08:00','11:00'],['20:00','23:00']];return {tz:'America/Los_Angeles',weekly:{0:[],1:W,2:W,3:W,4:W,5:W,6:[]},callMin:15,stepMin:30,bufferMin:0,noticeH:24,horizonD:28,confirmH:2};}
+function fresh(){return {v:1,offset:0,settings:defSettings(),blocked:[],busy:[],bookings:[],emails:[],n:0};}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var j=JSON.parse(r);if(j&&j.v===1)return j;}}catch(e){}return fresh();}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function now(){return Date.now()+S.offset;}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function $(s,r){return (r||document).querySelector(s);}
+
+// ── time maths (same rules as the planned Apps Script) ──
+function parts(ms,tz){var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms));var o={};p.forEach(function(x){o[x.type]=x.value;});return o;}
+function tzOff(ms,tz){var o=parts(ms,tz);return Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second)-Math.floor(ms/1000)*1000;}
+function localToUtc(ymd,hm,tz){var p=ymd.split('-'),t=hm.split(':');var g=Date.UTC(+p[0],+p[1]-1,+p[2],+t[0],+t[1]);var off=tzOff(g,tz);var u=g-off;var off2=tzOff(u,tz);if(off2!==off)u=g-off2;return u;}
+function pad(n){return (n<10?'0':'')+n;}
+function ymdIn(ms,tz){var o=parts(ms,tz);return o.year+'-'+o.month+'-'+o.day;}
+function addDays(ymd,n){var p=ymd.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function dow(ymd){var p=ymd.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay();}
+function hm(ms,tz){var o=parts(ms,tz);return o.hour+':'+o.minute;}
+function dayLabel(ms,tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short'}).format(new Date(ms));}
+function when(ms,tz){return dayLabel(ms,tz)+', '+hm(ms,tz)+' ('+tz+')';}
+function vtz(){return V.tz==='auto'?Intl.DateTimeFormat().resolvedOptions().timeZone:V.tz;}
+
+// ── the "calendar": manual busy blocks + held bookings ──
+function busyList(){var b=S.busy.map(function(x){return {start:x.start,end:x.end};});S.bookings.forEach(function(k){if(k.status==='unconfirmed'||k.status==='confirmed')b.push({start:k.start,end:k.end});});return b;}
+function computeSlots(){
+  var s=S.settings,n=now(),earliest=n+s.noticeH*3600000,latest=n+s.horizonD*86400000;
+  var busy=busyList(),buf=s.bufferMin*60000,len=s.callMin*60000,step=s.stepMin*60000;
+  var today=ymdIn(n,s.tz),out=[];
+  for(var i=0;i<=s.horizonD+1;i++){
+    var ymd=addDays(today,i);if(S.blocked.indexOf(ymd)>=0)continue;
+    var wins=s.weekly[dow(ymd)]||[];
+    for(var w=0;w<wins.length;w++){
+      var from=localToUtc(ymd,wins[w][0],s.tz),to=localToUtc(ymd,wins[w][1],s.tz);
+      for(var t=from;t+len<=to;t+=step){
+        if(t<earliest||t>latest)continue;
+        var clash=false;for(var b=0;b<busy.length;b++){if(t<busy[b].end+buf&&t+len>busy[b].start-buf){clash=true;break;}}
+        if(!clash)out.push(t);
+      }
+    }
+  }
+  return out;
+}
+
+
+function meet(b){return 'https://meet.google.com/demo-'+String(b.id).toLowerCase();}
+function icsStamp(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
+function gcalUrl(b){return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Free call with Blender Tutoring')+'&dates='+icsStamp(b.start)+'/'+icsStamp(b.end)+'&details='+encodeURIComponent('Free '+S.settings.callMin+'-minute intro call. Join: '+meet(b))+'&location='+encodeURIComponent(meet(b));}
+function outlookUrl(b){return 'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+encodeURIComponent('Free call with Blender Tutoring')+'&startdt='+encodeURIComponent(new Date(b.start).toISOString())+'&enddt='+encodeURIComponent(new Date(b.end).toISOString())+'&body='+encodeURIComponent('Join: '+meet(b))+'&location='+encodeURIComponent(meet(b));}
+function icsText(b){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Blender Tutoring//Booking//EN','BEGIN:VEVENT','UID:'+b.id+'@blendertutoring.com','DTSTAMP:'+icsStamp(now()),'DTSTART:'+icsStamp(b.start),'DTEND:'+icsStamp(b.end),'SUMMARY:Free call with Blender Tutoring','DESCRIPTION:Free '+S.settings.callMin+'-minute intro call. Join: '+meet(b),'LOCATION:'+meet(b),'URL:'+meet(b),'END:VEVENT','END:VCALENDAR'].join('\r\n');}
+function calBtns(b){return '<div class="calbs"><span class="small muted" style="color:inherit;opacity:.75">Add to calendar</span><a class="cl" target="_blank" rel="noopener" href="'+esc(gcalUrl(b))+'">Google</a><a class="cl" target="_blank" rel="noopener" href="'+esc(outlookUrl(b))+'">Outlook</a><button class="cl" type="button" data-ics="'+b.id+'">Apple / .ics file</button></div>';}
+function dlIcs(b){try{var bl=new Blob([icsText(b)],{type:'text/calendar'});var u=URL.createObjectURL(bl);var a=document.createElement('a');a.href=u;a.download='blender-tutoring-call.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}catch(e){}}
+function mailLink(email){var d=String(email).split('@')[1]||'';d=d.toLowerCase();if(/^(gmail|googlemail)\.com$/.test(d))return {n:'Gmail',u:'https://mail.google.com/'};if(/^(outlook|hotmail|live|msn)\.com$/.test(d))return {n:'Outlook',u:'https://outlook.live.com/mail/'};if(/^yahoo\./.test(d))return {n:'Yahoo Mail',u:'https://mail.yahoo.com/'};if(/^(icloud|me)\.com$/.test(d))return {n:'iCloud Mail',u:'https://www.icloud.com/mail'};return null;}
+var ME_KEY='bk-proto-me';
+function loadMe(){try{var j=JSON.parse(localStorage.getItem(ME_KEY));if(j&&typeof j==='object')return {name:String(j.name||''),email:String(j.email||''),note:''};}catch(e){}return {name:'',email:'',note:''};}
+function saveMe(n,e){try{localStorage.setItem(ME_KEY,JSON.stringify({name:n,email:e}));}catch(x){}}
+
+// ── emails ──
+function shell(inner){return '<div class="paper"><div class="h"><b>B</b>lender Tutoring.com</div><div class="p">'+inner+'</div></div>';}
+function pushMail(b,kind,subject,inner){S.emails.unshift({id:'m'+(++S.n),kind:kind,bid:b.id,subject:subject,at:now(),read:false,html:shell(inner),token:b.token});}
+function first(b){return esc(b.name.split(' ')[0]);}
+function changeLink(b){return '<br><span style="color:#666;font-size:12px">Need a different time? </span><button class="l" data-act="change" data-t="'+b.token+'">Change it</button>';}
+function sendConfirmMail(b){var w=when(b.start,b.vtz);pushMail(b,'confirm','Confirm your free call: '+w,'Hi '+first(b)+',<br><br>Thanks for booking a free 15-minute call.<br><br><b>'+esc(w)+'</b>'+(b.notes?'<br><span style="color:#555">Your note: <i>'+esc(b.notes)+'</i></span>':'')+'<br><br>Please confirm within <b>'+hoursText(S.settings.confirmH)+'</b>, or the call is cancelled and the time goes back on offer.<br><button class="b" data-act="confirm" data-t="'+b.token+'">Yes, confirm my call</button>'+changeLink(b)+'<br><span style="color:#666;font-size:12px">Can\'t make it? </span><button class="l" data-act="cancel" data-t="'+b.token+'">Cancel this booking</button>');}
+function sendBookedMail(b){var w=when(b.start,b.vtz);pushMail(b,'booked',"You're booked: "+w,'Hi '+first(b)+",<br><br>You're confirmed. A calendar invite from Google Calendar is on its way too.<br><br><b>"+esc(w)+'</b><br>'+S.settings.callMin+' minutes on Google Meet<br><span class="b" style="cursor:default">Join the Meet (demo link)</span>'+calBtns(b)+'<br>To make the '+S.settings.callMin+' minutes count: have your .blend file or a screenshot ready, and think of one thing you want to be able to do in three months.'+changeLink(b)+'<br><span style="color:#666;font-size:12px">Need to cancel? </span><button class="l" data-act="cancel" data-t="'+b.token+'">Cancel this booking</button>');}
+function sendMovedMail(b){var w=when(b.start,b.vtz);pushMail(b,'moved','Your call was moved: '+w,'Hi '+first(b)+',<br><br>Done. Your call is now:<br><br><b>'+esc(w)+'</b>'+(b.status==='confirmed'?calBtns(b)+'<br>Your calendar invite has been updated.':'<br><br>Please still confirm it within the original window.<br><button class="b" data-act="confirm" data-t="'+b.token+'">Yes, confirm my call</button>')+changeLink(b));}
+function sendExpiredMail(b){var w=when(b.start,b.vtz);pushMail(b,'expired','Your call was cancelled (not confirmed)','Hi '+first(b)+",<br><br>We didn't get a confirmation for "+esc(w)+', so we cancelled it and released the time.<br><br>Still want to talk? You can pick a new time any time.<br><span class="b" style="cursor:default">Book again</span>');}
+function sendHostCancelMail(b){var w=when(b.start,b.vtz);pushMail(b,'hostcancel','Your call has been cancelled','Hi '+first(b)+',<br><br>Sorry, your call on '+esc(w)+' has been cancelled.<br><br>You can pick a new time any time.');}
+function sendReminderMail(b){var w=when(b.start,b.vtz);pushMail(b,'reminder','Reminder: your free call '+w,'Hi '+first(b)+',<br><br>A quick reminder of your call.<br><br><b>'+esc(w)+'</b>');}
+function hoursText(h){if(h<1)return Math.round(h*60)+' minutes';var n=Math.round(h*10)/10;return n+(n===1?' hour':' hours');}
+
+// ── booking engine ──
+function book(f){
+  if(f.website)return {ok:true};
+  var name=String(f.name||'').replace(/\s+/g,' ').trim(),email=String(f.email||'').trim().toLowerCase();
+  if(name.length<2||name.length>80||!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email))return {ok:false,error:'invalid'};
+  var n=now();
+  var recent=S.bookings.filter(function(b){return b.email===email&&n-b.created<86400000;});
+  if(recent.length>=3)return {ok:false,error:'rate'};
+  if(computeSlots().indexOf(f.start)<0)return {ok:false,error:'slot_taken'};
+  var b={id:'B'+(++S.n),token:Math.random().toString(16).slice(2,10)+Math.random().toString(16).slice(2,10),created:n,start:f.start,end:f.start+S.settings.callMin*60000,name:name,email:email,vtz:f.tz,status:'unconfirmed',confirmBy:n+S.settings.confirmH*3600000,reminder:false,note:'',notes:String(f.notes||'').trim().slice(0,600)};
+  S.bookings.push(b);sendConfirmMail(b);save();return {ok:true,b:b};
+}
+function byToken(t){for(var i=0;i<S.bookings.length;i++)if(S.bookings[i].token===t)return S.bookings[i];return null;}
+function doConfirm(b){b.status='confirmed';b.confirmedAt=now();sendBookedMail(b);}
+function reschedule(t,start){var b=byToken(t);if(!b)return {ok:false,error:'notfound'};if(b.status!=='confirmed'&&b.status!=='unconfirmed')return {ok:false,error:'closed'};var st=b.status;b.status='moving';var open=computeSlots().indexOf(start)>=0;b.status=st;if(!open)return {ok:false,error:'slot_taken'};if(!b.movedFrom)b.movedFrom=b.start;b.start=start;b.end=start+S.settings.callMin*60000;b.reminder=false;sendMovedMail(b);save();return {ok:true,b:b};}
+function confirmToken(t){
+  var b=byToken(t);if(!b)return {title:'Link not recognised',body:'This confirm link is not valid.',path:'/book/confirm',t:t};
+  var w=when(b.start,b.vtz);
+  if(b.status==='confirmed')return {title:'Already confirmed',body:"You're all set for "+w+'.',path:'/book/confirm',t:t,b:b};
+  if(b.status!=='unconfirmed')return {title:'This time was released',body:'The booking for '+w+' was cancelled, so it is no longer held. You can pick a new time.',path:'/book/confirm',t:t};
+  if(now()>b.confirmBy){expire(b);save();return {title:'This time was released',body:'The confirmation window passed, so the time went back on offer.',path:'/book/confirm',t:t};}
+  doConfirm(b);save();return {title:"You're booked",body:w+'. A confirmation email and calendar invite are on their way.',path:'/book/confirm',t:t,b:b};
+}
+function cancelToken(t){
+  var b=byToken(t);if(!b)return {title:'Link not recognised',body:'This cancel link is not valid.',path:'/book/cancel',t:t};
+  if(b.status==='cancelled'||b.status==='expired')return {title:'Already cancelled',body:'This booking is already cancelled.',path:'/book/cancel',t:t};
+  b.status='cancelled';b.cancelReason='visitor';save();return {title:'Booking cancelled',body:'Your call has been cancelled. You can book another time whenever you like.',path:'/book/cancel',t:t};
+}
+function expire(b){b.status='expired';b.cancelReason='not confirmed in time';sendExpiredMail(b);}
+function tick(){
+  var n=now(),ch=false;
+  S.bookings.forEach(function(b){
+    if(b.status==='unconfirmed'&&n>b.confirmBy){expire(b);ch=true;}
+    else if(b.status==='confirmed'&&!b.reminder){var u=b.start-n;if(u>0&&u<=86400000){sendReminderMail(b);b.reminder=true;ch=true;}}
+  });
+  if(ch)save();return ch;
+}
+
+// ── UI state ──
+var V={tz:'auto',day:null,slot:null,step:1,off:0,h24:!/AM|PM/i.test(new Intl.DateTimeFormat(undefined,{hour:'numeric'}).format(new Date())),form:loadMe(),err:'',last:null,change:null,alts:[],moved:false};
+var tab='visitor',openMail=null,linkResult=null;
+function unread(){return S.emails.filter(function(m){return !m.read;}).length;}
+function setTab(t){tab=t;render();}
+
+function renderVisitor(){
+  var tz=vtz(),slots=computeSlots(),s=S.settings;
+  var html='<div class="stack" style="max-width:640px;margin:0 auto">';
+  var cb=V.change?byToken(V.change):null;if(V.change&&!cb){V.change=null;}
+  if(cb)html+='<div class="bar2" style="border-radius:10px"><span>🔒</span> blendertutoring.com/book/change?t='+esc(cb.token.slice(0,6))+'…</div>';
+  html+='<div><div class="eyebrow">Free · '+s.callMin+' minutes</div><h1 style="font-size:30px;margin:6px 0">'+(cb?'Change your time':'Book your free intro call')+'</h1><div class="muted">'+(cb?'Pick a new time. Nothing else to fill in.':'A relaxed screen-share about your project and goals. Not a sales pitch.')+'</div></div>';
+  if(cb)html+='<div class="note">Moving your call from <b>'+esc(when(cb.start,cb.vtz))+'</b>. <button class="mini" id="keep">Keep my current time</button></div>';
+  html+='<label class="f" style="max-width:300px">Pretend to be visiting from<select id="vtz">'+VTZ.map(function(z){return '<option value="'+z+'"'+(z===V.tz?' selected':'')+'>'+(z==='auto'?'My own time zone ('+esc(Intl.DateTimeFormat().resolvedOptions().timeZone)+')':z)+'</option>';}).join('')+'</select></label>';
+  if(V.step===3&&V.last){
+    var b=V.last,left=b.confirmBy-now();
+    html+='<div class="card" style="text-align:center;padding:30px 18px"><div class="eyebrow">'+(V.moved?'Done':'One more step')+'</div><h2 style="font-size:26px;margin:8px 0">'+(V.moved?'Your call was moved':b.status==='unconfirmed'?'Check your email to confirm':b.status==='confirmed'?"You're booked":'This booking was cancelled')+'</h2>';
+    if(b.status==='unconfirmed'&&V.moved)html+='<p><b>'+esc(when(b.start,b.vtz))+'</b><br>Please still confirm it from the email we sent.</p><p class="small"><button class="mini" data-tab-go="inbox">Open the Inbox tab</button></p>';
+    else if(b.status==='unconfirmed')html+='<p>We sent a link to <b>'+esc(b.email)+'</b> for <b>'+esc(when(b.start,b.vtz))+'</b>.<br>Click it within <b>'+esc(hoursText(s.confirmH))+'</b> or the call is cancelled and the time goes back on offer.</p><p class="small muted">Time left: <b id="cd">'+cd(left)+'</b> · Open the <button class="mini" data-tab-go="inbox">Inbox</button> tab to find the email.</p>'+(mailLink(b.email)?'<p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+mailLink(b.email).u+'">Open '+mailLink(b.email).n+'</a></p>':'')+'<p class="small"><button class="mini" data-act="change" data-t="'+b.token+'">Wrong time? Change it</button> <button class="mini" data-act="cancel" data-t="'+b.token+'">Cancel</button></p>';
+    else if(b.status==='confirmed')html+='<p><b>'+esc(when(b.start,b.vtz))+'</b><br>A Meet link is in your confirmation email.</p>'+calBtns(b)+'<p class="small"><button class="mini" data-act="change" data-t="'+b.token+'">Change time</button> <button class="mini" data-act="cancel" data-t="'+b.token+'">Cancel</button></p>';
+    else html+='<p>The time was released'+(b.status==='expired'?' because it was not confirmed in time':'')+'.</p>';
+    html+='<p><button class="btn ghost" id="again">Book another time</button></p></div>';
+  } else {
+    var byDay={};slots.forEach(function(t){var k=ymdIn(t,tz);(byDay[k]=byDay[k]||[]).push(t);});
+    var days=Object.keys(byDay).sort();if(!V.day||!byDay[V.day])V.day=days[0]||null;
+    html+='<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="small muted">'+(V.step===1?'1 · Pick a time':'2 · Your details')+'</span></div>';
+    if(!slots.length)html+='<p class="muted">No times are open right now. In the Admin tab, check hours, notice and blocked dates.</p>';
+    else if(V.step===1){
+      html+=step1(byDay,days,slots,tz);
+    } else {
+      html+='<button class="mini" id="back">← Pick a different time</button><div style="margin:12px 0;font-weight:700">'+esc(when(V.slot,tz))+'<div class="small muted" style="font-weight:400">'+s.callMin+' minutes · '+esc(hm(V.slot,s.tz))+' '+esc(s.tz.split('/').pop().replace('_',' '))+' (host)</div></div>';
+      html+='<form id="bform" class="stack" novalidate><label class="f">Your name<input id="fname" autocomplete="name" placeholder="First and last name" value="'+esc(V.form.name)+'"></label><label class="f">Your email<input id="femail" type="email" autocomplete="email" placeholder="you@example.com" value="'+esc(V.form.email)+'"><span class="small">We email you a link to confirm. Calls that are not confirmed are cancelled.</span></label><label class="f">What are you stuck on or hoping to learn? <span class="small">(optional)</span><textarea id="fnote" rows="3" maxlength="600" placeholder="For example: my UV islands keep stretching, or I want to make game props">'+esc(V.form.note||'')+'</textarea><span class="small" id="ncount">'+(V.form.note||'').length+' / 600</span></label><div class="hp" aria-hidden="true"><label>Website<input id="fhp" tabindex="-1" autocomplete="off"></label></div>'+(V.err?'<div class="err" role="alert">'+esc(V.err)+'</div>':'')+(V.alts&&V.alts.length?'<div class="note"><b>Closest open times</b><div class="slots" style="margin-top:8px">'+V.alts.map(function(t){return '<button type="button" class="slot" data-alt="'+t+'">'+esc(dayLabel(t,tz))+'<br>'+esc(fmtT(t,tz))+'</button>';}).join('')+'</div><div class="small muted" style="margin-top:6px">One tap books it with your details.</div></div>':'')+'<button class="btn" type="submit">Book this time</button><div class="small muted"><button type="button" class="mini" data-demo-take="1">Demo: someone else takes this time</button></div></form>';
+    }
+    html+='</div>';
+  }
+  html+='<div class="small muted">Prefer Calendly? In the real site this link stays as a fallback.</div></div>';
+  return html;
+}
+
+function fmtT(ms,tz){if(V.h24)return hm(ms,tz);return new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms)).replace(' ','\u00a0');}
+function ymdLong(ymd){var p=ymd.split('-');return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])));}
+function friendly(ymd,tz){var t=ymdIn(now(),tz);if(ymd===t)return 'Today';if(ymd===addDays(t,1))return 'Tomorrow';return ymdLong(ymd);}
+function monthLabel(m){var p=m.split('-');return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long',year:'numeric'}).format(new Date(Date.UTC(+p[0],+p[1]-1,1)));}
+function addMonth(m,n){var p=m.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1+n,1));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1);}
+function partOf(ms,tz){var h=+parts(ms,tz).hour%24;return h<12?'Morning':h<17?'Afternoon':h<21?'Evening':'Night';}
+function weekStart(tz){var t=ymdIn(now(),tz);return addDays(t,-((dow(t)+6)%7)+28*(V.off||0));}
+function rangeLabel(a,b){function f(y){var p=y.split('-');return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}).format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])));}return f(a)+' to '+f(b);}
+function step1(byDay,days,slots,tz){
+  var h='',today=ymdIn(now(),tz);
+  if(!days.length)return '<p class="muted">No times are open right now. In the Admin tab, check hours, notice and blocked dates.</p>';
+  V.off=V.off||0;
+  var nx=slots[0];
+  h+='<button class="nextav" data-jump="'+nx+'"><span class="small muted">Soonest available</span><b>'+esc(friendly(ymdIn(nx,tz),tz))+' at '+esc(fmtT(nx,tz))+'</b><span class="go">Book this time →</span></button>';
+  h+='<div class="orline"><span>or pick a day from the next 4 weeks</span></div>';
+  var st=weekStart(tz),en=addDays(st,27),lastDay=days[days.length-1];
+  h+='<div class="mhead"><button class="mini nav" data-mnav="-1" aria-label="Earlier 4 weeks"'+(V.off<=0?' disabled':'')+'>←</button><b aria-live="polite">'+esc(rangeLabel(st,en))+'</b><button class="mini nav" data-mnav="1" aria-label="Later 4 weeks"'+(addDays(st,28)>lastDay?' disabled':'')+'>→</button></div>';
+  h+='<div class="mgrid" id="mgrid" role="grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(x){return '<div class="h">'+x+'</div>';}).join('');
+  for(var i=0;i<28;i++){var ymd=addDays(st,i),n=(byDay[ymd]||[]).length,dn=+ymd.slice(8),mo=(i===0||dn===1)?new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'short'}).format(new Date(Date.UTC(+ymd.slice(0,4),+ymd.slice(5,7)-1,1))):'';
+    var inner=(mo?'<em>'+mo+'</em>':'')+dn;
+    h+=n?'<button class="mday avail'+(ymd===today?' today':'')+'" data-md="'+ymd+'" aria-pressed="'+(ymd===V.day)+'" aria-label="'+esc(ymdLong(ymd))+', '+n+' times available">'+inner+'<small>'+n+' times</small></button>':'<button class="mday'+(ymd===today?' today':'')+'" disabled aria-label="'+esc(ymdLong(ymd))+', no times">'+inner+'</button>';}
+  h+='</div><div class="small muted" style="margin-top:6px">Highlighted days have times open. Tap one to see the times.</div>';
+  if(V.day&&V.day>=st&&V.day<=en){
+    var ts=byDay[V.day];
+    h+='<div style="margin-top:16px;display:flex;justify-content:space-between;gap:8px;align-items:end;flex-wrap:wrap"><div><h3 style="font-size:20px">'+esc(friendly(V.day,tz))+'</h3><div class="small muted">'+ts.length+' times open · your time ('+esc(tz)+')</div></div><div class="seg" role="group" aria-label="Clock format"><button data-h24="0" aria-pressed="'+!V.h24+'">AM/PM</button><button data-h24="1" aria-pressed="'+V.h24+'">24h</button></div></div>';
+    var groups={};ts.forEach(function(t){var g=partOf(t,tz);(groups[g]=groups[g]||[]).push(t);});
+    ['Morning','Afternoon','Evening','Night'].forEach(function(g){if(!groups[g])return;h+='<div class="part"><div class="eyebrow" style="color:var(--muted)">'+g+'</div><div class="slots">'+groups[g].map(function(t){return '<button class="slot" data-slot="'+t+'" aria-pressed="'+(t===V.slot)+'">'+esc(fmtT(t,tz))+'</button>';}).join('')+'</div></div>';});
+  } else h+='<p class="muted" style="margin-top:14px">Pick a highlighted day to see its times.</p>';
+  var mv=V.change?{id:'move',t:'Move my call →'}:{id:'next',t:'Continue →'};
+  h+='<div class="sum">'+(V.slot?'<div><b>'+esc(friendly(ymdIn(V.slot,tz),tz))+', '+esc(fmtT(V.slot,tz))+'</b><div class="small muted">Your time · '+s0()+' minutes</div></div><button class="btn" id="'+mv.id+'">'+mv.t+'</button>':'<div class="muted">Pick a day, then a time</div><button class="btn" id="'+mv.id+'" disabled>'+mv.t+'</button>')+'</div>';
+  return h;
+}
+function weekStart2(){var tz=vtz(),t=ymdIn(now(),tz);return addDays(t,-((dow(t)+6)%7));}
+function s0(){return S.settings.callMin;}
+function cd(ms){if(ms<=0)return 'expired';var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;return Math.floor(m/60)+'h '+pad(m%60)+'m '+pad(s)+'s';}
+var ERR={invalid:'A name and a valid email are both needed.',rate:'That email has made too many bookings today. Try again tomorrow.',slot_taken:'That time was just taken. These are the closest times still open.',closed:'Booking is closed right now.',notfound:'That booking link is not valid.'};
+function nearest(target,n){var all=computeSlots();all.sort(function(a,b){return Math.abs(a-target)-Math.abs(b-target);});return all.filter(function(t){return t!==target;}).slice(0,n);}
+function trySubmit(){
+  var r=book({name:V.form.name,email:V.form.email,notes:V.form.note,start:V.slot,tz:vtz(),website:($('#fhp')||{}).value||''});
+  if(!r.ok){V.err=ERR[r.error]||'Something went wrong.';V.alts=r.error==='slot_taken'?nearest(V.slot,3):[];render();return;}
+  if(!r.b){V.err='';V.step=1;render();return;}
+  saveMe(r.b.name,r.b.email);V.last=r.b;V.step=3;V.err='';V.alts=[];V.moved=false;V.form=loadMe();render();
+}
+function sitePage(r){
+  var p='blendertutoring.com'+(r.path||'/book')+'?t='+String(r.t||'').slice(0,6)+'…',b=r.b;
+  return '<div class="browser" role="region" aria-label="A page on the website"><div class="bar2"><span>🔒</span> '+esc(p)+'</div><div class="sitepg"><div class="sn"><b>B</b>lender Tutoring.com</div><div class="sb"><h2>'+esc(r.title)+'</h2><p>'+esc(r.body)+'</p>'+(b&&b.status==='confirmed'?'<p>'+calBtns(b)+'</p><p class="small muted">Meet link: '+esc(meet(b))+'</p><p><button class="btn ghost" data-act="change" data-t="'+b.token+'">Need a different time? Change it</button></p>':'')+'<p><button class="btn" id="closeres">Back to the site</button></p></div></div><div class="small muted" style="padding:8px 4px">This page is on the website, so the visitor never lands on a Google page.</div></div>';
+}
+
+function renderInbox(){
+  var h='<div class="split"><div><div class="small muted" style="margin-bottom:8px">Inbox of the visitor</div>';
+  if(!S.emails.length)h+='<div class="card muted">No emails yet. Book a time in the Visitor tab.</div>';
+  S.emails.forEach(function(m){h+='<button class="mail" data-mail="'+m.id+'" aria-current="'+(m.id===openMail)+'"><div class="s">'+(m.read?'':'<span class="dot"></span>')+esc(m.subject)+'</div><div class="small muted">'+esc(dayLabel(m.at,S.settings.tz))+' '+hm(m.at,S.settings.tz)+'</div></button>';});
+  h+='</div><div class="stack">';
+  var m=S.emails.filter(function(x){return x.id===openMail;})[0];
+  h+=m?'<div><div class="small muted" style="margin-bottom:6px">Subject: <b>'+esc(m.subject)+'</b></div>'+m.html+'</div>':'<div class="card muted">Open an email on the left. The buttons inside work like the real links.</div>';
+  return h+'</div></div>';
+}
+
+function bookingRow(b){
+  var s=S.settings,left=b.confirmBy-now();
+  var chip='<span class="status s-'+b.status+'"'+(b.status==='unconfirmed'?' data-cb="'+b.confirmBy+'"':'')+'>'+({unconfirmed:'Unconfirmed · '+cd(left)+' left',confirmed:'Confirmed',cancelled:'Cancelled',expired:'Cancelled · not confirmed'})[b.status]+'</span>';
+  var acts='';
+  if(b.status==='unconfirmed')acts='<button class="btn sm" data-ad="confirm" data-id="'+b.id+'">Confirm now</button><button class="btn sm ghost" data-ad="resend" data-id="'+b.id+'">Resend email</button><button class="btn sm ghost" data-ad="cancel" data-id="'+b.id+'">Cancel</button>';
+  else if(b.status==='confirmed')acts='<span class="small muted">Meet link on calendar</span><button class="btn sm ghost" data-ad="cancel" data-id="'+b.id+'">Cancel</button>';
+  return '<div class="row"><div><b>'+esc(dayLabel(b.start,s.tz))+'</b><div class="small muted">'+hm(b.start,s.tz)+' host · '+hm(b.start,b.vtz)+' '+esc(b.vtz.split('/').pop().replace('_',' '))+'</div></div><div style="min-width:0;overflow-wrap:anywhere">'+esc(b.name)+'<div class="small muted">'+esc(b.email)+'</div>'+(b.notes?'<div class="small" style="margin-top:2px">“'+esc(b.notes)+'”</div>':'')+(b.movedFrom?'<div class="small muted">Moved from '+esc(dayLabel(b.movedFrom,S.settings.tz))+' '+hm(b.movedFrom,S.settings.tz)+'</div>':'')+'<div style="margin-top:4px">'+chip+'</div></div><div class="acts">'+acts+'</div></div>';
+}
+
+function renderAdmin(){
+  var s=S.settings,list=S.bookings.slice().sort(function(a,b){return a.start-b.start;});
+  var wait=S.bookings.filter(function(b){return b.status==='unconfirmed';}).length,ok=S.bookings.filter(function(b){return b.status==='confirmed';}).length;
+  var h='<div class="stack">';
+  h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2>Bookings</h2><div class="small muted">Free '+s.callMin+'-minute calls · booking page <b style="color:var(--accent)">blendertutoring.com/book</b></div></div><div><span class="status s-unconfirmed">'+wait+' waiting</span> <span class="status s-confirmed">'+ok+' confirmed</span></div></div><div style="margin-top:8px">'+(list.length?list.map(bookingRow).join(''):'<p class="muted">No bookings yet. Make one in the Visitor tab, or use the time-travel buttons to see what happens as time passes.</p>')+'</div></div>';
+  h+='<div class="card" id="sched"><h2>Hours and rules</h2><p class="small muted" style="margin:4px 0 12px">This is the schedule editor. In the real system the same fields are rows in a Google Sheet called Settings, edited from the panel. Anything on your Google Calendar also blocks times automatically.</p>';
+  h+='<div class="grid2" style="margin-bottom:14px"><label class="f">Your time zone<select id="s_tz">'+['America/Los_Angeles','America/New_York','Europe/London','Europe/Madrid','Asia/Tokyo','Australia/Sydney'].map(function(z){return '<option'+(z===s.tz?' selected':'')+'>'+z+'</option>';}).join('')+'</select></label>'+
+   num('callMin','Call length (min)',s.callMin,5,120)+num('stepMin','Start times every (min)',s.stepMin,5,120)+num('bufferMin','Gap around busy times (min)',s.bufferMin,0,120)+num('noticeH','Minimum notice (hours)',s.noticeH,0,240)+num('horizonD','Offer days ahead',s.horizonD,1,90)+num('confirmH','Confirm within (hours)',s.confirmH,0.25,72)+'</div>';
+  h+='<h3 style="margin-bottom:6px">Weekly hours <span class="small muted" style="font-weight:400">(in '+esc(s.tz)+')</span></h3><div>';
+  [1,2,3,4,5,6,0].forEach(function(d){var wins=s.weekly[d]||[];
+    h+='<div class="day-row"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-don="'+d+'"'+(wins.length?' checked':'')+'>'+DOWS[d]+'</label><div>';
+    if(!wins.length)h+='<span class="small muted">Closed</span>';
+    wins.forEach(function(w,i){h+='<div class="win"><input type="time" data-w="'+d+':'+i+':0" value="'+w[0]+'" aria-label="'+DOWS[d]+' from"> to <input type="time" data-w="'+d+':'+i+':1" value="'+w[1]+'" aria-label="'+DOWS[d]+' to"><button class="mini" data-wdel="'+d+':'+i+'" aria-label="Remove window">Remove</button></div>';});
+    if(wins.length)h+='<button class="mini" data-wadd="'+d+'">+ Add hours</button>';
+    h+='</div></div>';});
+  h+='</div><p class="small muted">Each window is cut into start times. Example: 20:00 to 23:00 with 15-minute calls every 30 minutes gives 20:00, 20:30 … 22:30.</p>';
+  h+='<h3 style="margin:16px 0 6px">Blocked days <span class="small muted" style="font-weight:400">(click to block or unblock)</span></h3>'+calendar();
+  h+='<h3 style="margin:16px 0 6px">Pretend something is on your Google Calendar</h3><div class="grid2"><label class="f">Date<input type="date" id="b_date"></label><label class="f">Start (your time)<input type="time" id="b_time" value="20:30"></label><label class="f">Length (min)<input type="number" id="b_len" value="60" min="5"></label><label class="f">&nbsp;<button class="btn sm" id="b_add" type="button" style="margin-top:5px;width:100%">Add busy block</button></label></div>';
+  h+='<div style="margin-top:8px">'+(S.busy.length?S.busy.map(function(b,i){return '<div class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:4px">'+esc(dayLabel(b.start,s.tz))+' '+hm(b.start,s.tz)+'–'+hm(b.end,s.tz)+' <button class="mini" data-bdel="'+i+'">Remove</button></div>';}).join(''):'<span class="small muted">None. Booked and unconfirmed calls block times too.</span>')+'</div></div>';
+  h+='<div class="card"><h2>What visitors can book (next 14 days)</h2><div id="pv" style="margin-top:8px">'+preview()+'</div></div>';
+  h+='<div class="card"><h2>Where each setting lives in the real system</h2><div class="scroll"><table class="map"><tr><th>Here</th><th>Settings sheet row</th><th>Example value</th></tr><tr><td>Weekly hours</td><td><code>weekly</code></td><td><code>{"1":[["08:00","11:00"]]}</code></td></tr><tr><td>Time zone</td><td><code>tz</code></td><td><code>America/Los_Angeles</code></td></tr><tr><td>Call length, step, gap</td><td><code>call_minutes</code>, <code>slot_step_minutes</code>, <code>buffer_minutes</code></td><td>15, 30, 0</td></tr><tr><td>Notice and days ahead</td><td><code>notice_hours</code>, <code>horizon_days</code></td><td>24, 21</td></tr><tr><td>Confirm within</td><td><code>confirm_hours</code></td><td>2</td></tr><tr><td>Blocked days</td><td><code>blocked_dates</code></td><td><code>2026-12-25,2027-01-01</code></td></tr><tr><td>Busy times</td><td>your Google Calendar (automatic)</td><td>any event marked busy</td></tr></table></div><p class="small muted">The panel gets a form like this one that writes those rows, so you never edit JSON by hand. Hours are shown to visitors in their own time zone.</p></div>';
+  return h+'</div>';
+}
+function num(k,l,v,min,max){return '<label class="f">'+l+'<input type="number" data-num="'+k+'" value="'+v+'" min="'+min+'" max="'+max+'" step="'+(k==='confirmH'?'0.25':'1')+'"></label>';}
+function calendar(){
+  var s=S.settings,t=ymdIn(now(),s.tz),out='';
+  for(var m=0;m<2;m++){
+    var p=t.split('-'),first=new Date(Date.UTC(+p[0],+p[1]-1+m,1));var y=first.getUTCFullYear(),mo=first.getUTCMonth();
+    var label=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',month:'long',year:'numeric'}).format(first);
+    out+='<div style="margin-bottom:12px"><div class="small" style="font-weight:700;margin-bottom:4px">'+label+'</div><div class="cal">'+['Mo','Tu','We','Th','Fr','Sa','Su'].map(function(x){return '<div class="h">'+x+'</div>';}).join('');
+    var lead=(first.getUTCDay()+6)%7;for(var i=0;i<lead;i++)out+='<span></span>';
+    var dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+    for(var d=1;d<=dim;d++){var ymd=y+'-'+pad(mo+1)+'-'+pad(d);out+='<button data-block="'+ymd+'" aria-pressed="'+(S.blocked.indexOf(ymd)>=0)+'"'+(ymd<t?' disabled':'')+'>'+d+'</button>';}
+    out+='</div></div>';
+  }
+  return out;
+}
+function preview(){
+  var s=S.settings,slots=computeSlots(),today=ymdIn(now(),s.tz),h='';
+  for(var i=0;i<14;i++){var ymd=addDays(today,i);var day=slots.filter(function(t){return ymdIn(t,s.tz)===ymd;});
+    var lab=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).format(new Date(localToUtc(ymd,'12:00','UTC')));
+    var why=S.blocked.indexOf(ymd)>=0?'Blocked':(!(s.weekly[dow(ymd)]||[]).length?'Closed':(day.length?'':'Nothing open (notice, busy or booked)'));
+    h+='<div class="pv"><div><b>'+lab+'</b></div><div class="t">'+(day.length?day.map(function(t){return '<span>'+hm(t,s.tz)+'</span>';}).join(''):'<span class="muted" style="background:none">'+why+'</span>')+'</div></div>';}
+  return h+'<div class="small muted" style="margin-top:6px">Times in '+esc(s.tz)+'. Visitors see them converted to their own zone.</div>';
+}
+
+function render(){
+  var v=$('#view');
+  document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===tab);});
+  var ub=$('#ibadge'),u=unread();ub.hidden=!u;ub.textContent=u;
+  $('#clock').textContent='Demo time: '+when(now(),S.settings.tz);
+  if(linkResult){v.innerHTML=sitePage(linkResult);return;}
+  v.innerHTML=tab==='visitor'?renderVisitor():tab==='inbox'?renderInbox():renderAdmin();
+  if(tab==='admin'&&!$('#b_date').value){$('#b_date').value=ymdIn(now(),S.settings.tz);}
+}
+
+// ── events ──
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,[data-tab-go]');if(!t)return;
+  if(t.dataset.tab){setTab(t.dataset.tab);return;}
+  if(t.dataset.tabGo){setTab(t.dataset.tabGo);return;}
+  if(t.id==='reset'){S=fresh();try{localStorage.removeItem(ME_KEY);}catch(x){}V={tz:'auto',day:null,slot:null,step:1,off:0,h24:V.h24,form:loadMe(),err:'',last:null,change:null,alts:[],moved:false};openMail=null;linkResult=null;save();render();return;}
+  if(t.dataset.ics){var bb=S.bookings.filter(function(x){return x.id===t.dataset.ics;})[0];if(bb)dlIcs(bb);return;}
+  if(t.dataset.demoTake){if(V.slot){S.busy.push({start:V.slot,end:V.slot+S.settings.callMin*60000});save();V.err='';V.alts=[];render();}return;}
+  if(t.dataset.alt){V.slot=+t.dataset.alt;V.alts=[];trySubmit();return;}
+  if(t.id==='keep'){V.change=null;V.slot=null;V.step=V.last?3:1;render();return;}
+  if(t.id==='move'&&V.slot&&V.change){var rr=reschedule(V.change,V.slot);if(!rr.ok){V.err=ERR[rr.error]||'That did not work.';V.alts=rr.error==='slot_taken'?nearest(V.slot,3):[];render();return;}V.last=rr.b;V.change=null;V.step=3;V.moved=true;V.slot=null;V.err='';tab='visitor';render();return;}
+  if(t.dataset.tt){S.offset+=(+t.dataset.tt)*60000;tick();save();render();return;}
+  if(t.dataset.md){V.day=t.dataset.md;V.slot=null;render();var f=document.querySelector('[data-md="'+V.day+'"]');if(f)f.focus();return;}
+  if(t.dataset.mnav){V.off=Math.max(0,(V.off||0)+(+t.dataset.mnav));var tzv=vtz(),ds={};computeSlots().forEach(function(x){ds[ymdIn(x,tzv)]=1;});var stt=weekStart(tzv),ent=addDays(stt,27),cand=Object.keys(ds).sort().filter(function(x){return x>=stt&&x<=ent;});V.day=cand[0]||null;V.slot=null;render();return;}
+  if(t.dataset.jump){V.slot=+t.dataset.jump;V.day=ymdIn(V.slot,vtz());V.off=Math.floor(((new Date(V.day)-new Date(weekStart2()))/86400000)/28);V.step=2;V.err='';render();return;}
+  if(t.dataset.h24!==undefined){V.h24=t.dataset.h24==='1';render();return;}
+  if(t.dataset.slot){V.slot=+t.dataset.slot;render();return;}
+  if(t.id==='next'&&V.slot){V.step=2;V.err='';render();return;}
+  if(t.id==='back'){V.step=1;render();return;}
+  if(t.id==='again'){V.step=1;V.slot=null;V.last=null;V.moved=false;V.form=loadMe();render();return;}
+  if(t.dataset.mail){openMail=t.dataset.mail;S.emails.forEach(function(m){if(m.id===openMail)m.read=true;});save();render();return;}
+  if(t.id==='closeres'){linkResult=null;render();return;}
+  if(t.dataset.act==='confirm'){linkResult=confirmToken(t.dataset.t);tick();render();return;}
+  if(t.dataset.act==='cancel'){linkResult=cancelToken(t.dataset.t);render();return;}
+  if(t.dataset.act==='change'){var cbk=byToken(t.dataset.t);if(cbk&&(cbk.status==='confirmed'||cbk.status==='unconfirmed')){V.change=cbk.token;V.slot=null;V.day=null;V.step=1;V.off=0;V.err='';V.alts=[];V.moved=false;linkResult=null;tab='visitor';}else{linkResult={title:'This booking can no longer be changed',body:'It was cancelled or already released. You can pick a new time.',path:'/book/change',t:t.dataset.t};}render();return;}
+  if(t.dataset.ad){var b=S.bookings.filter(function(x){return x.id===t.dataset.id;})[0];if(!b)return;
+    if(t.dataset.ad==='confirm'&&b.status==='unconfirmed')doConfirm(b);
+    else if(t.dataset.ad==='resend'&&b.status==='unconfirmed'){b.confirmBy=now()+S.settings.confirmH*3600000;sendConfirmMail(b);}
+    else if(t.dataset.ad==='cancel'&&(b.status==='unconfirmed'||b.status==='confirmed')){b.status='cancelled';b.cancelReason='host';sendHostCancelMail(b);}
+    save();render();return;}
+  if(t.dataset.wadd!==undefined){var d=+t.dataset.wadd;S.settings.weekly[d].push(['09:00','12:00']);save();render();return;}
+  if(t.dataset.wdel){var p=t.dataset.wdel.split(':');S.settings.weekly[+p[0]].splice(+p[1],1);save();render();return;}
+  if(t.dataset.block){var i=S.blocked.indexOf(t.dataset.block);if(i>=0)S.blocked.splice(i,1);else S.blocked.push(t.dataset.block);save();render();return;}
+  if(t.id==='b_add'){var dt=$('#b_date').value,tm=$('#b_time').value,len=+$('#b_len').value||60;if(dt&&tm){var st=localToUtc(dt,tm,S.settings.tz);S.busy.push({start:st,end:st+len*60000});save();render();}return;}
+  if(t.dataset.bdel){S.busy.splice(+t.dataset.bdel,1);save();render();return;}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;
+  if(t.id==='vtz'){V.tz=t.value;V.day=null;V.slot=null;V.step=1;V.off=0;render();return;}
+  if(t.dataset.don!==undefined){var d=+t.dataset.don;S.settings.weekly[d]=t.checked?[['09:00','12:00']]:[];save();render();return;}
+  if(t.dataset.w){var p=t.dataset.w.split(':');if(t.value){S.settings.weekly[+p[0]][+p[1]][+p[2]]=t.value;save();$('#pv').innerHTML=preview();}return;}
+  if(t.dataset.num){var v=parseFloat(t.value);if(isFinite(v)){S.settings[t.dataset.num]=v;save();$('#pv').innerHTML=preview();}return;}
+  if(t.id==='s_tz'){S.settings.tz=t.value;save();render();return;}
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target;if(!t.classList||!t.classList.contains('mday'))return;
+  var step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!step)return;
+  var all=[].slice.call(document.querySelectorAll('#mgrid .mday')),i=all.indexOf(t)+step;
+  while(i>=0&&i<all.length&&all[i].disabled)i+=step;
+  if(i>=0&&i<all.length){e.preventDefault();all[i].focus();}
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='fname')V.form.name=e.target.value;
+  if(e.target.id==='femail')V.form.email=e.target.value;
+  if(e.target.id==='fnote'){V.form.note=e.target.value;var nc=$('#ncount');if(nc)nc.textContent=e.target.value.length+' / 600';}
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='bform')return;e.preventDefault();trySubmit();
+});
+setInterval(function(){var ch=tick();if(ch){render();return;}var c=$('#cd');if(c&&V.last)c.textContent=cd(V.last.confirmBy-now());$('#clock').textContent='Demo time: '+when(now(),S.settings.tz);
+  document.querySelectorAll('[data-cb]').forEach(function(el){el.textContent='Unconfirmed · '+cd(+el.dataset.cb-now())+' left';});},1000);
+window.__bk={S:function(){return S;},now:now,tick:tick,computeSlots:computeSlots,localToUtc:localToUtc,icsText:icsText,gcalUrl:gcalUrl,outlookUrl:outlookUrl};
+tick();render();
+})();
+</script>
+</body></html>
