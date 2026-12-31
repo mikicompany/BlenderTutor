@@ -88,6 +88,8 @@ Basic modelling takes weeks. A full game-ready asset workflow takes a few months
 ---
 
 *Want a game-art learning plan built around your project and your engine? [Book a session →](https://calendly.com/blendertutoring-info/30min)*
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
   {
@@ -1441,6 +1443,8 @@ Rigging is four moves, add an armature, build bones, parent with automatic weigh
 **Read next:** [Weight Painting in Blender: Why Your Rig Deforms Badly](/blog/blender-rig-deforms-badly) · [Blender for Beginners: The Order to Learn It In](/blog/blender-for-beginners)
 
 *Rig fighting you, bones that won't bind, or a character that melts when you pose it? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. Rigging is one of those things that clicks fast with someone watching the exact spot it goes wrong.*
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
   {
@@ -2572,6 +2576,8 @@ Trim sheets are the backbone of fast, consistent, memory-light environment art. 
 If you want to go from "I get the idea" to actually shipping a trim sheet and a modular kit built on it, that's exactly the kind of thing we do in a **1:1 session:** bring a wall or a prop and we'll plan the strips, bake the sheet, and UV a kit onto it live.
 
 **Keep reading:** [Texel Density in Blender: Why Your Textures Look Uneven](/blog/texel-density-blender) · [UV Unwrapping in Blender, Without the Panic](/blog/uv-unwrapping-blender-beginners) · [What a Game Art Portfolio Actually Needs in 2026](/blog/game-art-portfolio-what-studios-want)
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
   {
@@ -3729,6 +3735,8 @@ Simple on purpose is not a limitation. It is the fastest road to actually being 
 **Read next:** [What to Do After the Blender Donut](/blog/life-beyond-the-donut). More ways to escape tutorial hell and start building work that is genuinely yours.
 
 *Want a nudge in the right direction, or feedback on your first low-poly scene? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach Blender one-to-one, and a beginner with a clear, finishable project moves faster than almost anything else.*
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
   {
@@ -3819,6 +3827,8 @@ The intimidating part was never the modelling. It was not knowing the sequence. 
 *Want someone to look over your first hard-surface model before the bad habits set in? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and share your screen. I teach Blender one-to-one, and hard-surface workflow, booleans, bevels, edge control, is the kind of thing one focused session makes permanent.*
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
   {
@@ -4325,6 +4335,8 @@ So retopology is the moment a sculpt stops being a nice image and becomes an ass
 *Staring at a sculpt and not sure where the loops should go? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring it. Edge flow is one of those things that takes ten minutes to grasp with someone drawing it on your own model, and a long time to guess at alone.*
 
 **Free tool:** [Lava](/lava/). A free sculpting space for Blender with a tool rack, sculpt layers and quick masks.
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
 
@@ -4440,6 +4452,8 @@ So it is a discipline of consistency rather than quality. You are not making any
 *Building a scene where the pieces do not quite sit together and you cannot say why? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min). Texel density is one of those things that is obvious the moment someone points at the checker on your screen, and invisible until they do.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
 
@@ -4551,6 +4565,8 @@ It is the same relationship Blender has with [Unreal Engine](/blog/blender-and-u
 *Setting up a Blender-to-Unity pipeline for a real project? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min). Getting the export and import settings right once, together, saves the week of "why is everything sideways" that most people spend learning it the hard way.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
 
@@ -4679,6 +4695,8 @@ Get it right and you have the core move of all game art: the detail of a sculpt,
 *Baking a specific asset and it will not come clean? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring both meshes. Ninety per cent of bad bakes are one of the five above, and they are far faster to spot with someone looking at your ray distance and your node tree with you.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
 
@@ -5684,6 +5702,8 @@ Understand that, and the next time an asset arrives sideways you will know which
 *Pipeline fighting you? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min) and bring the file. Export problems are usually a two-minute fix once somebody can see your settings.*
 
 **More fixes:** [Blender troubleshooting guide](/blender-troubleshooting)
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
 
@@ -6370,6 +6390,8 @@ That portfolio is less fun to make than five original hero renders. It is also t
 *Want an honest review of what you have so far? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min), portfolio feedback is most of what mentoring actually is.*
 
 **Free tool:** [Blender Sprint](/sprint/). A free timed practice timer: set your exact minutes, keep it running in the background, and in Hard mode finish with a post-mortem.
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
 `,
   },
 
@@ -7617,6 +7639,8 @@ That's a five-minute conversation and a months-long frustration, depending on wh
 **Read next:** [Trim Sheets in Blender](/blog/trim-sheets-in-blender). Once unwrapping clicks, this is the technique that lets one texture dress a whole environment, and [Cycles vs EEVEE](/blog/cycles-vs-eevee), where the render engine decides how your textures actually look.
 
 *Stuck on your own model rather than a tutorial's? [Book a free intro call →](https://calendly.com/blendertutoring-info/30min)*
+
+**Game art path:** [Blender for game art, step by step](/blender-game-art)
     `
   },
   {
