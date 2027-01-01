@@ -1,0 +1,135 @@
+{
+  "date": "2027-01-01",
+  "label": "Jan 1, 2027",
+  "newAndNotable": [
+    {
+      "name": "Prince of Persia: The Sands of Time Remake",
+      "metacritic": null,
+      "released": "2026-12-31",
+      "genres": [
+        "Action"
+      ]
+    },
+    {
+      "name": "Path of Exile 2",
+      "metacritic": null,
+      "released": "2026-12-11",
+      "genres": [
+        "Massively Multiplayer",
+        "Adventure"
+      ]
+    },
+    {
+      "name": "Rayman Legends Retold",
+      "metacritic": null,
+      "released": "2026-12-03",
+      "genres": [
+        "Platformer"
+      ]
+    },
+    {
+      "name": "Cronos: Lazarus",
+      "metacritic": null,
+      "released": "2026-12-03",
+      "genres": [
+        "Adventure",
+        "Action"
+      ]
+    },
+    {
+      "name": "Guns of Eschaton",
+      "metacritic": null,
+      "released": "2026-12-08",
+      "genres": [
+        "Shooter",
+        "Action"
+      ]
+    },
+    {
+      "name": "Drunken Goddess Reflux",
+      "metacritic": null,
+      "released": "2026-12-08",
+      "genres": [
+        "Indie"
+      ]
+    }
+  ],
+  "metacriticTop": [
+    {
+      "name": "The Legend of Zelda: Ocarina of Time (1998)",
+      "metacritic": 99,
+      "released": "1998-11-21",
+      "genres": [
+        "Adventure",
+        "Action"
+      ]
+    },
+    {
+      "name": "Soulcalibur (1998)",
+      "metacritic": 98,
+      "released": "1998-07-30",
+      "genres": [
+        "Fighting"
+      ]
+    },
+    {
+      "name": "Soulcalibur",
+      "metacritic": 98,
+      "released": "1998-07-30",
+      "genres": [
+        "Action",
+        "Fighting"
+      ]
+    },
+    {
+      "name": "Metroid Prime",
+      "metacritic": 97,
+      "released": "2002-11-17",
+      "genres": [
+        "Shooter",
+        "Adventure"
+      ]
+    },
+    {
+      "name": "Super Mario Galaxy",
+      "metacritic": 97,
+      "released": "2007-11-01",
+      "genres": [
+        "Platformer"
+      ]
+    }
+  ],
+  "steamTrending": [
+    {
+      "name": "PlanetSide 2",
+      "price": "Free",
+      "positive": 60293,
+      "ccu": 452
+    },
+    {
+      "name": "PAYDAY 2",
+      "price": "$0.99",
+      "positive": 403034,
+      "ccu": 11033
+    },
+    {
+      "name": "Grim Dawn",
+      "price": "$2.49",
+      "positive": 88766,
+      "ccu": 5032
+    },
+    {
+      "name": "DayZ",
+      "price": "$22.49",
+      "positive": 308972,
+      "ccu": 38540
+    },
+    {
+      "name": "Age of Empires II (Retired)",
+      "price": "$19.99",
+      "positive": 81557,
+      "ccu": 3148
+    }
+  ],
+  "releaseCount": 18
+}
